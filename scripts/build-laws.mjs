@@ -6,67 +6,34 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { classifyDir } from "./lib/classify.mjs";
+import { chapterNumber, parseCodex } from "./majestic2json.mjs";
 
 const server = process.argv[2] ?? "atlanta";
 const RAW_DIR = `data/raw/${server}`;
 const OUT = `data/servers/${server}/laws.json`;
 
-const STATYA_RE = /^Статья\s+(\d+(?:\.\d+)*)\.?\s*(.*)$/i;
-const PUNISHMENT_RE = /^Наказание\s*[:—-]?\s*(.*)$/i;
-
-function splitTitle(rest, number) {
-  const cleaned = rest.trim();
-  if (cleaned && cleaned.length <= 90) return { title: cleaned.replace(/\.$/, ""), text: "" };
-  const firstSentence = cleaned.split(/(?<=\.)\s/)[0] ?? cleaned;
-  const title =
-    firstSentence.length <= 110 ? firstSentence.replace(/\.$/, "") : `${cleaned.slice(0, 100).trim()}…`;
-  return { title: title || `Статья ${number}`, text: cleaned };
-}
-
+// Закон разбирается тем же парсером, что и кодексы (голые номера «1.1 …», подпункты,
+// поправки в поздних постах). Закон в laws.json — одна глава, поэтому при нумерации
+// «Статья 1» заново в каждой главе номер статьи становится «глава.статья» (гл. X ст. 2 → 10.2);
+// повтор номера главы («Глава III» дважды) сдвигает нумерацию дальше.
 function parseLaw(path) {
-  const raw = readFileSync(path, "utf-8")
-    .replace(/\r\n/g, "\n")
-    .replace(/={5} СЛЕДУЮЩИЙ ПОСТ ={5}/g, "\n")
-    .replace(/[​﻿]/g, "");
-  const lines = raw.split("\n").map((l) => l.trim());
-  const lawTitle = lines[0] || path;
+  const text = readFileSync(path, "utf-8");
+  const lawTitle = text.split("\n")[0].trim() || path;
+  const { chapters, perChapterNumbering } = parseCodex(text, "laws", { perChapterThreshold: 2, preamble: true });
 
   const articles = [];
-  const byNumber = new Map(); // поправки в поздних постах заменяют статью
-  let article = null;
-
-  const flush = () => {
-    if (!article) return;
-    article.text = article.text.trim().replace(/\n{3,}/g, "\n\n");
-    const existing = byNumber.get(article.number);
-    if (existing) Object.assign(existing, article);
-    else {
-      articles.push(article);
-      byNumber.set(article.number, article);
+  let lastChapterNo = 0;
+  for (const ch of chapters) {
+    let chapterNo = null;
+    if (perChapterNumbering && !ch.preamble) {
+      chapterNo = ch.label ? chapterNumber(ch.label) : lastChapterNo + 1;
+      if (chapterNo <= lastChapterNo) chapterNo = lastChapterNo + 1;
+      lastChapterNo = chapterNo;
     }
-    article = null;
-  };
-
-  for (const line of lines.slice(2)) {
-    if (!line) {
-      if (article) article.text += "\n";
-      continue;
+    for (const a of ch.articles) {
+      articles.push(chapterNo ? { ...a, number: `${chapterNo}.${a.number}` } : a);
     }
-    const punishment = line.match(PUNISHMENT_RE);
-    if (punishment && article) {
-      article.punishment = punishment[1] || article.punishment;
-      continue;
-    }
-    const m = line.match(STATYA_RE);
-    if (m) {
-      flush();
-      const { title, text } = splitTitle(m[2], m[1]);
-      article = { number: m[1], title, text, tags: [] };
-      continue;
-    }
-    if (article) article.text += (article.text.endsWith("\n") || !article.text ? "" : "\n") + line;
   }
-  flush();
   return { title: lawTitle, articles };
 }
 
