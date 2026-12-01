@@ -5,11 +5,16 @@
 //
 // Использование:
 //   node scripts/scrape-all.mjs [--only=atlanta,newyork] [--force] [--max-age-days=7]
+//                               [--pause=8-15] [--break=5]
+//
+//   --pause  пауза между загрузками страниц, секунды «мин-макс» (по умолчанию 3-6)
+//   --break  перерыв между серверами, минуты (по умолчанию 0)
+// Для многих серверов за раз — медленнее: --pause=8-15 --break=5 (~5 страниц в минуту).
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { launchForumContext } from "./lib/browser.mjs";
-import { scrapeSection } from "./lib/scrape.mjs";
+import { parsePause, scrapeSection } from "./lib/scrape.mjs";
 
 const SECTIONS_FILE = "data/forum-sections.json";
 
@@ -17,6 +22,8 @@ const args = process.argv.slice(2);
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const force = args.includes("--force");
 const maxAgeDays = Number(args.find((a) => a.startsWith("--max-age-days="))?.slice(15) ?? 7);
+const pause = parsePause(args.find((a) => a.startsWith("--pause="))?.slice(8));
+const breakMinutes = Number(args.find((a) => a.startsWith("--break="))?.slice(8) ?? 0);
 
 if (!existsSync(SECTIONS_FILE)) {
   console.error(`Нет ${SECTIONS_FILE} — сначала: node scripts/discover-sections.mjs`);
@@ -48,11 +55,19 @@ for (const [i, server] of servers.entries()) {
     continue;
   }
   try {
-    const status = await scrapeSection(page, server.sectionUrl, `data/raw/${server.id}`);
+    const status = await scrapeSection(page, server.sectionUrl, `data/raw/${server.id}`, { pause });
     report.push({ id: server.id, ...status });
+    if (status.aborted) {
+      console.log("\nФорум перестал отвечать — остальные серверы не трогаю. Повтори позже.");
+      break;
+    }
   } catch (e) {
     console.error(`  FATAL ${server.id}: ${e.message.split("\n")[0]}`);
     report.push({ id: server.id, threadsFound: 0, threadsSaved: 0, errors: [e.message.split("\n")[0]] });
+  }
+  if (breakMinutes > 0 && i < servers.length - 1) {
+    console.log(`  перерыв ${breakMinutes} мин перед следующим сервером…`);
+    await page.waitForTimeout(breakMinutes * 60_000);
   }
 }
 await ctx.close();
