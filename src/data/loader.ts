@@ -2,6 +2,7 @@ import type {
   Article,
   CodexFile,
   CodexId,
+  RolesFile,
   RulesFile,
   ScenarioFile,
   ServerDataBundle,
@@ -100,6 +101,7 @@ export async function loadServerBundle(serverId: string): Promise<ServerDataBund
   const scenarioFile = await readJson<ScenarioFile>(serverId, "scenarios");
   if (scenarioFile && scenarioFile.updated > updated) updated = scenarioFile.updated;
   if (scenarioFile?.draft) draft = true;
+  const rolesFile = await readJson<RolesFile>(serverId, "roles");
 
   if (!hasAnything) return null;
   return {
@@ -107,6 +109,7 @@ export async function loadServerBundle(serverId: string): Promise<ServerDataBund
     articles,
     scenarios: scenarioFile?.scenarios ?? [],
     quickPhrases: scenarioFile?.quickPhrases ?? [],
+    roles: rolesFile?.roles ?? [],
     codexNames,
     updated,
     draft,

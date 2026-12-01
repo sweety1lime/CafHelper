@@ -17,6 +17,8 @@ interface AppState {
   onboardingDone: boolean;
   // кнопка «+» уже нажималась — сворачиваем подсказку «＋ срок» до компактной
   calcHintSeen: boolean;
+  // вкладка «Сценарии»: сценарии сотрудника или ролевой набор (id набора, напр. "lawyer")
+  scenarioView: string;
   setServer: (id: string | null) => void;
   setHotkey: (hotkey: string) => void;
   setAutoHide: (v: boolean) => void;
@@ -27,6 +29,7 @@ interface AppState {
   updatePin: (id: string, patch: Partial<Pin>) => void;
   removePin: (id: string) => void;
   setOnboardingDone: () => void;
+  setScenarioView: (view: string) => void;
 }
 
 const toggle = (list: string[], id: string) =>
@@ -43,6 +46,7 @@ export const useStore = create<AppState>()(
       pins: [],
       onboardingDone: false,
       calcHintSeen: false,
+      scenarioView: "officer",
       setServer: (serverId) => set({ serverId }),
       setHotkey: (hotkey) => set({ hotkey }),
       setAutoHide: (autoHide) => set({ autoHide }),
@@ -56,6 +60,7 @@ export const useStore = create<AppState>()(
         })),
       removePin: (id) => set((s) => ({ pins: s.pins.filter((p) => p.id !== id) })),
       setOnboardingDone: () => set({ onboardingDone: true }),
+      setScenarioView: (scenarioView) => set({ scenarioView }),
     }),
     { name: "cafhelper-settings" },
   ),

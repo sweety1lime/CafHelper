@@ -5,6 +5,7 @@ import { useStore } from "../store/useStore";
 import { ArticleCard } from "./ArticleCard";
 import { ScenarioCard } from "./ScenarioCard";
 import { RuleCard } from "./RulesView";
+import { RoleCardView } from "./RoleCardView";
 import { QuickPhraseChip } from "./QuickPhraseChip";
 import { WizardPanel } from "./wizard/WizardPanel";
 
@@ -28,6 +29,7 @@ export function SearchView({
   // слабые сценарии/правила не показываем вовсе (статьи дают запасной путь),
   // слабые статьи прячем за разворачиваемым блоком
   const scenarios = results.scenarios.filter((s) => !s.weak);
+  const roleCards = results.roleCards.filter((c) => !c.weak);
   const rules = results.rules.filter((r) => !r.weak);
   const strongArticles = results.articles.filter((a) => !a.weak);
   const weakArticles = results.articles.filter((a) => a.weak);
@@ -81,6 +83,7 @@ export function SearchView({
 
         {hasQuery &&
           scenarios.length === 0 &&
+          roleCards.length === 0 &&
           rules.length === 0 &&
           results.articles.length === 0 && (
             <p className="mt-4 text-center text-xs text-neutral-500">
@@ -94,6 +97,15 @@ export function SearchView({
             scenario={s.item}
             articles={bundle.articles}
             defaultOpen={scenarios.length === 1}
+          />
+        ))}
+        {roleCards.map((c) => (
+          <RoleCardView
+            key={c.item.docId}
+            card={c.item}
+            packTitle={c.item.packTitle}
+            articles={bundle.articles}
+            defaultOpen={roleCards.length === 1 && scenarios.length === 0}
           />
         ))}
         {rules.map((r) => (
