@@ -1,0 +1,160 @@
+// Накладывает поправки из data/amendments/<server>/*.json на кодексы сервера,
+// сгенерированные convert-all.mjs из постов форума.
+//
+// Зачем отдельный слой: на многих серверах поправку публикуют не правкой
+// основного поста, а ссылкой на Google Doc («Было / Стало», законопроект), и
+// основной текст кодекса остаётся старым. Слой переживает перекачку форума,
+// а у каждой операции есть ссылка на документ-источник.
+//
+// Формат файла слоя:
+// {
+//   "server": "lasvegas",
+//   "patches": [                      // по порядку публикации, позже — сильнее
+//     {
+//       "source": "https://docs.google.com/document/d/…",
+//       "thread": "Процессуальный Кодекс…", "post": 6,
+//       "summary": "ст. 1.1: новые основания досмотра",
+//       "ops": [
+//         { "codex": "procedural", "op": "set", "number": "1.1",
+//           "title": "…", "text": "…", "punishment": "…" },
+//         { "codex": "laws", "op": "remove", "chapter": "Закон \"О…\"", "number": "5" },
+//         { "codex": "laws", "op": "replaceChapter", "chapter": "Закон \"О…\"", "articles": [ … ] },
+//         { "codex": "criminal", "op": "replaceCodex", "chapters": [ { "title": "…", "articles": [ … ] } ] }
+//       ]
+//     },
+//     { "source": "…", "post": 7, "skipped": "почему не применено" }
+//   ]
+// }
+// set: статья ищется по номеру (в законах — внутри chapter, chapter обязателен);
+// найдена — заменяются переданные поля; нет — добавляется в chapter (или в конец).
+//
+// Использование:
+//   node scripts/apply-amendments.mjs <serverId> [--check]
+//   --check — применить в памяти и показать отчёт, ничего не записывая.
+
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const CODEXES = ["criminal", "procedural", "administrative", "traffic", "laws"];
+const FIELDS = ["title", "text", "punishment", "priority", "flags"];
+
+const normTitle = (s) => s.toLowerCase().replace(/[«»"“”„'`]/g, "").replace(/\s+/g, " ").trim();
+
+function findChapter(codexJson, title) {
+  return (
+    codexJson.chapters.find((c) => c.title === title) ??
+    codexJson.chapters.find((c) => normTitle(c.title) === normTitle(title))
+  );
+}
+
+function findArticle(codexJson, number, chapterTitle) {
+  const chapters = chapterTitle ? [findChapter(codexJson, chapterTitle)].filter(Boolean) : codexJson.chapters;
+  for (const ch of chapters) {
+    const i = ch.articles.findIndex((a) => a.number === number);
+    if (i !== -1) return { ch, i };
+  }
+  return null;
+}
+
+function toArticle(src) {
+  const a = { number: String(src.number), title: src.title ?? "", text: src.text ?? "", tags: src.tags ?? [] };
+  for (const f of ["punishment", "priority", "flags"]) if (src[f]) a[f] = src[f];
+  return a;
+}
+
+function applyOp(codexes, op) {
+  const codex = codexes[op.codex];
+  if (!codex) return `нет кодекса «${op.codex}»`;
+  const isLaws = op.codex === "laws";
+
+  if (op.op === "replaceCodex") {
+    if (!Array.isArray(op.chapters) || !op.chapters.length) return "replaceCodex без chapters";
+    codex.chapters = op.chapters.map((c) => ({ title: c.title, articles: c.articles.map(toArticle) }));
+    return null;
+  }
+  if (op.op === "replaceChapter") {
+    if (!op.chapter || !Array.isArray(op.articles)) return "replaceChapter без chapter/articles";
+    const articles = op.articles.map(toArticle);
+    const ch = findChapter(codex, op.chapter);
+    if (ch) ch.articles = articles;
+    else codex.chapters.push({ title: op.chapter, articles });
+    return null;
+  }
+  if (!op.number) return `${op.op} без number`;
+  if (isLaws && !op.chapter) return `${op.op} в законах без chapter`;
+
+  if (op.op === "remove") {
+    const hit = findArticle(codex, String(op.number), op.chapter);
+    if (!hit) return `remove: статьи ${op.number} нет`;
+    hit.ch.articles.splice(hit.i, 1);
+    return null;
+  }
+  if (op.op === "set") {
+    const hit = findArticle(codex, String(op.number), op.chapter);
+    if (hit) {
+      const a = hit.ch.articles[hit.i];
+      for (const f of FIELDS) if (op[f] !== undefined) a[f] = op[f];
+      return null;
+    }
+    if (!op.text && !op.title) return `set: новой статье ${op.number} нужен title или text`;
+    let ch = op.chapter ? findChapter(codex, op.chapter) : null;
+    if (!ch && op.chapter) {
+      ch = { title: op.chapter, articles: [] };
+      codex.chapters.push(ch);
+    }
+    ch ??= codex.chapters.at(-1);
+    ch.articles.push(toArticle(op));
+    return null;
+  }
+  return `неизвестная операция «${op.op}»`;
+}
+
+export function applyAmendments(serverId, { write = true, log = console.log } = {}) {
+  const dir = join("data/amendments", serverId);
+  if (!existsSync(dir)) return { patches: 0, ops: 0, problems: [] };
+  const codexes = {};
+  for (const c of CODEXES) {
+    const path = join("data/servers", serverId, `${c}.json`);
+    if (existsSync(path)) codexes[c] = JSON.parse(readFileSync(path, "utf-8"));
+  }
+
+  const problems = [];
+  let patches = 0;
+  let ops = 0;
+  let skipped = 0;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    const layer = JSON.parse(readFileSync(join(dir, file), "utf-8"));
+    for (const p of layer.patches ?? []) {
+      if (p.skipped) {
+        skipped++;
+        continue;
+      }
+      patches++;
+      for (const op of p.ops ?? []) {
+        ops++;
+        const err = applyOp(codexes, op);
+        if (err) problems.push(`${file} · пост ${p.post ?? "?"} · ${err} (${p.source ?? "без источника"})`);
+      }
+    }
+  }
+
+  if (write) {
+    for (const [c, json] of Object.entries(codexes)) {
+      json.chapters = json.chapters.filter((ch) => ch.articles.length > 0);
+      writeFileSync(join("data/servers", serverId, `${c}.json`), JSON.stringify(json, null, 2) + "\n", "utf-8");
+    }
+  }
+  log(`  поправки ${serverId}: документов применено ${patches}, операций ${ops}, пропущено ${skipped}, проблем ${problems.length}`);
+  for (const pr of problems) log(`    ✗ ${pr}`);
+  return { patches, ops, skipped, problems };
+}
+
+if (process.argv[1]?.endsWith("apply-amendments.mjs")) {
+  const serverId = process.argv[2];
+  if (!serverId) {
+    console.error("Использование: node scripts/apply-amendments.mjs <serverId> [--check]");
+    process.exit(1);
+  }
+  const { problems } = applyAmendments(serverId, { write: !process.argv.includes("--check") });
+  if (problems.length) process.exit(1);
+}
