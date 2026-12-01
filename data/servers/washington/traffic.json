@@ -1,7 +1,7 @@
 {
   "codex": "traffic",
   "name": "Дорожный кодекс штата SA",
-  "updated": "2026-07-07",
+  "updated": "2026-12-01",
   "chapters": [
     {
       "title": "Глава I. Обязанности водителя",
@@ -459,7 +459,7 @@
         {
           "number": "57",
           "title": "Запрещается использование транспортного средства без Государственных номеров при пробеге такого тран…",
-          "text": "Запрещается использование транспортного средства без Государственных номеров при пробеге такого транспортного средства большем, чем 5 километров. — Лишение прав или штраф по тарифам штрафстоянки и эвакуация ТС на штрафстоянку.\n\nhttps://docs.google.com/document/d/1qUrx15KtChpQ8goo4yxdotYDRgLpg-nmd_rePFZI3jc/edit?tab=t.0\n\nhttps://docs.google.com/document/d/1Eon4Ghs_b1yUs8znTO8ZtBGsBxtbV2QSdvGEYaYS4is/edit?tab=t.0\n\nhttps://docs.google.com/document/d/16mdHkrUpOgR_aqnNSU5QXJUk1Id6Mz-EFPL_PQHbgJ4/edit?tab=t.0\n\nhttps://docs.google.com/document/d/1FMH6GUu8iG3lnyEo8NSPq-JvbWeg2hCtvqzQ7CRDhnQ/edit?tab=t.0\n\nhttps://docs.google.com/document/d/1sJ116Z6Xy1Ah-cUKk6df4yyJxZ_Oq9Qa4jk6pnaY42Q/edit?tab=t.0\n\nhttps://docs.google.com/document/d/1QHxrRia6a96iSUl5bxujr3jPmVvCW_wwFzK_u4y5xsk/edit?tab=t.0\n\nhttps://docs.google.com/document/d/1TctXg_O9xnc8MuyMxNU_TkABGBbrFBxoBsI9WUKPDOY/edit?tab=t.0\n\nhttps://docossum.com/drafts/4u7NUaz4X85jifoV49SUv",
+          "text": "Запрещается использование транспортного средства без Государственных номеров при пробеге такого транспортного средства большем, чем 5 километров. — Лишение прав или штраф по тарифам штрафстоянки и эвакуация ТС на штрафстоянку.",
           "tags": [],
           "punishment": "лишение прав, штраф до 20.000$."
         },
@@ -549,7 +549,7 @@
         {
           "number": "68",
           "title": "Запрещена перевозка груза с недостоверными сведениями в транспортной накладной",
-          "text": "Вступает в юридическую силу после подписания Губернатором штата.\nНормативно-правовой акт был подписан Губернатором Milton Mars.\n\nСпойлер: 29.09.2024\n29.09.2024\nУдалено/Добавлено\n…",
+          "text": "",
           "tags": [],
           "punishment": "штраф до 10.000$ и изъятие груза."
         }
