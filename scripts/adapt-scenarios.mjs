@@ -1,8 +1,8 @@
-// Адаптирует сценарии Атланты (шаблон, id канонические — на них ссылается
-// data/common/wizard.json) под другой сервер.
+// Адаптирует сценарии шаблона (data/template; id канонические — на них ссылается
+// data/common/wizard.json) под сервер.
 //
 // Матчинг статей — по ПОЛНЫМ ТЕКСТАМ с IDF-взвешиванием: токены заголовка
-// (вес ×3) и текста атлантской статьи ищутся в заголовках+текстах статей
+// (вес ×3) и текста статьи шаблона ищутся в заголовках+текстах статей
 // целевого кодекса; редкие в целевом корпусе слова весят больше. Это
 // переносит «УК 12.8 ношение оружия» на сервер, где статья называется иначе.
 //
@@ -11,7 +11,7 @@
 // unverified:true — UI показывает их с ⚠ «не сверено».
 //
 // Ручные решения — data/adapt-overrides.json:
-//   { "<serverId>": { "<codex>": { "<атлантский номер>": "<целевой>" | null } } }
+//   { "<serverId>": { "<codex>": { "<номер в шаблоне>": "<целевой>" | null } } }
 // null = аналога нет, ссылка выкидывается из articleRefs.
 //
 // Миранда: текст «Вы имеете право хранить молчание…» извлекается из ПК
@@ -22,17 +22,21 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const TEMPLATE_SERVER = "atlanta";
+// Шаблон — сценарии и ровно те кодексы, под которые они написаны (Атланта на
+// 07.2026). Он не обновляется вместе с базами: ключи adapt-overrides.json —
+// номера статей шаблона, а сама Атланта адаптируется из него, как любой сервер.
+const TEMPLATE_DIR = "data/template";
 const OVERRIDES_FILE = "data/adapt-overrides.json";
 const serverId = process.argv[2];
-if (!serverId || serverId === TEMPLATE_SERVER) {
-  console.error("Использование: node scripts/adapt-scenarios.mjs <serverId≠atlanta>");
+if (!serverId) {
+  console.error("Использование: node scripts/adapt-scenarios.mjs <serverId>");
   process.exit(1);
 }
 
 const CODEXES = ["criminal", "procedural", "administrative", "traffic"];
 const LABEL_TO_CODEX = { УК: "criminal", ПК: "procedural", КоАП: "administrative", ДК: "traffic" };
-const SHORT_REF_RE = /\b(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
+// \b в JS понимает только латиницу: перед кириллицей граница слова не находится
+const SHORT_REF_RE = /(?<![А-Яа-яЁёA-Za-z])(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
 // «статьи 8 Дорожного кодекса», «статьёй 20 Процессуального Кодекса»
 const VERBOSE_REF_RE =
   /(стать[а-яё]+)\s+(\d+(?:\.\d+)*)\s+(Уголовного|Процессуального|Административного|Дорожного)\s+кодекса/gi;
@@ -48,12 +52,12 @@ const CONFIDENT_SCORE = 0.5;
 const REMAP_SCORE = 0.35;
 const VERIFIED_SCORE = 0.55; // remapped ниже — unverified
 
-function loadArticles(server) {
+function loadArticles(dir) {
   const byCodex = {};
   for (const codex of CODEXES) {
-    const path = `data/servers/${server}/${codex}.json`;
+    const path = `${dir}/${codex}.json`;
     if (!existsSync(path)) {
-      console.error(`Нет ${path} — сначала сконвертируй базу (convert-all.mjs --only=${server})`);
+      console.error(`Нет ${path} — сначала сконвертируй базу (convert-all.mjs --only=${serverId})`);
       process.exit(1);
     }
     const data = JSON.parse(readFileSync(path, "utf-8"));
@@ -122,12 +126,12 @@ function bestMatch(srcArticle, targetArticles, index) {
   return best ? { article: best, score: bestScore } : null;
 }
 
-const src = loadArticles(TEMPLATE_SERVER);
-const dst = loadArticles(serverId);
+const src = loadArticles(TEMPLATE_DIR);
+const dst = loadArticles(`data/servers/${serverId}`);
 const indexes = Object.fromEntries(CODEXES.map((c) => [c, buildTargetIndex(dst[c])]));
 const overridesAll = existsSync(OVERRIDES_FILE) ? JSON.parse(readFileSync(OVERRIDES_FILE, "utf-8")) : {};
 const overrides = overridesAll[serverId] ?? {};
-const template = JSON.parse(readFileSync(`data/servers/${TEMPLATE_SERVER}/scenarios.json`, "utf-8"));
+const template = JSON.parse(readFileSync(`${TEMPLATE_DIR}/scenarios.json`, "utf-8"));
 
 // codex -> (номер в шаблоне -> {number|null, status, score?, note})
 const mapping = Object.fromEntries(CODEXES.map((c) => [c, new Map()]));
@@ -204,20 +208,27 @@ const CODEX_TO_ADJ = {
   traffic: "Дорожного",
 };
 
+// Номер, для которого на сервере нет пары, нельзя оставлять в тексте как есть:
+// под тем же номером у сервера обычно лежит совсем другая статья.
+const DROPPED_MARK = " [нет на сервере]";
+const UNVERIFIED_MARK = " [⚠ не сверено]";
+
 function rewriteInline(text, stats) {
   let out = text.replace(SHORT_REF_RE, (m, label, number) => {
     const res = resolveRef(LABEL_TO_CODEX[label], number);
     stats[res.status === "dropped" ? "unresolved" : res.status]++;
-    if (!res.number) return m;
-    if (res.number === number && res.codex === LABEL_TO_CODEX[label]) return m;
-    return `${CODEX_TO_LABEL[res.codex]} ${res.number}`;
+    if (!res.number) return m + DROPPED_MARK;
+    const mark = isUnverified(res) ? UNVERIFIED_MARK : "";
+    if (res.number === number && res.codex === LABEL_TO_CODEX[label]) return m + mark;
+    return `${CODEX_TO_LABEL[res.codex]} ${res.number}${mark}`;
   });
   out = out.replace(VERBOSE_REF_RE, (m, word, number, adj) => {
     const res = resolveRef(ADJ_TO_CODEX[adj.toLowerCase()], number);
     stats[res.status === "dropped" ? "unresolved" : res.status]++;
-    if (!res.number) return m;
-    if (res.number === number && res.codex === ADJ_TO_CODEX[adj.toLowerCase()]) return m;
-    return `${word} ${res.number} ${CODEX_TO_ADJ[res.codex]} кодекса`;
+    if (!res.number) return m + DROPPED_MARK;
+    const mark = isUnverified(res) ? UNVERIFIED_MARK : "";
+    if (res.number === number && res.codex === ADJ_TO_CODEX[adj.toLowerCase()]) return m + mark;
+    return `${word} ${res.number} ${CODEX_TO_ADJ[res.codex]} кодекса${mark}`;
   });
   return out;
 }
@@ -258,6 +269,9 @@ for (const s of template.scenarios) {
       stats[res.status]++;
       const next = { ...ref, codex: res.codex, number: res.number };
       if (isUnverified(res)) next.unverified = true;
+      // в примечаниях шаблона — его подпункты, сроки и граммовки («п.5», «до 4 лет»,
+      // «свыше 8 г»): на другом кодексе они неверны, а наказание видно в самой статье
+      if (next.note && /\d/.test(next.note)) delete next.note;
       return next;
     })
     .filter(Boolean);

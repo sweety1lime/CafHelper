@@ -19,12 +19,13 @@ const FLOORS = { criminal: 120, procedural: 40, administrative: 40, traffic: 70,
 const CODEXES = Object.keys(FLOORS);
 
 const REF_LABELS = { УК: "criminal", ПК: "procedural", КоАП: "administrative", ДК: "traffic" };
-const INLINE_REF_RE = /\b(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
+// \b в JS понимает только латиницу: перед кириллицей граница слова не находится
+const INLINE_REF_RE = /(?<![А-Яа-яЁёA-Za-z])(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
 
 // Регекспы наказаний — копия src/lib/penalty.ts (parsePunishment); скрипты ESM,
 // TS-файл отсюда не импортировать. При изменении там — обновить тут.
 function parsesAsPunishment(p) {
-  return /до\s+(\d+)\s*(?:лет|год)/i.test(p) || /\$\s?([\d\s.,]*\d)|([\d][\d\s.,]*\d|\d)\s?\$/.test(p);
+  return /(\d+)\s*(лет|года?|месяц[а-яё]*|мес\.)(?![а-яё])/i.test(p) || /\$\s?(\d[\d\s.,]*\d|\d)|(\d[\d\s.,]*\d|\d)\s?(?:\$|долл)/.test(p);
 }
 
 function readJsonIf(path) {
@@ -100,7 +101,9 @@ export function validateServer(serverId) {
       for (const text of texts) {
         for (const m of (text ?? "").matchAll(INLINE_REF_RE)) {
           const codex = REF_LABELS[m[1]];
-          if (!numbersByCodex[codex]?.has(m[2]))
+          // помеченное adapt-scenarios.mjs «[нет на сервере]» — уже осознанно без статьи
+          const marked = text.startsWith(" [нет на сервере]", m.index + m[0].length);
+          if (!marked && !numbersByCodex[codex]?.has(m[2]))
             warnings.push(`сценарий «${s.id}»: в тексте ссылка ${m[1]} ${m[2]}, такой статьи нет`);
         }
       }
