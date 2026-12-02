@@ -12,6 +12,13 @@ export const CODEX_LABELS: Record<CodexId, { short: string; full: string; nav: s
 
 export const CODEX_IDS: CodexId[] = ["criminal", "procedural", "administrative", "traffic", "laws"];
 
+// Поправка опубликована (обычно Google-документом), но в тексте на форуме её нет,
+// и принята ли она — неизвестно. Пишется слоем data/amendments/
+export interface OpenAmendment {
+  note: string;
+  source: string; // ссылка на документ поправки
+}
+
 // Статья кодекса (плоская, после загрузки из JSON)
 export interface Article {
   id: string; // `${codex}-${number}`
@@ -24,6 +31,7 @@ export interface Article {
   priority?: string; // приоритет розыска (УК)
   flags?: string; // F/R/CR — федеральная/розыск/через суд
   tags: string[];
+  openAmendments?: OpenAmendment[];
 }
 
 // Формат файла кодекса в data/servers/<id>/<codex>.json
@@ -43,6 +51,7 @@ export interface CodexFile {
       priority?: string;
       flags?: string;
       tags?: string[];
+      openAmendments?: OpenAmendment[];
     }[];
   }[];
 }

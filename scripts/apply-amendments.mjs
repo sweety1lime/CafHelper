@@ -22,9 +22,14 @@
 //         { "codex": "criminal", "op": "replaceCodex", "chapters": [ { "title": "…", "articles": [ … ] } ] }
 //       ]
 //     },
-//     { "source": "…", "post": 7, "skipped": "почему не применено" }
+//     { "source": "…", "post": 7, "skipped": "почему не применено",
+//       "open": [                     // поправка опубликована, но принята ли — неизвестно
+//         { "codex": "criminal", "number": "16.10.1", "note": "в тексте ★★★★, в поправке ★★★★★" }
+//       ] }
 //   ]
 // }
+// open есть и у применённых, и у пропущенных записей: статья получает openAmendments
+// ({ note, source }), и приложение показывает у неё пометку со ссылкой на документ.
 // set: статья ищется по номеру (в законах — внутри chapter, chapter обязателен);
 // найдена — заменяются переданные поля; нет — добавляется в chapter (или в конец),
 // и тогда title обязателен.
@@ -112,6 +117,22 @@ function applyOp(codexes, op) {
   return `неизвестная операция «${op.op}»`;
 }
 
+function markOpen(codexes, item, source) {
+  const codex = codexes[item.codex];
+  if (!codex) return `open: нет кодекса «${item.codex}»`;
+  if (item.codex === "laws" && !item.chapter) return `open ${item.number} в законах без chapter`;
+  if (!item.note) return `open ${item.number} без note`;
+  const hit = findArticle(codex, String(item.number), item.chapter);
+  if (!hit) return `open: статьи ${item.number} нет`;
+  const a = hit.ch.articles[hit.i];
+  // слой может накладываться повторно (apply-amendments.mjs после convert-all) — без дублей
+  a.openAmendments = [
+    ...(a.openAmendments ?? []).filter((o) => o.source !== source || o.note !== item.note),
+    { note: item.note, source },
+  ];
+  return null;
+}
+
 export function applyAmendments(serverId, { write = true, log = console.log } = {}) {
   const dir = join("data/amendments", serverId);
   if (!existsSync(dir)) return { patches: 0, ops: 0, problems: [] };
@@ -125,9 +146,15 @@ export function applyAmendments(serverId, { write = true, log = console.log } = 
   let patches = 0;
   let ops = 0;
   let skipped = 0;
+  let open = 0;
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
     const layer = JSON.parse(readFileSync(join(dir, file), "utf-8"));
     for (const p of layer.patches ?? []) {
+      for (const item of p.open ?? []) {
+        open++;
+        const err = markOpen(codexes, item, p.source);
+        if (err) problems.push(`${file} · пост ${p.post ?? "?"} · ${err} (${p.source ?? "без источника"})`);
+      }
       if (p.skipped) {
         skipped++;
         continue;
@@ -147,7 +174,10 @@ export function applyAmendments(serverId, { write = true, log = console.log } = 
       writeFileSync(join("data/servers", serverId, `${c}.json`), JSON.stringify(json, null, 2) + "\n", "utf-8");
     }
   }
-  log(`  поправки ${serverId}: документов применено ${patches}, операций ${ops}, пропущено ${skipped}, проблем ${problems.length}`);
+  log(
+    `  поправки ${serverId}: документов применено ${patches}, операций ${ops}, пропущено ${skipped}, ` +
+      `с неясным статусом ${open}, проблем ${problems.length}`,
+  );
   for (const pr of problems) log(`    ✗ ${pr}`);
   return { patches, ops, skipped, problems };
 }

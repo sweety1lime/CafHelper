@@ -83,6 +83,23 @@ test("кодексы: ссылка на статью копируется в ф�
   expect((await clipboardWrites(page)).at(-1)).toMatch(/^УК \d+(\.\d+)* — /);
 });
 
+test("статья с неясной поправкой помечена и ведёт на документ", async ({ page }) => {
+  await openApp(page, "seattle");
+  await page.getByPlaceholder(SEARCH_PLACEHOLDER).fill("злостное неисполнение приговора суда");
+  const row = articleRow(page, "УК 16.10.1");
+  await expect(row).toBeVisible();
+  const card = page.locator("div.cursor-pointer").filter({ has: row });
+  await expect(card.getByText("⚠ поправка: статус неясен")).toBeVisible();
+
+  await row.click();
+  await expect(card.getByText(/в документе поправки — ★★★★★/)).toBeVisible();
+  await card.getByRole("button", { name: "Открыть документ поправки" }).click();
+  const opened = await page.evaluate(() =>
+    window.__tauriCalls.filter((c) => c.cmd === "plugin:opener|open_url").map((c) => String(c.args.url)),
+  );
+  expect(opened.at(-1)).toMatch(/^https:\/\/docs\.google\.com\/document\/d\//);
+});
+
 test("вкладка «Правила»: категории и карточки", async ({ page }) => {
   await openApp(page);
   await page.getByRole("button", { name: "Правила", exact: true }).click();
