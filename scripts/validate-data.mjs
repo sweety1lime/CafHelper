@@ -80,6 +80,16 @@ export function validateServer(serverId) {
         if (a.punishment?.trim() && !parsesAsPunishment(a.punishment)) unparsedPunishments++;
       }
     }
+    // два закона с одним названием — или тема выложена на форуме дважды (старая и новая
+    // редакции), или пост-поправку с полным текстом закона приняли за отдельный закон
+    if (codex === "laws") {
+      const seen = new Set();
+      for (const chapter of data.chapters ?? []) {
+        const key = chapter.title.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
+        if (seen.has(key)) warnings.push(`laws: два закона с названием «${chapter.title}»`);
+        seen.add(key);
+      }
+    }
     stats[codex] = total;
     numbersByCodex[codex] = numbers;
     if (total === 0) errors.push(`${codex}: 0 статей`);

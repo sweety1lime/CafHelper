@@ -1,5 +1,6 @@
 // Конвертирует выкачанные raw-каталоги в базы приложения:
-// classify -> majestic2json ×4 -> build-laws -> поправки (apply-amendments) -> validate.
+// classify -> majestic2json ×4 -> build-laws -> поправки (apply-amendments) -> validate
+// и проверка полноты разбора (check-coverage: весь ли текст тем попал в базу).
 // Прошедшим валидацию серверам ставит hasData:true в data/servers.json
 // и draft:true в сгенерированные JSON (снимается вручную после сверки).
 //
@@ -10,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { applyAmendments } from "./apply-amendments.mjs";
+import { coverageReport, formatTopic } from "./check-coverage.mjs";
 import { classifyDir } from "./lib/classify.mjs";
 import { validateServer } from "./validate-data.mjs";
 
@@ -60,6 +62,9 @@ for (const serverId of targets) {
   const amendments = applyAmendments(serverId);
 
   const res = validateServer(serverId);
+  // потерю текста не видно по числу статей — её ловит только сверка с выкачкой
+  for (const t of coverageReport(serverId).filter((t) => t.flagged))
+    res.errors.push(`${formatTopic(t)} — node scripts/check-coverage.mjs ${serverId} --lines`);
   const ok = res.errors.length === 0 && problems.length === 0 && amendments.problems.length === 0;
   for (const e of res.errors) console.log(`  ✗ ${e}`);
   const statLine = Object.entries(res.stats).map(([k, v]) => `${k}:${v}`).join(" ");
