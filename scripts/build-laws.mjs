@@ -16,9 +16,7 @@ const OUT = `data/servers/${server}/laws.json`;
 // поправки в поздних постах). Закон в laws.json — одна глава, поэтому при нумерации
 // «Статья 1» заново в каждой главе номер статьи становится «глава.статья» (гл. X ст. 2 → 10.2);
 // повтор номера главы («Глава III» дважды) сдвигает нумерацию дальше.
-function parseLaw(path) {
-  const text = readFileSync(path, "utf-8");
-  const lawTitle = text.split("\n")[0].trim() || path;
+function parseLaw(text, lawTitle) {
   const { chapters, perChapterNumbering } = parseCodex(text, "laws", { perChapterThreshold: 2, preamble: true });
 
   const articles = [];
@@ -37,6 +35,26 @@ function parseLaw(path) {
   return { title: lawTitle, articles };
 }
 
+const POST_SEPARATOR = "===== СЛЕДУЮЩИЙ ПОСТ =====";
+const LAW_TITLE_RE = /^(?:Конституционный\s+)?(?:Закон|Кодекс)\s.*[«"“]/i;
+const FIRST_ARTICLE_RE = /^[СC]татья\s+1(?!\d|\.\d)/m;
+
+// Сборник («Свод законов о государственных службах», Майами): каждый следующий пост —
+// отдельный закон со своим названием и своей «Статьёй 1». Одной темой парсер принял бы
+// одинаковые номера разных законов за поправки и затёр бы ими друг друга
+function splitCompilation(text) {
+  const parts = [];
+  for (const post of text.split(POST_SEPARATOR)) {
+    const clean = post.replace(/[​﻿]/g, "");
+    const first = clean.split("\n").map((l) => l.trim()).find(Boolean) ?? "";
+    if (parts.length && LAW_TITLE_RE.test(first) && FIRST_ARTICLE_RE.test(clean.replace(/^[ \t]+/gm, "")))
+      parts.push({ title: first, posts: [post] });
+    else if (parts.length) parts.at(-1).posts.push(post);
+    else parts.push({ title: post.split("\n")[0].trim(), posts: [post] });
+  }
+  return parts.map((p) => ({ title: p.title, text: p.posts.join(POST_SEPARATOR) }));
+}
+
 // Кодексы (УК/ПК/КоАП/ДК) определяются по заголовку темы и конвертируются
 // отдельно (majestic2json.mjs); сюда идёт всё остальное.
 const { lawFiles, problems } = classifyDir(RAW_DIR);
@@ -44,9 +62,11 @@ for (const p of problems) console.warn(`  ⚠ ${p}`);
 
 const chapters = [];
 for (const { file } of lawFiles.sort((a, b) => a.file.localeCompare(b.file))) {
-  const law = parseLaw(join(RAW_DIR, file));
-  if (law.articles.length > 0) chapters.push(law);
-  console.log(`  ${law.title.slice(0, 70)} — статей: ${law.articles.length}`);
+  for (const part of splitCompilation(readFileSync(join(RAW_DIR, file), "utf-8"))) {
+    const law = parseLaw(part.text, part.title || file);
+    if (law.articles.length > 0) chapters.push(law);
+    console.log(`  ${law.title.slice(0, 70)} — статей: ${law.articles.length}`);
+  }
 }
 
 const result = {

@@ -26,7 +26,8 @@
 //   ]
 // }
 // set: статья ищется по номеру (в законах — внутри chapter, chapter обязателен);
-// найдена — заменяются переданные поля; нет — добавляется в chapter (или в конец).
+// найдена — заменяются переданные поля; нет — добавляется в chapter (или в конец),
+// и тогда title обязателен.
 //
 // Использование:
 //   node scripts/apply-amendments.mjs <serverId> [--check]
@@ -96,7 +97,9 @@ function applyOp(codexes, op) {
       for (const f of FIELDS) if (op[f] !== undefined) a[f] = op[f];
       return null;
     }
-    if (!op.text && !op.title) return `set: новой статье ${op.number} нужен title или text`;
+    // без title это почти всегда правка существующей статьи, чей номер сдвинулся после
+    // изменения разбора форума, — молча добавленная безымянная статья скрыла бы это
+    if (!op.title) return `set: статьи ${op.number} нет, а для новой нужен title`;
     let ch = op.chapter ? findChapter(codex, op.chapter) : null;
     if (!ch && op.chapter) {
       ch = { title: op.chapter, articles: [] };
