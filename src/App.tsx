@@ -131,7 +131,7 @@ export default function App() {
 
           {bundle.draft && (
             <div className="mx-3 mt-2 shrink-0 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-200/90">
-              ⚠ База — черновик: тексты статей требуют сверки с форумом сервера
+              ⚠ База собрана с форума автоматически — в важном деле сверь статью с первоисточником
             </div>
           )}
 

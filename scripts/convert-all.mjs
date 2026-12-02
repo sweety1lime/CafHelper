@@ -1,26 +1,29 @@
 // Конвертирует выкачанные raw-каталоги в базы приложения:
-// classify -> majestic2json ×4 -> build-laws -> validate.
+// classify -> majestic2json ×4 -> build-laws -> поправки (apply-amendments) -> validate
+// и проверка полноты разбора (check-coverage: весь ли текст тем попал в базу).
 // Прошедшим валидацию серверам ставит hasData:true в data/servers.json
 // и draft:true в сгенерированные JSON (снимается вручную после сверки).
 //
 // Использование:
 //   node scripts/convert-all.mjs [--only=newyork,detroit]
-//
-// atlanta уже сверена — её draft не трогаем.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { applyAmendments } from "./apply-amendments.mjs";
+import { coverageReport, formatTopic } from "./check-coverage.mjs";
 import { classifyDir } from "./lib/classify.mjs";
 import { validateServer } from "./validate-data.mjs";
 
 const RAW_ROOT = "data/raw";
 const SERVERS_ROOT = "data/servers";
-const REVIEWED = new Set(["atlanta"]); // базы, сверенные человеком — draft не ставим
+// базы, сверенные человеком после последней выкачки — им draft не ставим
+const REVIEWED = new Set();
 
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+// каталоги с «_» — не серверы (например, _rules от scrape-rules.mjs)
 let targets = readdirSync(RAW_ROOT, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
   .map((d) => d.name);
 if (only) targets = targets.filter((t) => only.includes(t));
 if (!targets.length) {
@@ -56,9 +59,13 @@ for (const serverId of targets) {
   } catch {
     console.log("  ✗ build-laws упал");
   }
+  const amendments = applyAmendments(serverId);
 
   const res = validateServer(serverId);
-  const ok = res.errors.length === 0 && problems.length === 0;
+  // потерю текста не видно по числу статей — её ловит только сверка с выкачкой
+  for (const t of coverageReport(serverId).filter((t) => t.flagged))
+    res.errors.push(`${formatTopic(t)} — node scripts/check-coverage.mjs ${serverId} --lines`);
+  const ok = res.errors.length === 0 && problems.length === 0 && amendments.problems.length === 0;
   for (const e of res.errors) console.log(`  ✗ ${e}`);
   const statLine = Object.entries(res.stats).map(([k, v]) => `${k}:${v}`).join(" ");
   console.log(`  ${ok ? "✓" : "✗"} ${statLine} (предупреждений: ${res.warnings.length})`);

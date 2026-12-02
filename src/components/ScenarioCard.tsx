@@ -14,7 +14,7 @@ type Section = "refs" | "phrases" | "pitfalls";
 
 // Инлайн-аккордеон внутри карточки: раскрытый сценарий показывает только
 // порядок действий, остальное — за кликом (иначе карточка выше окна)
-function SectionToggle({
+export function SectionToggle({
   label,
   count,
   open,

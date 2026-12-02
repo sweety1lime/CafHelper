@@ -1,0 +1,557 @@
+{
+  "server": "seattle",
+  "patches": [
+    {
+      "source": "https://docs.google.com/document/d/17rZFONxb-AI-qSJ_2vgymxZkZEQhl2By8qcatPKQ6Q4",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 1,
+      "skipped": "ст. 11.1: новый штраф 50.000–100.000$ — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13; текст статьи и примечание совпадают"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wW14HtfK1TYKxuEtThYvsRazEldGbKyIkiNDPRWzCK8",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 2,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14y9PI45lD3stlcms9zND2X3YqRZs8ldCCx_Rd_uVTYM",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 19.2 ★★★ «Жестокое обращение со служебным животным» с исключением; срок и штраф из документа заменены таблицей ст. 5.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Ig-kATwLyBBz_xYgpq5ewXlQfZFTZstwITDpvcx_3cY",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 4,
+      "skipped": "уже в основном тексте: ст. 12.8.1 «…гражданскими лицами оружия или спец. средств государственного образца…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XRFYzhSAIOwo24uliPDdtckYU_376KueOhjdlX9SdXY",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 5,
+      "skipped": "ст. 13.5: порог для сотрудников гос. структур 4 → 5 грамм — в основном тексте осталось «от 4 грамм»; коллизию со ст. 8.1 АК сняли иначе: в ст. 8.1 АК добавлено «гражданскими лицами» (тема АК, пост 4). Поправка, судя по всему, не принята",
+      "open": [
+        {
+          "codex": "criminal",
+          "number": "13.5",
+          "note": "Поправка поднимает порог для госслужащих с 4 до 5 граммов, а в тексте на форуме осталось «от 4 грамм». Похоже, не принята: ту же коллизию с АК решили правкой ст. 8.1 АК."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/11N2WbSLCXYklRFKlGx0LJDa-78VeqSmOjrJfbZ4PV1M",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 13.3 без примечания о лицензии KNN"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11wFHL2_6zN_eTlhY1xKwFFMbEu5mRiexbUmk9UxDbl4",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 7,
+      "skipped": "документ озаглавлен «Поправка в Трудовой кодекс», но меняет ст. 17.1 и 17.2 УК («Умышленное и/или неоднократное…») — основной пост новее: обе статьи в редакции поста 32 («…государственного служащего…»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1M4vgVNJ-Hjat_XrM6ebNkox5eOOT-QkdrU9Yn2SjSxw",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 8,
+      "skipped": "ст. 17.10 → «Управление транспортным средством с поддельной накладной» ★★★ — основной пост новее: эта норма теперь ст. 17.9 ★★★ (пост 34), а ст. 17.10 — «Ложный вызов о похищение и/или заложниках»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15X3F8EQg21B9GDqeNGAn_Jz5FXG9ZE2MU4_R384DGD0",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 9,
+      "skipped": "ст. 13.4 «…или частей растений, содержащих наркотические вещества» — уже в основном тексте; ст. 13.5 — основной пост новее (редакция поста 14 с исключением для DB/CID и DEA/K-9)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IE5iHZfMDQ7ecHmoNU_-ltTni4nYcuVzb5AJXs6RHkM",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 10,
+      "skipped": "уже в основном тексте: ст. 16.10 разделена на 16.10, 16.10.1, 16.10.2 с указами министров и губернатора; санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13. Расхождение: у ст. 16.10.1 в основном тексте ★★★★, в документе ★★★★★",
+      "open": [
+        {
+          "codex": "criminal",
+          "number": "16.10.1",
+          "note": "В тексте на форуме приоритет ★★★★, в документе поправки — ★★★★★. От этого зависит наказание по таблице ст. 5.13."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rLRZkLvHaXaGsC_4TJvQR05kqPqfIElaaRZxacyFcbM",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 11,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1v-K88e1j3qz-cmWer8VnT05FasouqaDgkrldTXy-b_M",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 12,
+      "skipped": "гл. XVIII: санкции с увольнением с военной службы и новыми штрафами — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13; диспозиции ст. 18.1–18.6 совпадают"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qs4zyKXUDYxeEJT_a1U5wtMNCSx24dUmTcCwz63GrYM",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 13,
+      "skipped": "уже в основном тексте: ст. 10.7 и 10.8 без «из хулиганских побуждений»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1v0di8eMyWMCcROFZTwQLKrrptyJK8itWLQ29H1eJPJk",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 14,
+      "skipped": "уже в основном тексте: ст. 13.5 с исключением для DB и CID при внедрении, DEA и K-9 при исполнении"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LNPySi-57nTW6xk5SfwsqejdLjTyVelNRFHcRO4vf_0",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 15,
+      "skipped": "ст. 6.1: добавлен штраф 20.000–40.000$ — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13 (★★★ допускает штраф)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1cAvOsbqzdX3RLqQoHFP120c5xVWWD2ptRlpSNmK9eyo",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 16,
+      "skipped": "уже в основном тексте: ст. 10.6 упразднена, ст. 10.7 «Умышленные уничтожение или повреждение чужого имущества»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/166nW5tW5wCraYkCbE_RnKutyUkQZG9VzOlGRT8pV9qM",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 17,
+      "skipped": "уже в основном тексте: оскорбление в присутствии представителя власти перенесено из ст. 17.9 в ст. 12.15 ★★"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18s7mnum-iVQD_eqgK7mlvnFRIakftteHsDDKY4vkN5k",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 18,
+      "skipped": "уже в основном тексте: ст. 2.6 без п. 2.6.2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1mu9GTk6dpD4yTXXLldHrAcq9bHV2lX3OAVOxPszJZMY",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 19,
+      "skipped": "ст. 10.5 и 10.5.1: добавлены штрафы — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13; диспозиции совпадают"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Wsdq_tgh0JOnkevEp0ZVY2WRs0V1GIDOYTIAJe_7yM0",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 20,
+      "skipped": "законопроект по ст. 16.1.2: диспозиция «…деятельности прокурора, в том числе неповиновение его законному требованию» уже в основном тексте; срок 3–5 лет заменён приоритетом ★★★★ по ст. 5.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14qbHYdppL89KEqOfuu8ymtXHKu-JatsnkXpuoSK6PDI",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 21,
+      "skipped": "ст. 16.1.2: санкция «от 3 до 5 лет либо штраф» — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13 (★★★★)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1oBfsBCa2MkZRe7UMG8MtcXTGX08XaTu2H0VYLImNePo",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 22,
+      "skipped": "в документе только «Было» (ст. 16.17 со сроком 3–5 лет), «Стало» нет; основной пост содержит более позднюю редакцию ст. 16.17 (пост 34)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1kTkA27ejXFvfO-YZU6M3noHN2no3rrJt_FK0iPf3I_Y",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 23,
+      "skipped": "ст. 13.5: добавлен штраф 50.000–80.000$ — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13 (★★★★★, замена штрафом не допускается)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VIuPH-JWESIqYleV4yVSqkLupMcbuIZDp5_7uugGD-o",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 24,
+      "skipped": "ст. 6.1 с примечанием об однократном воздействии — уже в основном тексте; штраф к ст. 17.2 — основной пост новее (санкции по ст. 5.13)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bq4QSz4Y9hyIXjwadcbRlvrs56M0no6XBdmlxlu5-QU",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 25,
+      "skipped": "уже в основном тексте: ст. 5.8.1 «Лицо, совершившее преступление, может быть освобождено на месте…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1O74jB8FZz90wL-vYRJgIHaKpovvl0kLyrIlVZB28724",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 26,
+      "skipped": "ст. 19.1: добавлен штраф — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13; диспозиция и ★★★ совпадают"
+    },
+    {
+      "source": "https://docs.google.com/document/d/13P6joKTt53Iyl9dm_8t8C6WzGZBV_JTbNcTjdGeqOfg",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 27,
+      "skipped": "уже в основном тексте: ст. 16.1.1 ★★ (ФЕДЕРАЛЬНЫЙ); срок и штраф заменены таблицей ст. 5.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LmRWZo7asVBMk7E9_WHI671V91fUN5JNGboD6BKqi7c",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 28,
+      "skipped": "ст. 17.10 «Ложный вызов о похищение и/или заложниках» уже в основном тексте (★★★★); штраф 30.000–100.000$ заменён таблицей ст. 5.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1o3bxYzhQo_fKA1PS28oV--dj9y5_8-rfSEY1-8Wfv5k",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 29,
+      "skipped": "поправка 527: уже в основном тексте — ст. 17.5 «Самоуправство … если такими действиями причинен существенный вред…»; санкция по ст. 5.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1cYb-hVMLw1r--6oHLFPHDHoihHLyKQUDInAqOIYbJn4",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 30,
+      "skipped": "ст. 12.15: добавлен штраф 10.000–30.000$ — основной пост новее: санкции в статьях отменены, наказание задаётся приоритетом розыска по таблице ст. 5.13 (★★)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1FUYqqZl6SREiKYeV3n12j508YxG5OOKt8g867uKi59g",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 31,
+      "skipped": "поправка в Закон «Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас» (ст. 5 ч. 4, советник губернатора исключён из перечня первых лиц) — уже в основном тексте закона"
+    },
+    {
+      "source": "https://docs.google.com/document/d/178njaSDcROh8wD25P7YCCtji5MiNMsvAXyEzZfkjOW4",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 32,
+      "skipped": "уже в основном тексте: ст. 17.1 и 17.2 «…государственного служащего при исполнении им своих должностных обязанностей…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16hn9zNGgShcbn1z1tYD6TtO03pu4yeoIBK0jytI4kX8",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 33,
+      "skipped": "уже в основном тексте: ст. 16.10 ★★★★"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18NhW5s67eNZW-AeeMToXsRnEs4X69woayY7kCRn7BOA",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 34,
+      "skipped": "уже в основном тексте: ст. 17.9 ★★★"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ItSLLWDE05nKtq1VEjLUpcEccSygvzIsJVbvxdT9ftA",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 34,
+      "skipped": "уже в основном тексте: ст. 17.10 ★★★★"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Yz6_mIQhPVJZtVK_dOlBz1gmaw-k8zpHOJq1q3MB-0w",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 34,
+      "skipped": "законопроект №599 (ст. 1.6, 1.10, 5, 5.3, 5.9, 5.10): всё уже в основном тексте, кроме п. 5.9.3 — там осталась прежняя редакция «По решению суда/ордеру прокуратуры … в диапазоне ★-★★★★★», в документе «По решению суда … от одной до пяти звёзд». Основной пост переиздан позже (п. 5.9.4 и ст. 5.13 не из этого документа) — оставлено как в основном тексте, нужна проверка человеком",
+      "open": [
+        {
+          "codex": "criminal",
+          "number": "5.9",
+          "note": "Законопроект №599 меняет п. 5.9.3 («по решению суда … от одной до пяти звёзд»), а в тексте на форуме осталась прежняя редакция с ордером прокуратуры."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Zy9DdQqQDQQcR__HeQJs50V80jhCotOotGQd1YQ_ydo",
+      "thread": "Уголовный кодекс штата Сан-Андреас",
+      "post": 34,
+      "skipped": "уже в основном тексте: ст. 16.17 в новой редакции (штрафы, компенсации и судебные издержки; официальное уведомление)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1sXl9rmY9FOsYXRUK7UBzivgujs2jawS7WS-b10F_L5w",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 1,
+      "skipped": "ст. 7.19–7.21 (Министерство финансов) — основной пост новее: ст. 7.19 в редакции поста 6, ст. 7.20 «Нарушение законодательства в финансовой сфере» 50.000–100.000$, ст. 7.21 теперь другая статья (услуги организации без лицензии)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/156Zriwels_NqxcgkHtIsJ7-6JKux6u7yRAhwRRk_HlE",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 2,
+      "skipped": "№331: уже в основном тексте — ст. 5.1 «Отвлечения сотрудника прокуратуры…», штраф до 20.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1x9CnE5dd5YoS7IgSQ30xLQRWDdd3AeVXf8RpdV1QEn8",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 3,
+      "skipped": "ст. 7.1 упразднена — уже в основном тексте; ст. 8.1 — основной пост новее (редакция поста 4 «…гражданскими лицами…»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1sODhgO2EC5Jqg1_ZzGnjxIPyPWER4K1cCvhNgydGeaM",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 4,
+      "skipped": "уже в основном тексте: ст. 8.1 «…гражданскими лицами в количестве менее 5 граммов…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1fbrTwSNY3TnqskSC4vp5GW5ECDYHfso7q5Hw_j5hP_E",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 5,
+      "skipped": "уже в основном тексте: ст. 2.7 (дресс-код частного адвоката) удалена, глава II заканчивается ст. 2.6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1yjxDgg4URI5XlQVtKQPHUQNqBrjx9rvNc8uSjmgks3c",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 7.19 «…по запросу Министра Финансов или его заместителей»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1aTaPYITwp-1KCikk1UWMumZUmUWTGuZowvFuvgkUvGI",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 7,
+      "skipped": "уже в основном тексте: ст. 7.10 «…пожарных и санитарных проверок… (PSID/DI)», штраф ответственному лицу 50.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1mc3HyzKbXKXtdAmQJdu2TmYTfJze21fd7X3mBThdIr0",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 8,
+      "skipped": "уже в основном тексте: ст. 1.7 «Общие правила назначения административного наказания», ч. 1–6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12rSkMzxhCdvq19uWLBl5A6957zg2xA3XUwMrmFD8zvA",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 8,
+      "skipped": "уже в основном тексте: ст. 1.14 «Административное задержание»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bnZi-W5ppgsWVgX008nQM4dmJZ1Dyaz_kKVz149gbmg",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 9,
+      "skipped": "законопроект №584: уже в основном тексте — новое название гл. VII и ст. 7.22 о государственной волне"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1CBR-8YXyAzhPILZvBYoiX6PAKJ2KZs7Mcl5xuNgd3ow",
+      "thread": "Административный кодекс штата Сан-Андреас",
+      "post": 9,
+      "skipped": "уже в основном тексте: ст. 7.2 (штраф на организацию 20.000$) и ст. 7.15 «Отказ от проведения проверки пожарной безопасности»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1y5pNDuc17ZtTaXoYMLgbBNC7X9v_YX-jbhGiTonuNwE",
+      "thread": "Дорожный Кодекс штата Сан-Андреас",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 18.3 с примечанием о работе FIB и SANG"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Hl9h_yISRXSuUwi3u4MyxcM5oZ-YI46ILrDfofWA0GM",
+      "thread": "Дорожный Кодекс штата Сан-Андреас",
+      "post": 2,
+      "skipped": "в документе только «Было» (ст. 29.1 в той же редакции, что в основном тексте), «Стало» нет — менять нечего"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bGB4SzhyTAVV3OTOevcvSm-iVdpRddK1Rpg6Lw5h71k",
+      "thread": "Дорожный Кодекс штата Сан-Андреас",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 42, штраф от $1000 до $5000"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1q5H2J5DcJZfSbjZy0zcm9GF4343iMG--YuGf8ygEb_I",
+      "thread": "Дорожный Кодекс штата Сан-Андреас",
+      "post": 4,
+      "skipped": "уже в основном тексте: ст. 43 «К специальному транспорту относиться любой транспорт государственных организаций» и ст. 23 с исключением у территории EMS (в основном тексте ссылка исправлена на ст. 23 вместо ст. 16)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1iCkjv5Hr_Gy3hALdkPsI2k90tkZfqxi6tznIWCuosqc",
+      "thread": "Дорожный Кодекс штата Сан-Андреас",
+      "post": 5,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XdX4oVwKifVp1RJV2Jj0pB2WORw5GnW0G6RzPffC2vk",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 17 ч. 5 (адвокат цитирует основание для освобождения, вызов прокурора)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bJ-WEvNI37Yn6MKG8eFe4njs74LwUj6oFBCL9fa_2e4",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 17 ч. 5 с примечанием о неприезде прокурора"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1R8cOs31jLA0_suagpL26ucuzuEqGHSM8mI0lV98c-rI",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 4,
+      "skipped": "ст. 26 (арест «на срок, установленный действующим законодательством») — основной пост новее: ст. 26 в редакции законопроекта №598. Нового п. «д» ст. 23 (доставлять задержанного кратчайшим путём, нарушения посторонних игнорировать) в основном тексте нет, в ст. 23 только п. «а»–«г»; основной пост переиздавался позже — оставлено как в основном тексте, нужна проверка человеком",
+      "open": [
+        {
+          "codex": "procedural",
+          "number": "23",
+          "note": "Поправка добавляет п. «д»: доставлять задержанного кратчайшим путём, нарушения посторонних игнорировать. В тексте на форуме только п. «а»–«г»."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1m5UKeaNFwfChlQo-tBUxvlxDggj9fi0GDwnwLpA68s4",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 5,
+      "skipped": "гл. XI: новая ст. 37 «Розыск граждан» вместо ст. 37–38 — основной пост новее: ст. 37 в более поздней редакции (п. 2.3.1, 3.1, 4.4 — пост 14, исключение к п. 1.2.1 — пост 20), ст. 38 в основном тексте нет; глава сохранила прежнее название «Федеральный розыск и боло-розыск»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16T8Dgd68F1BDkkZ1Rooh3wmbZI4A7eHHRZ6TVXU2X2w",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 18 ч. 1 п. «г» с главой коллегии адвокатов или его заместителем"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1keZWSKRJDS7niktbKJSgnW2041v481WkNpNw-Yy-7Jo",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 7,
+      "skipped": "ст. 35: исключения о компетенции SANG, USSS и об отсутствии директора FIB уже в основном тексте, но в перечне статей для SANG нет 17.4 (в документе «17.1, 17.2, 17.3, 17.4, 12.7…»). Других документов по этому перечню нет — оставлено как в основном тексте, нужна проверка человеком",
+      "open": [
+        {
+          "codex": "procedural",
+          "number": "35",
+          "note": "По поправке в перечне статей для SANG есть ст. 17.4 УК, в тексте на форуме её нет."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1N8b3qkK3ni0RArHEtqcoAVkZqJlx8cTymQGh2AahL3A",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 8,
+      "skipped": "уже в основном тексте: ст. 21 ч. 2 «…уголовного или административного штрафа…», примечание убрано"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Y5GZoNpdwe-H5JLQGvx5H04kGeEgXY9HIpaHFCRk4gM",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 9,
+      "skipped": "уже в основном тексте: ст. 36, примечание 1 «В ситуациях, когда есть обоснованный риск…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ml7806JuppE5Io4qPhbN5Rlee-fctCDBn-B-UNQnZkw",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 10,
+      "skipped": "уже в основном тексте: ст. 28 ч. 6 с исключением об изъятии предметов у госслужащих"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1tJoZIA4xXmrCIxlZPObJP7r2Ge12KzbERgF7FsUtVsw",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 11,
+      "skipped": "уже в основном тексте: ст. 17 ч. 4, новая формулировка правила Миранды"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1DlUL4SUOO2bpW4bLGQ84AJw0rBXvYQYpv0qCc6GQZ_s",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 12,
+      "skipped": "ст. 17 ч. 2 (звонок адвокату по письменному соглашению) — основной пост новее: ч. 2 в редакции законопроекта №573"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15KzeTb1Bshq0XSjwwknFNwWqvATCF87OauB84_0h6kI",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 13,
+      "skipped": "ст. 30 — основной пост новее: ч. 1 и ч. 3–5 в редакции законопроекта из поста 24"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1sCLPtiXPE8TcVgjDs1r5rOZQLGuc0w8rrpgNxroJ3io",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 14,
+      "skipped": "уже в основном тексте: ст. 37 п. 2.3.1, 3.1, 4.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hoGqplquBjIfCVQE6qavy331_FKgYqd4g3YG9nKJk2w",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 15,
+      "skipped": "уже в основном тексте: ст. 36 ч. 3 о размещении личного номерного опознавательного знака"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1txpuhH3JLnZUktYHGSZsrHEtH8AORQv2Eh76L2THVR8",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 16,
+      "skipped": "уже в основном тексте: ст. 36, исключение «…стал свидетелем преступления…»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1mRPBHd5cP9B7vF57igO12RaG5W-zyUPQp_z1v5uATEM",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 17,
+      "skipped": "уже в основном тексте: ст. 18 ч. 1 п. «в» без «или по собственной инициативе»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1i9wYERxy_yXvqXXNz5iHW6x6JuJLw5J6m-FQ0YBhdl8",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 18,
+      "skipped": "уже в основном тексте: ст. 16 ч. 2 п. «а», «б», «г» и ст. 36 — «преступление» вместо «правонарушение»; только в п. «в» ст. 16 в основном тексте осталось «совершившее правонарушения» (в документе «преступления») — мелкая редакционная разница, оставлено как в основном тексте"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LVxrUoN9OR5xqgCZdqbG1YXF8U69CQ9R2_pEiskdaMg",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 19,
+      "skipped": "ст. 17 ч. 2, ст. 18, 19, 20 — основной пост новее: ст. 17 ч. 2 по законопроекту №573, ст. 19 по №550 и №598, ст. 20 п. «г» и исключение по №598 и №587, ст. 18 п. «е» в более поздней редакции"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JyeWutZjqvGr1H4k-2anFicY2Z5iq728lHZK9AAF_uQ",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 20,
+      "skipped": "уже в основном тексте: ст. 37 п. 1.2.1 с исключением и ст. 6 с примечанием о боло-розыске"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IzIMfTZ5jY3yMMeXdi2HONSGsFFvFZAkquC-kRJlPe0",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 21,
+      "skipped": "ст. 76 «Офис генеральной прокуратуры…» — основной пост новее: ст. 76 в редакции законопроекта №598"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12c6LM6G2iJMPiuNaBOJQU_Aa_uyAryBxujJpxMj3a_A",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 22,
+      "skipped": "уже в основном тексте: ст. 42 ч. 1 «в течении 48 часов»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VuTToBMrO_UVJsinvPSLUSceJiRYPFowAlvk-mGsKqQ",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 23,
+      "skipped": "ACT №530 — поправка в Закон «О Министерстве Юстиции и Прокуратуре штата Сан-Андреас» (п. 23.6: убраны кураторы отделов, мэры и их заместители), к ПК не относится. В основном тексте закона п. 23.6 в старой редакции. Тот же документ опубликован в теме закона (пост 5) — решается в слое законов"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1iwoo8EBTwAV3C05_wM8d0fqD05A1TVhxcpgjGg4bvVM",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 24,
+      "skipped": "уже в основном тексте: ст. 30 ч. 3–5 о временном отстранении от должности"
+    },
+    {
+      "source": "https://docs.google.com/document/d/150NLyaSlA8q-3EUYMz7RdQ0s5Rb1WVV8",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 25,
+      "skipped": "законопроект №550 (ст. 19 ч. 2–3): уже в основном тексте, ч. 3 в ещё более поздней редакции (пост 27)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1B8LHW_UDOqZl2lVc9F1rVX_r8RQW8zgSxLNx69rZ6Tk",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 26,
+      "skipped": "законопроект №551: уже в основном тексте — ст. 74 ч. 3 без «ч. 1» у статей УК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Q93nxtV1gCCTtrFBB6uCV2n-na40hRs6_Lh_8z6SGng",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 27,
+      "skipped": "уже в основном тексте: ст. 19 «По истечению 10 минут после его принятия…» и ст. 36 примечание 5 без повтора про запирающие устройства"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1SxE90FanZ-B2GO8ujCYS_MH0INgvwPRoOCdW2dzbvZc",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 28,
+      "skipped": "законопроект №573 (ст. 17, 18, 56): уже в основном тексте"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WWq8QobdPDaj7fXVy6MBl97q_6EoTb3Q7TubQisi1vg",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 29,
+      "skipped": "законопроект №586: уже в основном тексте — ст. 56, примечание 1 к ч. 11.5 и ч. 14.4 о праве сохранять молчание"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1vwE83XVpYqEu1BQQeboBp_-zmHLwykaZRNFCjNeFW6s",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 29,
+      "skipped": "законопроект №587: уже в основном тексте — исключение к п. «д» ч. 1 ст. 20"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Xwi7_T7KHGdQVDSHIvTf6fftRllEvSEymcaqmTH1y5A",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 29,
+      "skipped": "законопроект №594: уже в основном тексте — ст. 29 ч. 2.2 об осмотре транспортного средства"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bFXGsRvJxSjJeNZzHIS7fMjH3mn0JqiNWa9yPLLZNyM",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 29,
+      "skipped": "законопроект №598 (ст. 19, 20, 26, 27, 64, 66, 76, 77): всё уже в основном тексте, кроме ч. 2–3 ст. 76 — там остались прежние «…срок, установленный ч. 1 настоящей статьи, может быть продлен до 3 суток» и «В случае, предусмотренного пунктом б … мотивированное постановление», в документе «Решения о возвращении или прекращении дела оформляются мотивированным постановлением». Основной пост правили и помимо документа (в ст. 19 ч. 5 нет «сведениями из официальной базы данных») — оставлено как в основном тексте, нужна проверка человеком",
+      "open": [
+        {
+          "codex": "procedural",
+          "number": "76",
+          "note": "Законопроект №598 переписывает ч. 2–3 (решение о возвращении или прекращении дела), а в тексте на форуме остались прежние ч. 2–3 о продлении срока до 3 суток."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lKpmKXVx3GNfMlS6n8f0wAIaFNaIvnnHmkmDItq6-eE",
+      "thread": "Процессуальный Кодекс штата Сан - Андреас",
+      "post": 30,
+      "skipped": "законопроект №605 (заголовок про Закон о СМИ, по сути ст. 33 ПК «Выпуск под залог»): уже в основном тексте"
+    }
+  ]
+}

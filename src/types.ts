@@ -12,6 +12,13 @@ export const CODEX_LABELS: Record<CodexId, { short: string; full: string; nav: s
 
 export const CODEX_IDS: CodexId[] = ["criminal", "procedural", "administrative", "traffic", "laws"];
 
+// Поправка опубликована (обычно Google-документом), но в тексте на форуме её нет,
+// и принята ли она — неизвестно. Пишется слоем data/amendments/
+export interface OpenAmendment {
+  note: string;
+  source: string; // ссылка на документ поправки
+}
+
 // Статья кодекса (плоская, после загрузки из JSON)
 export interface Article {
   id: string; // `${codex}-${number}`
@@ -24,6 +31,8 @@ export interface Article {
   priority?: string; // приоритет розыска (УК)
   flags?: string; // F/R/CR — федеральная/розыск/через суд
   tags: string[];
+  part?: string; // глава внутри закона («Глава VI. Ордера»); chapter у законов — сам закон
+  openAmendments?: OpenAmendment[];
 }
 
 // Формат файла кодекса в data/servers/<id>/<codex>.json
@@ -43,6 +52,8 @@ export interface CodexFile {
       priority?: string;
       flags?: string;
       tags?: string[];
+      part?: string;
+      openAmendments?: OpenAmendment[];
     }[];
   }[];
 }
@@ -127,9 +138,52 @@ export interface ServerDataBundle {
   articles: Article[];
   scenarios: Scenario[];
   quickPhrases: QuickPhrase[];
+  roles: RolePack[];
   codexNames: Partial<Record<CodexId, string>>;
   updated: string;
   draft: boolean;
+}
+
+// ── Ролевые наборы: ответы на вопросы игрока конкретной роли (адвокат и т.п.) ──
+// Живут в data/servers/<id>/roles.json — номера статей у каждого сервера свои.
+
+// Ссылка на норму. Текст нормы в карточку не копируется: приложение берёт цитату
+// из текущей статьи сервера по якорю, и если якоря в ней больше нет (закон
+// переписали) — показывает предупреждение, а не устаревший текст.
+export interface RoleCitation {
+  codex: CodexId;
+  number: string;
+  law?: string; // для codex = "laws": фрагмент названия закона (главы laws.json)
+  part?: string; // «ч. 1 п. «в»» — для подписи ссылки
+  anchor: string; // фрагмент текста статьи, вокруг которого строится цитата
+}
+
+export interface RolePoint {
+  text: string;
+  cite?: RoleCitation[];
+}
+
+export interface RoleCard {
+  id: string;
+  question: string;
+  keywords: string[];
+  answer: string; // коротко, 1–2 предложения
+  basis: RolePoint[]; // на чём это основано
+  requests?: RolePoint[]; // что вправе потребовать / сделать
+  ifRefused?: RolePoint[]; // если отказали
+  pitfalls?: RolePoint[]; // на чём ловят
+  phrases?: string[]; // готовые фразы в чат
+}
+
+export interface RolePack {
+  id: string; // "lawyer"
+  title: string; // «Адвокату»
+  cards: RoleCard[];
+}
+
+export interface RolesFile {
+  updated: string;
+  roles: RolePack[];
 }
 
 // ── Пины: закреплённый контент в отдельном мини-окне со своим хоткеем ──

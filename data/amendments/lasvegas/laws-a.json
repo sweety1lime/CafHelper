@@ -1,0 +1,656 @@
+{
+  "server": "lasvegas",
+  "patches": [
+    {
+      "source": "https://docs.google.com/document/d/1qVM9qJTSKhx7AAZmL1HqaQDUZHxzUPKjIuaSBl-J3AI",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 1,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (гл. 14 «Отвод»; отводы теперь — Раздел IV)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1o1YTPtFKXqMwgvSaH3x5H5p3zHstDlDg3s9nmyckeKM",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 2,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (термины п. 1.19–1.23)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1oLzhwyIuq3x_Ac6oIC4SObsp1Gg5SNsB-A5ChP5ywDE",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 3,
+      "skipped": "по существу поправка к порядку задержания (вызов адвоката, звонок, вызов прокурора — это норма ПК), ошибочно озаглавлена как поправка в Судебный кодекс; в действующем ПК этот порядок изложен в более поздней редакции, применять старую нельзя"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1onfRi7h47QAzJxMtfvLrEtP2sQ5Gb5mivAtcwSq5FWM",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 4,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (определение судебного прецедента, п. 1.22)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1W1DPqFppg6uwR-my8TsLgKxhEEq4hElGsJQIv0bsKAo",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 5,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (гл. 16 «Взаимодействие судов и участников судопроизводства»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/140k9tU-D4rgJlbV5UWRL2OP34B9Y_MWJjjWoFkenvIY",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 6,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (определение истца, п. 1.13)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PyR2gcVx7XhS0Y-uoSKHc3STqIqiG-qgDbUMXwKWg24",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 7,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (назначение федерального прокурора при проверке Офиса Генпрокурора)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1-7k-8PWBNUE0MKF0BKNAxi7ZPj_-e9usqnlXFKctXZQ",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 8,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 1.25 о правилах приёма исков)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12rghbP1F68q7YGLMM9htWXYxTNzLYjYVTjWME7vmde0",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 9,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 1.15, гл. 3)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1s8A9IAZUSPwXfkeuXX8ev4lwIVM-gYVA0eNcCloLZwY",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 10,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 3.6, 10.10)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1KsoXHf0CwNtdrLadknsvCPSvvEMxK1uo4SbUUFD1dAQ",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 11,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 10.10 о пределе компенсации)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LfXyQ8B0NoTdWC5VWtbMWjalPuRGue_kTqKT52uhj50",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 12,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 3.5)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JimWm1lE0yRwjT426UWxiDRztl8tZF7a9HBfXMVIgZo",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 13,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется («Поправка №1»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hjoXNKQdTw06oIif2huBYjMNA2ml-DZ_7Bo2f8V7VmU",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 14,
+      "skipped": "полный текст прежней редакции кодекса (гл. 1… с пунктами 1.1…); заменён редакцией судебной реформы в основном посте"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wSSRPmJwVvSJ3u5Vb384RkRw0a8Ks7-xuGhmnOJ3-Yo",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 15,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (п. 12.10)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ITwSUYSDOcyST_OJyGcl2aIKFZzI-utP8ha8OCds0DY",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 16,
+      "skipped": "поправка к прежней редакции кодекса (до судебной реформы): основной пост — полный текст в редакции судебной реформы (пост 17) с иной структурой и нумерацией, текст этой поправки там не используется (гл. 2, 4 — пакет Федерального суда от 12.04.2025)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1yoQJjulQS9StBoUMmx-HAqvJdMwICd7_z_qeayUxMBE",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 17,
+      "skipped": "уже в основном тексте: основной пост — полный текст кодекса в редакции этой судебной реформы (с учётом поправок постов 19–20)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1g7XN3JI3Bf38X4LJXbi1M-tgSxnKNiKt",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 18,
+      "skipped": "не применено, нужна проверка человеком: «Проект поправок» к ст. 13, 21, 29; в основном посте эти статьи в редакции «Было», хотя более поздние поправки (посты 19–20) туда внесены полностью — похоже, проект не принят",
+      "open": [
+        {
+          "codex": "laws",
+          "chapter": "Судебный кодекс штата San Andreas",
+          "number": "13",
+          "note": "Опубликован проект поправок к ст. 13, 21 и 29, но в тексте на форуме эти статьи прежние, хотя более поздние поправки внесены. Похоже, проект не принят."
+        },
+        {
+          "codex": "laws",
+          "chapter": "Судебный кодекс штата San Andreas",
+          "number": "21",
+          "note": "Опубликован проект поправок к ст. 13, 21 и 29, но в тексте на форуме эти статьи прежние, хотя более поздние поправки внесены. Похоже, проект не принят."
+        },
+        {
+          "codex": "laws",
+          "chapter": "Судебный кодекс штата San Andreas",
+          "number": "29",
+          "note": "Опубликован проект поправок к ст. 13, 21 и 29, но в тексте на форуме эти статьи прежние, хотя более поздние поправки внесены. Похоже, проект не принят."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1uoISBjHSHG3i7Rlxd9w1UHOarF0KDVHX",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 19,
+      "skipped": "уже в основном тексте: исправления ссылок, нумерации, сроков обращения и обжалования, отмена судебных пошлин и др. (поправки 1–18)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12N6TcTuGUDxK3iDUlFFrB60_J92hcaa6",
+      "thread": "Судебный кодекс штата San Andreas",
+      "post": 20,
+      "skipped": "уже в основном тексте: поправки 1–13 (ст. 27, 28, 49, 53, 57, 60, 82, 83, 85, 88, 90, 92, 102, 109, 124 и др.)"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/konstitutsiya-shtata-san-andreas.1235033/",
+      "thread": "Конституция штата San Andreas",
+      "post": 0,
+      "summary": "весь текст Конституции из основного поста темы: нумерация статей начинается заново в каждой главе, и конвертер склеил одноимённые статьи разных глав (в базе оставалось 25 статей из ~130). Номер статьи = «глава.статья»",
+      "skipped": "текст закона совпадает с разбором основного поста конвертером — отдельная операция не нужна"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1N0P8RBt5IyYi0y09OPymqHSm8o1HpiOSTI4C860V964",
+      "thread": "Конституция штата San Andreas",
+      "post": 1,
+      "skipped": "в основном тексте более поздняя редакция: Глава V «Судебная власть» переписана целиком, статьи о подсудности Верховного суда в прежнем виде нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1uIhJ-hnxZDBlQuXfLQFLYAr79dh-LRDlKB1WmreiJpc",
+      "thread": "Конституция штата San Andreas",
+      "post": 2,
+      "skipped": "уже в основном тексте: Глава IV, ст. 4 (Губернатор — верховный главнокомандующий)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JVvFJCCHHvLSr7Z7RGo279Hk8GZ6LmPFgi7q0kpIwgs",
+      "thread": "Конституция штата San Andreas",
+      "post": 3,
+      "skipped": "уже в основном тексте: Глава IV, ст. 5 (всеобщая амнистия)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Z9bQiaxHOaInt5-r_t1L1hAYsjzY0DSl1WWMu2KhNNM",
+      "thread": "Конституция штата San Andreas",
+      "post": 4,
+      "skipped": "уже в основном тексте: Глава III, ст. 2, п. 4 (временно исполняющий обязанности конгрессмена)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_ls7jD8iAMaDUPE-lwgj2Z6yDkB7W3MizAyQ6JB6NSk",
+      "thread": "Конституция штата San Andreas",
+      "post": 5,
+      "skipped": "в основном тексте более поздняя редакция: Глава V переписана целиком (назначение судей — ст. 12)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1J5FiP6w03PLZo26RSfcmlj9pwFT9qq4YxR1U30jT5i0",
+      "thread": "Конституция штата San Andreas",
+      "post": 6,
+      "skipped": "уже в основном тексте (в более поздней редакции): иерархия законодательной базы — Глава II, ст. 9"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ZwInrD0tklUcjGiWx8mi-xVFNKiKgeI2VCh_GWPEFoA",
+      "thread": "Конституция штата San Andreas",
+      "post": 7,
+      "skipped": "в основном тексте более поздняя редакция: Глава V переписана целиком"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15jxCNWoA4_6_R4Q8DQ7fA_i-7Y39ae2WoWQCZzpdijQ",
+      "thread": "Конституция штата San Andreas",
+      "post": 8,
+      "skipped": "в основном тексте более поздняя редакция: Глава V переписана целиком"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1r4gLxn4BwKlLUrDffLZNTuaVbSsz71QdFrUQI9MfzBc",
+      "thread": "Конституция штата San Andreas",
+      "post": 9,
+      "skipped": "в основном тексте более поздняя редакция: Глава V переписана целиком (17 статей)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15Z1lzoYM040CV-owhGahwyr-reY0NarvzpwC_K6ttBo",
+      "thread": "Конституция штата San Andreas",
+      "post": 10,
+      "skipped": "не применено, нужна проверка человеком: поправка убирает из Главы IX, ст. 3 утверждение поправок Федеральным судьёй, но в основном посте, куда внесена вторая поправка этого же поста (Глава IV, ст. 6) и более поздние, ст. 3 осталась в прежней редакции; документ следующего поста удалён (HTTP 410)",
+      "open": [
+        {
+          "codex": "laws",
+          "chapter": "Конституция штата San Andreas",
+          "number": "9.3",
+          "note": "Поправка убирает утверждение поправок Федеральным судьёй; в тексте на форуме ст. 3 главы IX прежняя, хотя вторая поправка того же поста внесена."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1W4UtscbTfoDc5i7B-OXCt-Z772x19_QubVsel7G2ZXM",
+      "thread": "Конституция штата San Andreas",
+      "post": 10,
+      "skipped": "уже в основном тексте: Глава IV, ст. 6 (помилование, отсрочка и замена наказания)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1BUW2fMn78Tq7uJ3qKOiUgajSEsaAfSV_OrJa-zZSa7g",
+      "thread": "Конституция штата San Andreas",
+      "post": 11,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MOoGVV6kNkBiJKUBfK_fcB02yOnpjim0YnPeMNfpQEg",
+      "thread": "Конституция штата San Andreas",
+      "post": 12,
+      "skipped": "уже в основном тексте: поправки 1–10 (Глава II, ст. 8; Глава III, ст. 1, 2, 5, 7, 9; Глава VIII, ст. 15, 18)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MhfyET1fR4efCBrj7lvnaeFKOZBJVCYKeWt7P4urQxg",
+      "thread": "Трудовой кодекс штата San Andreas",
+      "post": 1,
+      "skipped": "в основном тексте более поздняя редакция ст. 9–9.2 (руководство, старший состав)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Sna3NUINxapRFJGdLWbk2f8TnrKpiO4OSDdYwF0hRrs",
+      "thread": "Трудовой кодекс штата San Andreas",
+      "post": 2,
+      "skipped": "в основном тексте более поздняя сводная редакция (в неё вошла и следующая поправка к ст. 40): ст. 37 — запрет на увольнение и перевод только на время расследования, ст. 38 — увольнение по собственному желанию"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1McW4HgxxwP3RlqNopw-W2OixhN-7YL6wwOuQlE3MtJo",
+      "thread": "Трудовой кодекс штата San Andreas",
+      "post": 3,
+      "skipped": "уже в основном тексте: примечание и исключение к ст. 40"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18HgiEIiA65-71YIMzbCfnIvFVUa8hQEsIRtepbKGUhI",
+      "thread": "Кодекс этики и служебного поведения Штата San Andreas",
+      "post": 1,
+      "skipped": "уже в основном тексте: исключение для государственных адвокатов в ст. 18"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lvm0op8zcI9D0uqnY8dfaSCxi-6WOV3Ibqm7tYpcnVU",
+      "thread": "Кодекс этики и служебного поведения Штата San Andreas",
+      "post": 2,
+      "skipped": "уже в основном тексте: новая редакция дресс-кода — ст. 31, 31.1, 32"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/zakon-o-statuse-territorii-i-osobykh-ob-yektakh-shtata-san-andreas.1235479/",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 0,
+      "summary": "весь текст закона из основного поста темы: конвертер не распознал нумерацию «1.» / «1.1», в базе было 0 статей. Подписи спойлеров с картинками визуализации опущены",
+      "skipped": "текст закона совпадает с разбором основного поста конвертером — отдельная операция не нужна"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VYx9Bx_CAX0QpbKUWT4tpQsuvlrvG9lqIz5KVP8lBO8",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 5,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qLcJfL4lBjjxN0aPcn-tcXgiT8qaKPOby091bNDBgnE",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 6,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1nLrwbzZG8btDO14hAA2e3rq6QgP1UhgfFMXKtO9r1Jc",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 7,
+      "skipped": "уже в основном тексте (в более поздней редакции): министр нацбезопасности в перечне п. 2.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TX2iBufkyNcG12X7qUDv7MhUY-o85FLGsbrAkGbiijA",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте (в более поздней редакции): сопровождающие и органы USSS в перечне п. 2.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15Bc-t2FuKWY6kxTdoENG3B6-vlH2AUUsBsjh01OGJ5A",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 9,
+      "skipped": "уже в основном тексте (в более поздней редакции): доступ IB и прокуроров к закрытым зонам — п. 2.8"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bFbGJMNCjHynk5M7uT7PkxulBMF7M5Dnzck4idKWY5U",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 10,
+      "skipped": "в основном тексте более поздняя редакция перечня закрытых территорий — п. 2.15"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1M6Uqae2p2eINp34KvBUHf1SSERtbEFj3iMu_XoI1dR4",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 11,
+      "skipped": "уже в основном тексте: примечание об идентификационных знаках в КПЗ — п. 2.12"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1vrspVzKMXviDcNVQds6afJ6AWlb-jQxmYOxudYpWO-A",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 12,
+      "skipped": "уже в основном тексте (в более поздней редакции, без USMS): полномочия USSS — п. 2.17 и 3.16"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14zxqzXhwKWikQdx1iAq6bCIeD4gtYakuzE1ZBpJqe9E",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 13,
+      "skipped": "уже в основном тексте: Military Journalist Weazel News — п. 2.11.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1f_3VGkxaK4FxXRCeaDv1h2l-tBYyGccDOmii50TY16w",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 14,
+      "skipped": "уже в основном тексте: сотрудник EMS на месте задержания — п. 2.11.2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19FMXJLN5FMggrvPsRnOj-mIpUZIW_0nj5xW14aTuN3Y",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 15,
+      "skipped": "уже в основном тексте (в более поздней редакции): перечень п. 2.4 без советника губернатора"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Yi3saojYtk6WUsjPXRHFYqUoBdCKNjr055vHikEAkQ4",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 16,
+      "skipped": "в основном тексте более поздняя редакция: п. 2.14 (начальство задержанного — по вызову по волне департамента), п. 2.15 (этажи Капитолия), п. 2.16"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hY06pHznIXUSjWBMh7TPkUqGKgs1iQpCahzsKrXoE30",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 17,
+      "skipped": "уже в основном тексте: комнаты отдыха медучреждений в перечне п. 2.15"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qe_1SlTMcOWdnt2-wtWlitLtmBzc3pxEnygHxR5_OmU",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 18,
+      "skipped": "в основном тексте более поздняя редакция п. 2.4 — без мэра (должности мэра нет и в действующем законе «О Правительстве»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1K8eoLgXvCHSbxhgLOc7eHFSTcCoLz9xSNPLan4N74JQ",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 19,
+      "skipped": "уже в основном тексте (в более поздней редакции, без USMS): основание доступа USSS — п. 2.17, полномочия на режимных объектах — п. 3.16"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IRezP-tGA0Y0vpvjIoXFvPiGcNtEo33Z8Bo9L1EYJ0M",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 20,
+      "skipped": "уже в основном тексте: зал голосования в Капитолии — п. 4.7"
+    },
+    {
+      "source": "https://docs.google.com/document/d/13W8IZviap3ZhbMWIdxphTCZ_PwEBLGUs0uPwGqVdpuQ",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 21,
+      "skipped": "заменена следующей поправкой (пост 22); действующая редакция п. 2.7 — в основном тексте"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1db4I6T3nGTtCfLUJcSAf154GA0-LLDtZde4EtVb7DBs",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 22,
+      "skipped": "уже в основном тексте: доступ Заместителей Министра Безопасности — п. 2.7"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1axyFgV4vZwxsTQw2dlkegOPU3ie5IXUR-LvifuodNjs",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 23,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Nyrzbcz7FtXU0goYXLXgR57gHOYxgRbwQY8qnthMWQ8",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 24,
+      "skipped": "уже в основном тексте (в более поздней редакции): парковки медучреждения — п. 2.15, крыша здания в Sandy Shores — примечание к п. 2.16"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1UWyMWkP3IlxcteWSAufjzOLkWfJZ8fTSMq5oNFl9h4A",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 25,
+      "skipped": "уже в основном тексте: территории из визуализации в п. 1.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/17EZ5k-8rua7tZDoDIor9cbcLsni-dFWiYSTqpaZmdI4",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 26,
+      "skipped": "уже в основном тексте: остров Cayo Perico как режимный объект — п. 3.8, 3.12"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1U8IDakVFS1NMNtuvyIflnfALIW0yUOs2B6rDUvVc-WQ",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 27,
+      "skipped": "уже в основном тексте: адвокаты по вызову или приглашению — п. 2.11, 3.7"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1eWW2pSRiM2QURMMnt0WeT0lOSkVdIFnO",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San Andreas\"",
+      "post": 28,
+      "skipped": "уже в основном тексте: передача задержанных на территории Weazel News — п. 2.18"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1YnzpUz33PRokLtIX2X5zXd2v0Y-5oTGI",
+      "thread": "Закон \"О статусе Weazel News\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 25 «Доступ на территорию редакции и её охрана», п. 25.3–25.4"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/zakon-o-statuse-united-states-secret-service-shtata-san-andreas.1235510/",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 0,
+      "summary": "весь текст закона из основного поста темы: конвертер не распознал нумерацию «1.1», в базе было 0 статей",
+      "skipped": "текст закона совпадает с разбором основного поста конвертером — отдельная операция не нужна"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1g3BQPiyaPWmtRXUpNM2BsLIewRpvDlae0_H5RBI6BjI",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 1,
+      "skipped": "уже в основном тексте (в более поздней редакции): обязанности Федеральных Маршалов — п. 1.1 и 3.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Y8_HHgtLqrdljMd1lxAD05W4cWOg8_x6XflDg5aaduQ",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: проникновение в помещения по ордеру, приговору или постановлению — п. 3.1 (в заголовке документа ошибочно указан закон «О ношении масок»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/10rivF1n7zLM_tlF3nAkMpStVz6Bkpelr4KsM1ht9yoM",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 3,
+      "skipped": "документ закрыт (HTTP 401)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1X2QdbivEYddr51R37x8P0xN7-1hrpUtWv0DdyKmoAxw",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 4,
+      "skipped": "ст. 16 о неприкосновенности сотрудников USSS: в действующей редакции основного поста (переписан в формате глав, туда вошли более поздние поправки) этой статьи нет ни в старом, ни в новом виде; похоже, норма исключена — нужна проверка человеком"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ds-n8UJm6ouORZ2Ew_YWZ10byYHd5qyOfHlDw8xhaJQ",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: право устанавливать камеры видеонаблюдения — п. 3.2, пп. 15"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14VsGjwESn4MeHwT0gAwIw-PpCsigD1RVRqrS5MC4AcE",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 6,
+      "skipped": "уже в основном тексте (в более поздней редакции): состав Секретной службы — п. 4.1 (без деления на отделы USSS/USMS)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/124OxIIJVYxnPizlGKUCSYahtiVBvW3sCGP5-oz31gYA",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 7,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Q3atD1pSw-R4jPiaFGTAFHtfEPisSE1nVlcf1d2ynEg",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте: задержание с передачей FIB/LSPD/LSCSD, исполнение судебных актов — п. 3.1, право на действие — п. 3.3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hbVcyJAwNS4j98_j3oh0gOlmbGvxW0zyKAq3qyuRguw",
+      "thread": "Закон \"О статусе United States Secret Service штата San-Andreas\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: поддержка прокурорской проверки — п. 3.1, досмотр сотрудников проверяемой организации — п. 3.2, пп. 17"
+    },
+    {
+      "source": "https://docs.google.com/spreadsheets/d/1MAKEpHr4NEWi9ZZKkKCxkuojQ2aICYi8336koW9wvy4",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 0,
+      "skipped": "не поправка: таблица-реестр лицензий коллекционеров"
+    },
+    {
+      "source": "https://docs.google.com/spreadsheets/d/1tx4nXS4BgH_9TifFwTBCec9uwLj-Wg9i4-XGWs9FkMA",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 0,
+      "skipped": "таблица закрыта (HTTP 401); судя по основному посту — реестр организаций"
+    },
+    {
+      "source": "https://docs.google.com/spreadsheets/d/1JU6LY7U1lziHJSh50Xw25Mtca2RyPcH8BM3fx4pam50",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 0,
+      "skipped": "не поправка: таблица-реестр лицензий частных детективов"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/zakon-o-gosudarstvennykh-dokumentakh-shtata-san-andreas.1235467/",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 0,
+      "skipped": "не нужно: замена закона целиком была обходом ошибки разбора (нумерация «1.1»), теперь конвертер разбирает основной пост сам — без потерь текста"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PB7UkWgHejc4BddaTeQXuCsNNrM2Vgv9-FVVP5QSdxk",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ордера SA нет, RI авторизуют Генпрокурор и его заместители (п. 6.2.4)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1bLPIPBJVUExZryPffaYeaY4LzbSh9KICx343jv71ZvU",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: определение судебного акта — п. 4.3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rAVBxnTmzJasvnwlO2qH4FP7ssEGyOaVsB3RPii07js",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 3,
+      "skipped": "уже в основном тексте (в более поздней редакции): ордер CS — п. 6.2.5, сроки ордеров — п. 6.3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ust53M219lmUYOscEvkTpI0AmBR1-tbJ8T2Gemin7KA",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: водительские лицензии и основания их изъятия — п. 3.5–3.8"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1y8hrfm5omAyWkh9o_js4842Ejtx7t4BZT8z64I9kTVw",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 5,
+      "skipped": "лицензия парамедика (п. 11) отсутствует в сводной редакции основного поста, хотя туда вошли более поздние поправки (детектив — п. 3.15, акты, ордера) и нет ссылки на реестр парамедиков; похоже, норма исключена — нужна проверка человеком"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JcVPvLRhJWboDEFBTvLYp7-6weeFkXTfjkdBJo7q7kI",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: лицензия частного детектива — п. 3.15"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1G8Opa_lM17gR3xjBGEPXASUq8pdQMua1LtpJVztcrC8",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: положение об актах — Глава VII (п. 7.1–7.7)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1m1enq1z9eokDUNrKHUAkUbcbXnmrdgkDFS2AMFC6258",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте: ордера FW нет, CS и сроки ордеров — п. 6.2.5, 6.3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/10AG4gh0OYzZQcoMEX6c2MRz8CoGVN5mfukHchL6M7AA",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 9,
+      "skipped": "уже в основном тексте (в более поздней редакции): реквизиты особых документов — п. 4.7, ПНА — п. 7.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Eoc5YBM8OKnZC3LCk_sXB6wHa2Q48WgRsuGV0KekNkI",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 10,
+      "skipped": "уже в основном тексте (в более поздней редакции): лицензии на рыбалку и охоту — п. 3.1–3.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1arjn8hTShOkOIcUoS_8DZMW8jFZjl66cK8GBja0f5JY",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 11,
+      "skipped": "в основном тексте более поздняя редакция: изъятие лицензии коллекционера — п. 3.9.10 (перечень статей УК изменён после этой поправки)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1uRP3p6CZor1kuRwm8BMpJiwKZwnoULx5XcDBdPA5zDo",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 12,
+      "skipped": "уже в основном тексте (в более поздней редакции): перечень структур, исполняющих ордера, — вступление Главы VI (USSS вместо USMS)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14Wyh-LeXUNnxlMH4x83ovdPO86ZRBI7ZjM793ny3pjM",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 13,
+      "skipped": "уже в основном тексте: основания ордера CS — п. 6.2.5"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1fhGmxp4kfttyVZ_SMm3PuZhfwyCEbbWABLcK5mKIpBk",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 14,
+      "skipped": "уже в основном тексте: перечень статей УК в основаниях ордера CS исключён — п. 6.2.5"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1FX023wvCEvijg33l6Jf_4ZXbXwhpwcx-8NYusmd28iQ",
+      "thread": "Закон \"О государственных документах штата San-Andreas\"",
+      "post": 15,
+      "skipped": "уже в основном тексте (в более поздней редакции): кто авторизует ордер AS — примечание к п. 6.2.1"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/zakon-o-kollegii-advokatov-shtata-san-andreas.1235432/",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 0,
+      "summary": "весь текст закона из основного поста темы: конвертер не распознал нумерацию «1.1», в базе было 0 статей",
+      "skipped": "текст закона совпадает с разбором основного поста конвертером — отдельная операция не нужна"
+    },
+    {
+      "source": "https://docs.google.com/document/d/13Q1d0ukUKJmS2miM4bQG08n-0EEpQziQSt6sgUoKqJQ",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 8 «Стоимость и налог лицензии» вошла в п. 3.9 (в более поздней редакции — аккредитация 30.000$, продление 100.000$ в месяц)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/17aTbDWL_eCGit-PtWLQi7qY7-uIfTa1hyY4uZp_wjUs",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: п. 1.1–1.1.3 и примечание об адвокатском запросе"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1cwEU1G8lVe94qRM7NUt6Dud-G3isklPrRiqoyniLOYs",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: запреты при оказании услуг на договорной основе и во внесудебных процессах — п. 1.10 и 1.11"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_hfH-mr0jojkSnZg10XA24binVrz5A-hbB1Xs22eOvM",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: состав коллегии и примечание о стажёрах в преамбуле"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WijJ7qZvZ95lT2W5ATryUNq94ABaaVmX3ITMIWcgNBE",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: подчинение заместителям Генпрокурора и Главы коллегии — п. 1.9.3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1o3-Yu5WoBioJ-7ca1OsrYQX-BZXo5-ynbRh_4MduYMU",
+      "thread": "Закон \"О коллегии адвокатов штата San Andreas\"",
+      "post": 6,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://forum.majestic-rp.ru/threads/zakon-o-pravitel-stve-shtata-san-andreas.1235492/",
+      "thread": "Закон \"О Правительстве штата San-Andreas\"",
+      "post": 0,
+      "summary": "весь текст закона из основного поста темы: конвертер не распознал нумерацию «1.1», в базе было 0 статей",
+      "skipped": "текст закона совпадает с разбором основного поста конвертером — отдельная операция не нужна"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Rp0obA-vCiBUNSBcqzCJjEAaVASSSFPfoOp6Nm9kSLU",
+      "thread": "Закон \"О Правительстве штата San-Andreas\"",
+      "post": 1,
+      "skipped": "поправка к главам VIII–IX «Мэрия города Лос-Сантос» и «Мэрия округа Блейн» прежней редакции закона («О Кабинете Губернатора»); в действующем тексте (основной пост) этих глав нет, Глава VIII — «Аппарат Правительства»"
+    }
+  ]
+}

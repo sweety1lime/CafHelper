@@ -1,0 +1,508 @@
+{
+  "server": "sanfrancisco",
+  "patches": [
+    {
+      "source": "https://docs.google.com/document/d/1UTrmIet0qUKb6rh2f1HofubCZs_3ENwjpinaGB1rdbw",
+      "thread": "Административный кодекс штата SA",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 6.12 о предложении взятки в действующей нумерации — ст. 5.10 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WWDS0mqxxsF0018P2UOiSMIthGIDStkd8JVfOoa7pBE",
+      "thread": "Административный кодекс штата SA",
+      "post": 2,
+      "skipped": "уже в основном тексте: мелкое хулиганство — ст. 5.9 АК (в действующей редакции список примечания шире)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hfifgvJIraRdEaWWZE48vnCE7aFn6ST3MQce-KQ7GUk",
+      "thread": "Административный кодекс штата SA",
+      "post": 3,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.8 о требовании снять маску в действующем тексте нет — режим масок перенесён в Закон «О сокрытии личности», ответственность за сокрытие личности — ст. 5.13 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rK7O7ZiDQMy6_qRNSEjL3BXdsz7FUNci3YSMZx4bPTA",
+      "thread": "Административный кодекс штата SA",
+      "post": 4,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.8 о требовании снять маску в действующем тексте нет — режим масок перенесён в Закон «О сокрытии личности», ответственность за сокрытие личности — ст. 5.13 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1s-EMr5bZG13ZsMwReMNR2kcCNWnWiR-_y7C46zxokhI",
+      "thread": "Административный кодекс штата SA",
+      "post": 5,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): нецензурная лексика — ст. 5.3 АК, пометки (F) в действующей редакции не используются"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XAzc9Zi5U3Tv0kIshSUXfgYyX-WfpwWGK69fxK3hVAQ",
+      "thread": "Административный кодекс штата SA",
+      "post": 6,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.8 о требовании снять маску в действующем тексте нет — режим масок перенесён в Закон «О сокрытии личности», ответственность за сокрытие личности — ст. 5.13 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1SLqwK7igWYMk5qIKiNdgvhNv4cD4V0zMDMAUmkivLKA",
+      "thread": "Административный кодекс штата SA",
+      "post": 7,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): ст. 2.3 в действующей редакции перечисляет LSPD/LSCSD и прокуратуру, ФБР и USSS из неё убраны (см. пост 16)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Zw52M52shYioz8fMZCcxDJRXB5MynKYTBs0uQOr5LH0",
+      "thread": "Административный кодекс штата SA",
+      "post": 8,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.8 о требовании снять маску в действующем тексте нет — режим масок перенесён в Закон «О сокрытии личности», ответственность за сокрытие личности — ст. 5.13 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1fWUeJC7zuSBCS8EN8BBNRgBeVlfAVtjhqHZyMx-vBuI",
+      "thread": "Административный кодекс штата SA",
+      "post": 9,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.8 о требовании снять маску в действующем тексте нет — режим масок перенесён в Закон «О сокрытии личности», ответственность за сокрытие личности — ст. 5.13 АК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15d-gFlHm2bnnvUShs_l5LwbrySsF_Xtm8xpznxV7M1o",
+      "thread": "Административный кодекс штата SA",
+      "post": 9,
+      "skipped": "уже в основном тексте: рыболовство без разрешения — ст. 10.1 АК «Рыболовство без лицензии Fishing»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Iy5yYCcTjO44CYVmmSUrKKxUfiybM7xwqHXItOOuC1c",
+      "thread": "Административный кодекс штата SA",
+      "post": 10,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MP4z2voZUrre4cUGcv4rn0DFD8z5IQYXtfSVNdG6QSA",
+      "thread": "Административный кодекс штата SA",
+      "post": 11,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1CruOPUK3_De6wO8vWtZZfHjEJuqbplYxv9RDR1CVC0M",
+      "thread": "Административный кодекс штата SA",
+      "post": 12,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): статьи 6.13 об азартных играх в общественных местах в действующем тексте нет — не применяю, нужна проверка, не потеряна ли она при переписи"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Jv92g-Pn2c9Fmdx7LRglZzP-0yqu7qwvLjnhoaz4CcY",
+      "thread": "Административный кодекс штата SA",
+      "post": 14,
+      "skipped": "отменена поправкой поста 15 (ст. 6.14 о перевозке грузов удалена)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1N2nhzmHXYh6iXq8p-CUVmQZH22OXiVtdETyTfWm4mHw",
+      "thread": "Административный кодекс штата SA",
+      "post": 15,
+      "skipped": "удаляемой ст. 6.14 о перевозке грузов в действующей редакции АК нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TzAMXfHC2yjz5Yxw6QIUPiDi_leaDPAT57DauNMvkEE",
+      "thread": "Административный кодекс штата SA",
+      "post": 16,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): ст. 2.3 без ФБР/USSS и снятие пометок (F) уже в основном тексте; добавленной здесь ст. 7.1.1 (нарушение тайны голосования) в действующей редакции нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1DFsfs3jXTcVA2Yyr1-MM8ItYa3nkuAYl2XpuozDOYos",
+      "thread": "Административный кодекс штата SA",
+      "post": 17,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): проституция — ст. 7.2, воспрепятствование мед. помощи — 7.3, справки — 7.4"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wVnBxJY8lGycw1SY3EyEIpW5_2wt4qy8ZYXcPLCI2xY",
+      "thread": "Административный кодекс штата SA",
+      "post": 18,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): расширенная ст. 8.4 о проституции удалена поправкой поста 19, в действующей редакции — краткая ст. 7.2 «Занятие проституцией»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1AizhxVFFuW-gOZk_AwS1ReNRMc_uRUkJMHPYf9YJfTs",
+      "thread": "Административный кодекс штата SA",
+      "post": 19,
+      "skipped": "заменено последующей полной редакцией АК (основной пост в новой нумерации, перепись в посте 20): в действующей редакции ст. 7.2 «Занятие проституцией» в краткой форме"
+    },
+    {
+      "source": "https://docs.google.com/document/d/13paHxa7urTV7EdynF4205poIHxVtPBuQ-ZsfLmQnECg",
+      "thread": "Административный кодекс штата SA",
+      "post": 20,
+      "skipped": "полная редакция АК уже в основном тексте: текст совпадает дословно, кроме штрафов гл. 9 (в документе выше: 9.1 ч.2 — 400.000$, 9.3 — 500.000$, 9.4 — 500.000$/750.000$, 9.5 — 350.000$/500.000$/150.000$, 9.7 — 350.000$). Основной пост считаю более поздним: он подписан губернатором Ukio Dikeos, как все основные посты сервера, а такая же «перепись» Закона «О сокрытии личности» ссылается на статьи УК, которых в действующем УК нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1-9VHS4_z40yPrkYDqTkb1LHlZPPuNbcWlTdMhsEE6EE",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 64–68 гл. X совпадают"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1U28VBmU1oC6Mh1N4_L9lPQFFpq4B5KpbjyinYePGzg8",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 2,
+      "skipped": "уже в основном тексте: ст. 6 (позже уточнена постом 5), исключение в ст. 40, ст. 69"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1-Jt34s3AzKvXRAwaFlQErMzdiR6OukvvQ-iIaZm0zRA",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 3,
+      "skipped": "ст. 70 (20.000$) удалена постом 4 и добавлена заново постом 6 со штрафом 10000$ — в основном тексте версия поста 6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1mXA6JZcbvlIX_InfuJzhDd0ga_LKgSGeAVBwrbOdXBQ",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 4,
+      "skipped": "ст. 70 добавлена заново постом 6 — в основном тексте версия поста 6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/13R1IwSYUbcapnkWH0iYmbmrk7Pwqj5miBD6wZfPDu4U",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 5,
+      "skipped": "уже в основном тексте: ст. 6 без ФБР (NSB)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MVwJ6hujScTcTB1Od8O3lGFlkw9UH2vB1tXkq68OIA8",
+      "thread": "Дорожный кодекс штата SA",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 70, штраф 10000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/112OdrWVGXndsKIWeJwx5IKe4mT6g0oR32ecSOmwCgpw",
+      "thread": "Конституция штата SA",
+      "post": 1,
+      "skipped": "уже в основном тексте: Sec. 1.2 гл. III («Понятия “Конгресс” и “Сенат” тождественны») есть в основном посте. Самой Конституции в базе нет — конвертер не разбирает формат «Section N.»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1eL71VBFVGeVag5SxoBFGNuOVQfeBt4eujtZdN7K5XaE",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 1,
+      "skipped": "заменено постом 3: срок отсутствия сокращён до 5 дней — в основном тексте (ст. 11.4) версия поста 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Iv1e1ds97Svj6rIzswHioEqvqiwYiiEHfb4z6II8xt8",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 2,
+      "skipped": "уже в основном тексте: ст. 22.1 без перечня уголовной/административной ответственности"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1sqLj3NJ1DIabIMbq_WZS0Eviik1StwgEr3ybnFS11Ts",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 11.3 (24 часа) и ст. 11.4 (5 дней)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/10gR9jIUpY7gXEPehPyyaT-y45JEkWN4RjorIZ8ZP4GU",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 4,
+      "skipped": "уже в основном тексте: примечание к ст. 5.1 о решениях нового руководителя"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1aolunpeIKaq51X7SrVWbmxTmeueLCa-oCTeq1WM86i4",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 5,
+      "skipped": "уже в основном тексте: п. 11.6 о восстановлении в должности"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LEBHF78ia7BTdN9IYqM1U10H6WWU_qcglFWSrKzs1tk",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 20.1 (обращение в суд), ст. 25 в краткой редакции, гл. IX ст. 26–27 о дипломах"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TUsRVtTxOzs1cBzv49BGwfeJL39-R9bWt6En4oILIc0",
+      "thread": "Трудовой кодекс штата SA",
+      "post": 7,
+      "skipped": "уже в основном тексте: обязанность работодателя доводить причины взысканий через планшет (ст. 8.2)"
+    },
+    {
+      "source": "https://docs.google.com/spreadsheets/d/1UNmIeS1-vYGEoT0-ScQwgDZTd4ciuIbMJXTwZhyMM7U",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 0,
+      "skipped": "таблица-реестр разрешённой одежды из основного поста (приложение к ст. 26.1), не поправка"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Ppp4HOexc5jHLaOKFaTEgIMHJu5KOoI5-lvtCR0lTVM",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 26.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11wFmmNOR19ybIqmuHmn-XhjMF12JdXH0jbA5-H3PRVM",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 4,
+      "skipped": "примечание ст. 26 позже изменено постом 7 — в основном тексте версия поста 7"
+    },
+    {
+      "source": "https://docs.google.com/document/d/170whKRQHsh9q0aZY0AuGmMti0mB8te3sLkraLKz19ds",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 5,
+      "skipped": "уже в основном тексте: серьги в ст. 26; ст. 27 дальше изменена постом 6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Zyt0AhdMKw9hNPP7lrbKTmTm39ZL45ckQr6AYo6DDIs",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 6,
+      "summary": "ст. 27 Кодекса этики: восстановлен перечень запрещённых элементов дресс-кода и добавлена одежда из Реестра в исключение (в основном посте от этой редакции осталась только последняя строка)",
+      "ops": [
+        {
+          "codex": "laws",
+          "op": "set",
+          "chapter": "Кодекс этики и служебного поведения штата SA",
+          "number": "27",
+          "text": "Спортивная, пляжная одежда, шорты, светящаяся или яркого цвета обувь.\nНеопрятную, одежду содержащую элементы загрязнений, повреждений.\nЗапрещается ношение одежды с нанесенными на ней логотипами брендов, декоративными рисунками.\nИсключение: обувь с нанесенными логотипом бренда.\nГлубокие декольте, мини-юбки, одежда не прикрывающая живот более чем на половину, блестящая одежда, платья ярких цветов и с не деловым дизайном.\nГоловные уборы, кроме женского берета, меховых и иных шапок в зимнее время года, уборов находящихся в гардеробе государственной организации.\nЦветные и неестественные линзы для глаз.\nТатуировки на таких частях тела, как: кисти рук, лицо, шея.\nИсключение: Все татуировки с изображением криминальной и (или) игральной символики запрещены на всех частях тела.\nОкраска волос в неестественный цвет (например, красный, зеленый, розовый и др.). Волосы должны быть аккуратными, отвечать требованиям гигиены и не мешать использованию средств индивидуальной защиты и ношению снаряжения.\nНошение причесок неофициального стиля (ирокезы, дреды.).\nНанесение яркого макияжа и применение других средств значительно меняющих естественный облик (Пример: татуаж лица).\nУкрашения из металла, бижутерия и ювелирные изделия для мужчин.\nИсключение: наручные часы, серьги (неброские).\nЛюбой макияж для мужчин.\nИсключение: обувь с нанесенными логотипом бренда, одежда из Реестра Разрешенной Одежды"
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1anQfTtpjKBN7i0AtsoTzgkO7ipz2Ju7OALYya7ppTL4",
+      "thread": "Кодекс этики и служебного поведения штата SA",
+      "post": 7,
+      "skipped": "уже в основном тексте: примечание ст. 26 о стерильных перчатках только при хирургических манипуляциях"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15Rd0xtAxhs2kJGiz4942Z_k9tM6CDcH3XCNdnV3CRVg",
+      "thread": "Кодекс о доходах и налогообложении штата SA",
+      "post": 1,
+      "skipped": "уже в основном тексте: гл. 4 ст. 2 (24 часа), гл. 3 ст. 3, гл. 4 ст. 6. В базе этих статей нет — конвертер потерял гл. 1–6 кодекса (нумерация статей перезапускается в каждой главе)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ZPpMbZLPPiwtjix6sWotaJR3RAHrbDbN1Ko2zP-CZVE",
+      "thread": "Кодекс о доходах и налогообложении штата SA",
+      "post": 2,
+      "skipped": "уже в основном тексте: гл. 6 ст. 8 («Лицу»), гл. 1 ст. 4 без ЧВК/ЧОП, гл. 2 ст. 5 удалена. В базе этих статей нет — та же проблема конвертера"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1iGf4kBFyrdp6P5s_0sbqnHQdUkPJ9LKuV9xq0FAf4iw",
+      "thread": "Закон штата \"О кабинете губернатора\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: п. 3.2 (штрафы на организации), ст. 7 о мэрии"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Jf6C3gmIq072vWCvBOxmQqvhoJZDWtGtQ8z_KO1v2t8",
+      "thread": "Закон штата \"О кабинете губернатора\"",
+      "post": 2,
+      "skipped": "ст. 5.2 позже изменена постом 3 — в основном тексте версия поста 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hTv2RVC-nUP41onJT1oDD2rk3z14i24wIBzcm9dzayA",
+      "thread": "Закон штата \"О кабинете губернатора\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 5.2 в редакции поста 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1y9Ze2e-q69Wv1esCqQvLICrjU6oZUnDAYAeOp-LdrWw",
+      "thread": "Закон штата \"О кабинете губернатора\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: гл. VIII, ст. 8 о штабе министерств"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1jjW1-X-vAaik6HT2Bh4eJiBTjCQyRl4B7FiWdSWkI1o",
+      "thread": "Закон \"О сокрытии личности\"",
+      "post": 2,
+      "skipped": "заменено действующей редакцией закона (основной пост, гл. 1–4): статей в такой формулировке в нём нет — список мест перенесён в гл. 2 ст. 1 и гл. 3 ст. 2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1dXIF5u0ESgJNgLo__SMRwHn9tiEoqojwnJwNY_NBCe0",
+      "thread": "Закон \"О сокрытии личности\"",
+      "post": 3,
+      "skipped": "заменено действующей редакцией закона (основной пост, гл. 1–4): статей в такой формулировке в нём нет — исключение для госслужащих в гл. 3 ст. 1 без «предметов косметического эффекта»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/164oVp9oHtHvo27WrjveGdXQLx-Ae6vz2PX4ziMhSx3w",
+      "thread": "Закон \"О сокрытии личности\"",
+      "post": 4,
+      "skipped": "полный текст закона («перепись») уже в основном тексте; отличаются только ссылки на УК — в документе ст. 17.6, 17.12, 17.7, в основном посте 17.5, 16.12, 17.6 ч.1, и именно они совпадают с действующим УК (статьи 17.12 в нём нет). Основной пост новее"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1dFBFGn9f3qN6vRTBSrWA1VM9BrGVOSlehC2TkRKVfJ4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 2,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): лицензии KNN (лечебный каннабис) в действующем тексте нет, п. 11 гл. III — лицензия C"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1O2e1WwlCPqflPSsZUiwBvo6-aK7_pBFM-yUBcF9EALk",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 3,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): гл. III (коллекционер, CDWL, парамедик) с другими ценами и нумерацией; изъятие лицензий удалено редакцией от 16.04.2025"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1aFPQwEGVC2hDsR_ZCUPIqA5UKQ4i8oNTOoMjafNRjVU",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 4,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): п. 9.2 об аннулировании лицензии на оружие удалён редакцией от 16.04.2025"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Skahc5q6cfLwASGnPqoT5NNdWigAnXLLai7WMu4GTP4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 5,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): перечень статей УК в ордере CS (гл. VI, ст. 5) другой"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1G-nj28TPdTXiAg-xAxy2eVWcPCt6qpFqT6-oqV8LNG4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: «Повестка в суд» в видах судебных актов (гл. IV ст. 1 п. 5 d)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1NfZCc5X8DYbyAAv7mQNTtd8mLcxKB8_SJ0IlXOqe4LY",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 8,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): статьи об изъятии лицензии коллекционера с примечанием о ст. 12.8.1 в действующем тексте нет (удалены редакцией от 16.04.2025)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18hfe3nvrr27iZsbs1BgeEULPDW4XD2GU1jLSBSifLzM",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: заместитель генпрокурора среди лиц, авторизующих ордер RI (гл. VI ст. 6)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1mGuzPlvOh1_VFLXA6maknFRcKccsoQVD59dbhiIrWrg",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 10,
+      "skipped": "уже в основном тексте: гл. VII об электронных пропусках (в более поздней редакции)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ri2OfpZMoq4uTK5Si9TjQ49rmXWOBI_guXEhuBd4Oco",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 11,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1CLfhBSyXACpMv7xLEVzegCesu3mAr9iP_luYH-rJavo",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 11,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18ng3SmRL90k1Wo6NLic-kAhOJjDZ_JRg3vq8lSDO-qs",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 12,
+      "skipped": "уже в основном тексте: постановление отдела IID, CaseFile, засекреченность делопроизводства LSCSD, примечание об исполнении судебного ордера"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15KUoqCGbay6nhUOCLVjT0EnrSmF1PDvwWFOqkZO3N9c",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 13,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): п. 6.8 и 9.2 об изъятии лицензий удалены редакцией от 16.04.2025"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18lQCQhxxVR-dmGg-S1SHQBCt-nySmqd1xQMVY7uNLqo",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 14,
+      "skipped": "полный текст закона в старой редакции (нумерация 3.1.x, п. 3.1.9.2 об изъятии лицензии, удалённый 16.04.2025); основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11jC3P7k3MGNTuBNq69kO4avhPeMkP1gEJQ7qledxBU4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 15,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): лицензии KNN в действующем тексте нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1gHCKfOK03cr0LlDAz1_oQEpS7kQGd-b81E_TUdZsgCM",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 19,
+      "skipped": "сводная поправка о Председателе Верховного суда (УК 5.10, Судебный кодекс 11.1, гл. VI этого закона, Закон о гос. тайне). Председатель уже есть в основном тексте в списке лиц, выписывающих ордера, и в примечаниях к ордерам AS/RI/FW; в Законе о гос. тайне — в действующей редакции. УК 5.10 и Судебный кодекс 11.1 с тех пор переписаны, к нынешним статьям правка не относится. Не учтены только ст. 1–4 разд. 4 гл. VI (ордера на высших должностных лиц): применить нельзя — этой главы в базе нет, конвертер потерял гл. I–VI закона"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16HavIWaavZR2iZWxMb0AYwnK9WtPlcU1ibTKsSHfXJQ",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 20,
+      "skipped": "уже в основном тексте: примечание к лицензии коллекционера («а так же Мэр и его заместители»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19he8RPkGC62a12PdOJPInDw5JH2yeUNPxj5b7ZszAns",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 21,
+      "skipped": "лицензия GLSA (п. 7) упразднена постом 25, п. 14 изменён постом 22 — в основном тексте их версия"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VENp6vEo-7jACHxbLYtyXhpnHLljM7t6eqKwetHrt-g",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 22,
+      "skipped": "уже в основном тексте: п. 14 «Сертификат адвокатской деятельности» и п. 14.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rco3wc19dw219YJ3Bed2antTD838o6Gj8pI0Fts7NA4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 23,
+      "skipped": "уже в основном тексте: гл. IV ст. 4 ссылается на ст. 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wNoFCkrGV0jIQM9mobGca27L4locJKMbLB9wZu1NHh4",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 24,
+      "skipped": "п. 15 «Медицинская страховка» в основном тексте нет: там п. 15 — лицензия на охоту, хотя более поздние поправки (посты 25, 26) в основной текст внесены. Страховка не упоминается ни в одном законе сервера. Не применяю, нужна проверка"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ehBsw2wQkm97mg7u21YsrM5VVHA___e5SCIoOK7gyiY",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 25,
+      "skipped": "уже в основном тексте: лицензии GLSA нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1st-KL6y9Ppj_PR-EuckcQffYmY_IRGpCJChUAIK96BU",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 26,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): ордер CS уже ст. 5, но перечень статей УК другой (в документе 6.1.1, 12.5.1, 17.10, 17.12 — таких статей в действующем УК нет)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1O31I-hI4v1bnjl_S2MhX6mDOJJnW-hOTlbKTmczbQbc",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 27,
+      "skipped": "основной текст содержит более позднюю редакцию (подписан губернатором Ukio Dikeos, списки статей УК в нём совпадают с действующим УК): в ордере AS делопроизводство «прокуратуры или IID» и перечень статей по действующему УК; «Special CID» и ст. 6.1.1, 12.5.1, 17.12 из документа в действующих текстах не используются"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1eZzR0uHnKIPFdugKjl70K-3ATDCZR5wzhE8XQG4D4-k",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 28,
+      "skipped": "уже в основном тексте в переработанном виде: требование указывать отдел автора (гл. IV ст. 3 п. 6) и «судебный акт» в основаниях ордера AS есть, но вместо «CID подразделения Special CID» — отдел IID, вид документа — «Постановление отдела IID» (п. 8)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1BkIRNXvmGquG6VKKJt3tapi-7NHzzBZ4Li1YejPAhDU",
+      "thread": "Закон \"О государственных документах\"",
+      "post": 29,
+      "skipped": "уже в основном тексте: ордер AI (гл. VI ст. 8)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18YeOAblET4u7J-GImUz9NGf1ks_Cj3_wCff20AF7Ygs",
+      "thread": "Закон штата SA \"О государственной службе\"",
+      "post": 1,
+      "skipped": "основной текст содержит более позднюю редакцию ст. 2: обязательный опознавательный знак — боди-камера, нашивки и жетон не обязательны"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JfawJOsPgXjKg-BEmGZwkRv1umNnu0NOZBGxKSbaQ-w",
+      "thread": "Закон штата SA \"О государственной службе\"",
+      "post": 2,
+      "skipped": "ст. 9 позже изменена постом 3 — в основном тексте версия поста 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wNmRq7pamZrry7GjhqTB-zpV2M8vY6F0qQ8n4hZc6pg",
+      "thread": "Закон штата SA \"О государственной службе\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: ст. 9 (за МНБ закреплена только SANG)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1AAvU6v6wQMpbyyGQspU6oz_NWh0AmdcXx7lunyBS9BY",
+      "thread": "Закон штата SA \"О государственной службе\"",
+      "post": 4,
+      "skipped": "основной текст содержит более позднюю редакцию ст. 13: в п. 3 нет примечания о фразе «Требую», добавлен п. 3.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16scnQYmnS7RvtwtYfKpZoJPWRl5WGgWjinBTqfzTA64",
+      "thread": "Закон \"О полиции\"",
+      "post": 1,
+      "skipped": "полный текст закона в редакции до поправки поста 2; основной текст новее"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ts86ypo15HBd_wHpqaRVkawpJnsk4qCVUNQ1vEcEzaI",
+      "thread": "Закон \"О полиции\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: ст. 7.9–7.13 и 8.1–8.15"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JhMZivIIU-5azgHVRgUuWmZknYtovXaKJWhzcBbmyzc",
+      "thread": "Закон \"О полиции\"",
+      "post": 3,
+      "skipped": "в основном тексте ст. 14.2 — «FIB отдела IID» (в документе «Было» — «подотдела IID»), то есть пост правили и позже, но без Special CID. В Законе о гос. документах поправку поста 28 про Special CID внесли в основной текст, заменив его на отдел IID; в Законе о FIB тоже IID. Похоже, переименование не прижилось. Не применяю, нужна проверка",
+      "open": [
+        {
+          "codex": "laws",
+          "chapter": "Закон \"О полиции\"",
+          "number": "14",
+          "note": "Поправка переименовывает отдел в Special CID; в тексте на форуме осталось «FIB отдела IID», и в других законах тоже IID. Похоже, переименование не прижилось."
+        }
+      ]
+    }
+  ]
+}

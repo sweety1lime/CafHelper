@@ -19,12 +19,24 @@ const FLOORS = { criminal: 120, procedural: 40, administrative: 40, traffic: 70,
 const CODEXES = Object.keys(FLOORS);
 
 const REF_LABELS = { УК: "criminal", ПК: "procedural", КоАП: "administrative", ДК: "traffic" };
-const INLINE_REF_RE = /\b(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
+// \b в JS понимает только латиницу: перед кириллицей граница слова не находится
+const INLINE_REF_RE = /(?<![А-Яа-яЁёA-Za-z])(УК|ПК|КоАП|ДК)\s*(\d+(?:\.\d+)*)/g;
 
 // Регекспы наказаний — копия src/lib/penalty.ts (parsePunishment); скрипты ESM,
 // TS-файл отсюда не импортировать. При изменении там — обновить тут.
 function parsesAsPunishment(p) {
-  return /до\s+(\d+)\s*(?:лет|год)/i.test(p) || /\$\s?([\d\s.,]*\d)|([\d][\d\s.,]*\d|\d)\s?\$/.test(p);
+  return /(\d+)\s*(лет|года?|месяц[а-яё]*|мес\.)(?![а-яё])/i.test(p) || /\$\s?(\d[\d\s.,]*\d|\d)|(\d[\d\s.,]*\d|\d)\s?(?:\$|долл)/.test(p);
+}
+
+// Якорь ролевой карточки — копия правил src/lib/cite.ts (anchorPattern):
+// слова через любые пробелы, без учёта регистра и «ё».
+function anchorFound(text, anchor) {
+  const words = anchor
+    .replace(/ё/gi, "е")
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(words.join("\\s+"), "iu").test(text.replace(/ё/gi, "е"));
 }
 
 function readJsonIf(path) {
@@ -36,6 +48,7 @@ export function validateServer(serverId) {
   const warnings = [];
   const stats = {};
   const numbersByCodex = {}; // для резолва ссылок сценариев
+  const articlesByCodex = {}; // для якорей ролевых карточек
 
   for (const codex of CODEXES) {
     const file = join(SERVERS_DIR, serverId, `${codex}.json`);
@@ -60,10 +73,21 @@ export function validateServer(serverId) {
           errors.push(`${codex}: дубль номера ${a.number} (${chapter.title})`);
         scope.add(a.number);
         numbers.add(a.number);
+        (articlesByCodex[codex] ??= []).push({ number: a.number, chapter: chapter.title, text: a.text ?? "" });
         if (!a.title?.trim()) errors.push(`${codex} ${a.number}: пустой title`);
         if (!a.text?.trim() && !a.punishment?.trim())
           warnings.push(`${codex} ${a.number}: пустые text и punishment`);
         if (a.punishment?.trim() && !parsesAsPunishment(a.punishment)) unparsedPunishments++;
+      }
+    }
+    // два закона с одним названием — или тема выложена на форуме дважды (старая и новая
+    // редакции), или пост-поправку с полным текстом закона приняли за отдельный закон
+    if (codex === "laws") {
+      const seen = new Set();
+      for (const chapter of data.chapters ?? []) {
+        const key = chapter.title.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
+        if (seen.has(key)) warnings.push(`laws: два закона с названием «${chapter.title}»`);
+        seen.add(key);
       }
     }
     stats[codex] = total;
@@ -100,11 +124,35 @@ export function validateServer(serverId) {
       for (const text of texts) {
         for (const m of (text ?? "").matchAll(INLINE_REF_RE)) {
           const codex = REF_LABELS[m[1]];
-          if (!numbersByCodex[codex]?.has(m[2]))
+          // помеченное adapt-scenarios.mjs «[нет на сервере]» — уже осознанно без статьи
+          const marked = text.startsWith(" [нет на сервере]", m.index + m[0].length);
+          if (!marked && !numbersByCodex[codex]?.has(m[2]))
             warnings.push(`сценарий «${s.id}»: в тексте ссылка ${m[1]} ${m[2]}, такой статьи нет`);
         }
       }
     }
+  }
+
+  // ролевые наборы пишутся под конкретный сервер вручную: ссылка на несуществующую
+  // статью или пропавший из неё якорь (закон переписали) — ошибка
+  const roles = readJsonIf(join(SERVERS_DIR, serverId, "roles.json"));
+  for (const pack of roles?.roles ?? []) {
+    const cardIds = new Set();
+    for (const card of pack.cards ?? []) {
+      if (cardIds.has(card.id)) errors.push(`роли ${pack.id}: дубль id «${card.id}»`);
+      cardIds.add(card.id);
+      const points = [...(card.basis ?? []), ...(card.requests ?? []), ...(card.ifRefused ?? []), ...(card.pitfalls ?? [])];
+      for (const c of points.flatMap((p) => p.cite ?? [])) {
+        const where = `${c.codex}${c.law ? ` «${c.law}»` : ""} ${c.number}`;
+        const article = (articlesByCodex[c.codex] ?? []).find(
+          (a) => a.number === c.number && (!c.law || a.chapter.toLowerCase().includes(c.law.toLowerCase())),
+        );
+        if (!article) errors.push(`роли ${pack.id} «${card.id}»: нет статьи ${where}`);
+        else if (!anchorFound(article.text, c.anchor))
+          errors.push(`роли ${pack.id} «${card.id}»: в ${where} нет фрагмента «${c.anchor}»`);
+      }
+    }
+    stats[`roles:${pack.id}`] = pack.cards?.length ?? 0;
   }
 
   return { errors, warnings, stats, scenarioIds: new Set((scen?.scenarios ?? []).map((s) => s.id)), quickPhraseLabels: new Set((scen?.quickPhrases ?? []).map((p) => p.label)) };

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import type { Article } from "../types";
 import { CODEX_LABELS } from "../types";
 import { articleShortRef } from "../lib/clipboard";
@@ -84,6 +85,7 @@ export function ArticleCard({
           {article.codex === "laws" && (
             <span className="mt-0.5 block text-xs font-normal text-neutral-500">
               {article.chapter}
+              {article.part && <span className="text-neutral-600"> · {article.part}</span>}
             </span>
           )}
         </span>
@@ -112,11 +114,19 @@ export function ArticleCard({
         )}
         <CopyButton text={articleShortRef(article)} title="Скопировать ссылку на статью" />
       </div>
-      {(article.punishment || article.priority || article.flags) && (
+      {(article.punishment || article.priority || article.flags || article.openAmendments) && (
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
           {article.punishment && <span className="text-amber-300/90">⚖ {article.punishment}</span>}
           {article.priority && <PriorityStars value={article.priority} />}
           {article.flags && <FlagBadges flags={article.flags} />}
+          {article.openAmendments && (
+            <span
+              title="Опубликована поправка, которой нет в тексте на форуме. Подробности — в раскрытой статье"
+              className="rounded bg-amber-500/15 px-1 py-px text-[10px] font-medium text-amber-300"
+            >
+              ⚠ поправка: статус неясен
+            </span>
+          )}
         </div>
       )}
       {matchedTerms && matchedTerms.length > 0 && (
@@ -129,6 +139,28 @@ export function ArticleCard({
           <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-neutral-300 select-text">
             {article.text}
           </p>
+          {article.openAmendments && (
+            <div
+              className="mt-2 space-y-1.5 rounded-md border border-amber-500/25 bg-amber-500/5 px-2 py-1.5 text-[11px] leading-relaxed text-amber-100/90"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="font-medium text-amber-300">
+                ⚠ Есть поправка, которой нет в тексте на форуме. Принята ли она — неизвестно: уточни у
+                юристов своего сервера.
+              </p>
+              {article.openAmendments.map((o) => (
+                <div key={`${o.source} ${o.note}`}>
+                  <p className="select-text">{o.note}</p>
+                  <button
+                    onClick={() => void openUrl(o.source).catch(() => {})}
+                    className="text-[10px] text-amber-300/80 underline decoration-dotted transition hover:text-amber-200"
+                  >
+                    Открыть документ поправки
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
           {/* подписанные действия — те же кнопки, что иконки в шапке карточки */}
           <div
             className="mt-2 flex flex-wrap gap-1.5 border-t border-white/5 pt-2"

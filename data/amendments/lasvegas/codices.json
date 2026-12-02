@@ -1,0 +1,509 @@
+{
+  "server": "lasvegas",
+  "patches": [
+    {
+      "source": "https://docs.google.com/document/d/1SNARjn-CD31Y_x9ObsQcsb2hQihZPubuZOA6F6NyBIw",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 11.3 ссылается на ст. 15.8 УК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1NF6umPyFtAmhmCf3Fhn8LoQhA-ppKGNLHWGlJe1_u4s",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 2,
+      "skipped": "уже в основном тексте: ст. 2.6, Стадия 2, п. 6 (транспортировка в спецтранспорте)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1J_7VQHkTnzo7nz5Mq4nRZPlkrS0megCax9_NMf_UzoI",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 3,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — вызов адвоката и прокурора: ст. 2.6, Стадия 3, п. 2 (3 мин / 7 мин) и п. 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1apN4C58fYxK_o710uB_yIUj5FE0s36oLGC9QEIjdvYE",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 4,
+      "skipped": "частично уже в основном тексте (ст. 2.6, Стадия 2, п. 3 — сверка с базой граждан; основание «оглашённый приговор»), остальное перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции: перечень ст. 4.1 без кинолога/IB/USSS, ст. 2.13"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1xlIcROAl373u0bq-S0OlH31OBHSrcKmHKg3X-lzkitU",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 5,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.6, Стадия 3, п. 2–3 (вызов адвоката и прокурора)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qwgLZeUMrvnBHJRTlcxoTCOFC1lpWwlPsD-sleJlFB8",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 6,
+      "skipped": "частично уже в основном тексте (ст. 4.1 — ордер по закону «О государственных документах»); основания досмотра по сигналу кинолога, для IB и у объектов USSS в действующей ст. 4.1 отсутствуют"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11ptQsWqvgVKJkX2x3PTutpy4x4CHObhouDHOUtsI68o",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 7,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.8 «Передача дела» уже в тексте; порядок задержания госслужащими не силовых структур и исключение для USSS в действующей редакции отсутствуют"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wkmPTD-HQkL9A-iVODyyZmUmNBkZ58YMRIZ-jZlEqRY",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 8,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — 3 мин на ответ адвоката и 7 мин ожидания уже в ст. 2.6, Стадия 3, п. 2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1n_JhIn4sFlzG-LeHMC59j14KnfFAva9fFMIkcCeAzyE",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 9,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — 3 мин на ответ адвоката и 7 мин ожидания уже в ст. 2.6, Стадия 3, п. 2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1LpSo4AgibcxiELL9y-L-C-NdL2qo1f6EHztvkXXRGOs",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 10,
+      "skipped": "уже в основном тексте: ст. 2.2 (установление личности) и вводная часть ст. 2.6 (пункты 1–3 четвёртой стадии, суммарно 60 минут)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1pTVZMu9mUWWeCd0l7GV6m0Q7AcZpVwBJCiBsaLlYwvs",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 11,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — вызов прокурора по заявлению адвоката: ст. 2.6, Стадия 3, п. 3"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IjFJ45ZySkfxzR2cwqQ_RR74URGexEkrUnJe8flj19M",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 12,
+      "skipped": "уже в основном тексте: ст. 10.7 (права подозреваемого/обвиняемого и свидетеля на допросе)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IdVPauUiBjbCLswElFnLS-OpTYSgz8qdDBvDQoT4iyY",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 13,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — несмотря на заголовок «О статусе Прокуратуры», документ правит главу III ПК (освобождение задержанного госслужащего с иском в течение 48 часов); норма уже в главе III основного текста"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Qp5KSdPslB4uK5TRum2oEOXtnGqo-H58lvjckNAzzAU",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 14,
+      "skipped": "уже в основном тексте: ст. 2.10, п. 1 («только с одобрения лица, проводящего задержание»); заголовок «УК» ошибочен — правка в ПК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19pnMKf0lXcH6d8iSJkPjXei7JfeeJcrDRDUNtH1nZlo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 15,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — несмотря на заголовок «О статусе Прокуратуры», документ правит ПК (ст. 2.6, Стадия 3: адвокат, звонок 3 минуты, исключение при задержании по ордеру/решению суда); всё это уже в ст. 2.6 и 2.9"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1F8sILD4Cd4kn_UTqO6zbfByPLv92QQXjbDVwL5mAdYA",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 16,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.6, Стадия 3, п. 1–3 (реализация прав, вызов адвоката и прокурора)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rkzmzdcfDHPKmWEqksOFmiCtvBVjyCc71gXLcM4vmhI",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 17,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — подтверждение статуса сотрудника теперь регулирует ст. 9.4 (9.4.1–9.4.4)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hC-8rHOewKSOJgSg4tBuZPkrxPcQ7edicd6p5ptK1f4",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 18,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — задержание госслужащих: ст. 2.6, Стадия 3, п. 4–6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wlh0LTDJ1oKc7Qk2bRhuvFQrAqMCg-5t3NH_XU7ZimA",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 19,
+      "skipped": "уже в основном тексте: ст. 2.7 (регламент процессуального принуждения при неуголовных правонарушениях)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1GTrDIEyjwBO4QCcz99bP9PhWVaQeLwv8QmTMN47Zs_4",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 20,
+      "skipped": "уже в основном тексте: ст. 4.3.2 в главе IV (что изымается при вторичном обыске)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1itOVUaZyCI_Cu0RFOsbwUwIYT87w4IFK2Att6KTtqmo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 21,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.2 (основания процедуры установления личности)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1uRXkscfubvixHfZzDSGa1Agx7eaJFV9YDZoRvry0Fqo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 22,
+      "skipped": "частично уже в основном тексте (ст. 1.3, 1.4, 1.5, ст. 2.6, Стадия 3, п. 3); порядок установления личности в действующей ст. 2.2 изложен иначе («в произвольном порядке»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_G34P2HyToUhYyBXdFdFQkDh_W4oOEieX1dq4joKpok",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 23,
+      "skipped": "уже в основном тексте: ст. 8.3.2 (уровень розыска не меняется) и вводная часть ст. 2.6 (без повторного представления/досмотра)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1h4MJ4g_j3MyYSG9UCAz1YxyPBhdJ99hqsedRF2069uE",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 24,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.10, п. 12–13 (Weazel News — по редакции поста 30, EMS — по редакции поста 31)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XW9iKpLw_RJPmZhXFijB4lPZMpRY0e-Th5N4b3iRQtM",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 25,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — допрос при задержании ограничен 60 минутами (ст. 2.6, Стадия 3, п. 7), а не 120"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1esj6NufBDdI21iDxvweyt2f_De5mMEez_zNUwWn120E",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 26,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — задержание госслужащего без прокурора: ст. 2.6, Стадия 3, п. 5 с исключением для ордера/решения суда"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1P46RxowFBvmOTOChKV_rXv4mqjS4irLQR9T82noPIoE",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 27,
+      "skipped": "уже в основном тексте: исключение «задержан по решению суда или на основании ордера» в ст. 2.6, Стадия 3, п. 5"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14DPek6s1PNKkLDyDVePe4rl4crvwkfyB7e2E0Oxw7Yk",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 28,
+      "skipped": "уже в основном тексте: ст. 2.6, Стадия 3, п. 6 (вызов Генерального прокурора и/или его заместителей к неприкосновенному лицу)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1cUKqSZB796Z9SZ14bnRrxowkvsRO-Mcfu5wynAVfMNI",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 29,
+      "skipped": "уже в основном тексте: перенумерация пунктов Стадии 3 ст. 2.6 (1–7)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1u0moeXLxPMzoYjMQDmin6IAtzseulglVVIi0RpxJcBs",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 30,
+      "skipped": "уже в основном тексте: ст. 2.10, п. 12 (сотрудник Weazel News из старшего состава отдела журналистики)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1dKJrfaTQofK2x9jAxZ5WSVB3lEEZ0bWVfUZ-6pYmUbo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 31,
+      "skipped": "уже в основном тексте: ст. 2.10, п. 13 и примечание (EMS: 3 минуты на ответ, 7 на прибытие)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1kfivHs73qlFckze3vseKtpmw_G1ByOAlYD1xWlJS8us",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 32,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — Стадия 4 ст. 2.6: условия записи о судимости изложены иначе, пункта об отметке «GOS» в действующей редакции нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1pK8hY_pxJi0YYixrOx-IhNSVJursfqTZ5Fy8vpwlbCo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 33,
+      "skipped": "частично уже в основном тексте (ст. 2.9 — «в чётком, умеренном темпе»); рекомендованной формулировки правила Миранды в действующей редакции ст. 2.9 нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15RAwd1-5y7E7qk1ZhNCwgfPIfruzDjNZD4oxsbePyzw",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 34,
+      "skipped": "уже в основном тексте: ст. 2.2.3 (снять маску и иные предметы, препятствующие установлению личности)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TOW8BcOh9GXdTY3oBOVTlbas6kZ_qjMgcb_YxEGPOlA",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 35,
+      "skipped": "уже в основном тексте: ст. 5.2 (видеофиксация без звука или хуже 480p недопустима)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1jAt4ee_MfI4ri9swr0nIqBJIClFLWFtSwlOFU1yCncM",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 36,
+      "skipped": "уже в основном тексте: глава III (дополнительное расследование прокуратурой и иск в течение 48 часов)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1vO04j1mJiLxXyucwJ_4a4tNREPzWqaS7ybaOulbnPMg",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 37,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — ст. 2.12, п. 1 (требования к содержанию видеозаписи уже в тексте, срок хранения теперь 48 часов)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Wvpf8O4im5ruRV9k_53_Fg1aXKPkLrLZgJIwX--G3a8",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 38,
+      "skipped": "уже в основном тексте: глава III (самостоятельное освобождение подозреваемого сотрудником, в т. ч. за сотрудничество со следствием)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18dcZZhTmz4uxiPnFY_JbsJfMdYagQ-K6E9nEZb5O0rU",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 39,
+      "skipped": "уже в основном тексте: название главы IV «Обыск и досмотр»; основания досмотра по сигналу кинолога, для IB и у объектов USSS в действующей ст. 4.1 отсутствуют"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1JNDCPi7GKoN2fgQalLiDOPCBDJOtUYIxGWL_-r1ImJQ",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 40,
+      "skipped": "уже в основном тексте: право задержанного отказаться от адвоката (в базе оказалось в ст. 2.1 из-за ошибки разбора Стадии 3 ст. 2.6)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TdCKN1mJucKlgzVjfaqVIatHKOelwcu6DtH0SLFmmH4",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 41,
+      "skipped": "уже в основном тексте: ст. 2.11 («Право хранить молчание»); права на звонок в действующем перечне ст. 2.11 нет — оно закреплено в ст. 2.9"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18_WKVpEvCxihmNsHajaeGz3DG1uZaLSLNSiu_Q30SN0",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 42,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — способы представления сотрудника и исключение из обязанности носить знаки: ст. 9.4 (исключение для USSS и SANG, а не для маршалов)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1tKBuNxKAjaPwfVZ12vXCF3E8y0gRl-qNEUwQNctXPQ4",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 43,
+      "skipped": "частично уже в основном тексте (глава III, ст. 10.7, ст. 2.2, ст. 2.6, Стадия 3); примечания о снятии отпечатков пальцев к ст. 4.2.2 в действующей редакции нет, п. 2.2.4 изложен иначе"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Imk5k0bJJK7VwAZgOjzgN_56YLcUUlneU1vf4AyLEWc",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 44,
+      "skipped": "частично уже в основном тексте (условия записи о судимости в Стадии 4 ст. 2.6); в действующей редакции исключение касается только права на адвоката, отметки «GOS» нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16uAnWI2txLiTabWHaGomMjk3EH9IhWK_C9K3aNVIPqw",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 45,
+      "skipped": "уже в основном тексте: ст. 4.3 в главе IV (вторичный обыск, примечание о дефибрилляторе)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PBzhEZvST8B2uoCoQkAxbKVBDnf5ux5XuY7nEvFzusA",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 46,
+      "skipped": "уже в основном тексте: ст. 2.6, Стадия 3, п. 5 и исключение (без прокурора и/или старшего состава при ордере/решении суда)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11kBfx7ks0ksuiCPKiMvcj4ai7iacghxR4fU9F57jDXo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 47,
+      "skipped": "уже в основном тексте: исключение в ст. 9.4 для USSS и SANG; способы подтверждения статуса — ст. 9.4.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1RPaW_ZkI6GD326QwGM7uV1FIwKwNcFEaHNL0Z-wxZls",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 48,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1I5GvBptohqZ5ptwQwXeeqyBosZtQHVG1AR4bxLDY6ME",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 49,
+      "skipped": "уже в основном тексте: право адвоката отказаться от защиты при аморальном поведении доверителя (ст. 2.2 базы)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1GT1qKndD_H_9z-oT_0DBxsO79JEtVgutNjq2ZGbptBo",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 50,
+      "skipped": "уже в основном тексте: ст. 9.1, п. 5, ст. 9.2 («может сделать устное предупреждение»), ст. 2.2 (установление личности в произвольном порядке)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lKsRMpF6yewiHYujdbx-AOz1It-3WoBQYppRaDOsXE0",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 51,
+      "skipped": "уже в основном тексте: правило 21 фута (6 метров) в главе XI"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1TFkT0hT-4ZW03zhmI7grMzlzEqthgisHH1q5CciSYFQ",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 52,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/190DWnxRY0btZHMpvAeta3UQENjtWuAPTDayfQzVCNdA",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 53,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19rgkucoc4QfTnKPbuuwRlg5OuhRvw7Sj5aD5oiwvkOk",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 55,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18SLhcU8mVA2JhWAD5qTjrVV2clVZbNzlYknwxCBcXCE",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 56,
+      "skipped": "уже в основном тексте: ст. 2.10, п. 5 (агент внутренней разведки IB)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1YH36mhvWqnLp4WWTJk0pGgsQuuAJdDf4EdlvPGS0zkw",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 57,
+      "skipped": "перекрыта: в основном тексте ПК (переизданном после поста 57, с поправкой поста 58) эта норма в более поздней редакции — доступ к видеофиксации: ст. 2.13; порядка задержания госслужащими не силовых структур в действующей редакции нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/10ObtRD7qcBl9ryLpTutfIsAnTs-CSiRW",
+      "thread": "Процессуальный Кодекс штата San Andreas",
+      "post": 58,
+      "skipped": "уже в основном тексте: первое основание ст. 2.1 с сотрудниками Weazel News и ст. 2.6.1 (в базе ст. 2.6.1 попала в текст ст. 2.2, а настоящая ст. 2.1 затёрта — ошибка разбора основного поста)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/158bs4k_GsXGa4BbL3WU2bfslBAgPGFEQ-udQdefQa9c",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 1,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — ст. 11.3 (повреждение дорог и дорожных сооружений, штраф до $15000)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1StO6hDqfAcKKtSBSwcAxkK9MqxZjXqDXZOVblV8e9t0",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 2,
+      "skipped": "частично уже в основном тексте: п. 5.17 главы II (реагировать могут все сотрудники, санкции на месте — только региональные службы); положения о доставке нарушителя в участок в действующей редакции нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qQ2Qif-dzRAd5EV5eYzEv34z4WXEg6zf7gnZFZUnv-k",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 3,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — скоростной лимит теперь 199 км/ч (ст. 39), а не 159 км/ч"
+    },
+    {
+      "source": "https://docs.google.com/document/d/17OQZe-jx4kfZuGiL3Lc0vXeRrzGHLvbpsmdTYCm4ldI",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 4,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — главы III ДК (ст. 6–17): штраф до $20000 за отсутствие лицензии и эвакуация за езду без номеров уже в ст. 6 и 17"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1V4XCZuPnSaR83QzKW8UumKi758p3uZnvZ_WBWQzKuVg",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 5,
+      "skipped": "уже в основном тексте: пп. 5.18 и 5.19 главы II (юрисдикция LSPD/LSCSD, аннулирование лицензии на вид ТС)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1S3rsz7F8C2qkqunPJ6dDVCFprM4q8w5DcnI2Ocq0hvE",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 6,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — остановка и парковка: глава X (ст. 41.1–44), штрафы до $5000 за запрещённую стоянку и до $4000/$3000 за аварийную сигнализацию"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Old0to__sTbjeg-tq-q13vMJu6c7_yIxMufP_bocaWg",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 7,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — парковочные зоны: ст. 45 (примечание о праве госслужащих штрафовать и эвакуировать уже в тексте)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1sTRffVCUkFf378wPPkP76IRyY0GjCAMv4UMRBmz3vnU",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 8,
+      "skipped": "уже в основном тексте: ст. 17, 17.1–17.3 (безопасность ТС, регистрация номеров за 24 часа, основания эвакуации) — в более поздней редакции"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1YT2sirF7fytuAbSExIJQkBIyRTt7-rbXuFanI5LsDxc",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 9,
+      "skipped": "уже в основном тексте: обязанности водителя при трафик-стопе — ст. 64 главы XIV (в более поздней редакции)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1vHT-784A3c_y0WhaoaLpdy9mmNFCTHG27UVSRW2-Wvg",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 10,
+      "skipped": "перекрыта: в основном тексте ДК (переизданном после поста 14, с новой нумерацией) эта норма в более поздней редакции — лимит 199 км/ч уже в ст. 39, но штрафы теперь до $1850/$6750/$8540, а не $1375/$2750/$3500"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IgZ_B1bYmpP4-FXTSnvGjAIwqDlk-KV10J8WaQCTLu8",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 11,
+      "skipped": "уже в основном тексте: п. 5.20 главы II (право госслужащих при исполнении отступать от ДК)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lB3mO4oPQO5Hq-_KhkdhWApcHC8tka8_iwFfz_2m-nA",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 12,
+      "skipped": "отменена следующей поправкой (пост 13): штраф за отказ передать лицензию убран; действующая ст. 6 — штраф до $20000 только за отсутствие лицензии"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1QvZ9FhyfxPJnVQDXJGyN9TT7VEMbZLpqvyyckAXHIBc",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 13,
+      "skipped": "уже в основном тексте: ст. 6 — штраф до $20000 только за отсутствие лицензии"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1zKJW1YaieAS9f0WwHjnAiSu-aa-oaGUxaP2_jarjgyw",
+      "thread": "Дорожный Кодекс штата San Andreas",
+      "post": 14,
+      "skipped": "уже в основном тексте: ст. 41.1, 41.2 и 42 главы X (перечень мест, где запрещены остановка, стоянка и парковка)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1oC_2fyeRUxarYp6aDqwHCvpZHF2v1WwI3v1LGktcbHk",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 5.9 «Мелкое хулиганство» с примечанием-перечнем (в более поздней редакции)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1nKegeTDkAEoTjl1R2FweOvsJnrCrRqMIAej2BIO8PGk",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 2,
+      "skipped": "частично уже в основном тексте (ст. 1.1, ст. 9.3 о чрезвычайном положении), остальное в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции: санитарные проверки и проверки справок — ст. 9.1 и 9.2 с частями 1–2 и штрафами до 150.000$/400.000$ и 150.000$/250.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1QCuuME3dp8TUSujBPQt999_eyHdLLvSma92jx0guQWw",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 3,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — ст. 5.11 о ношении документа заменена постом 11 на «неуважение к госслужащим»; обязанности носить документ в действующем АК нет"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VQDCwjA2GvvXDg9SNdtqzoRiP6ther1IE1f8QqtV_sk",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 4,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — глава 9 без статей о проверках пожарной безопасности, ст. 9.7 теперь о неявке на заседание сената"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qUuXrhCkaBnmgmI8g59O9nuh0xkcTdjwXEKo0KEQBQY",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 5,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — неуважение к госслужащим теперь ст. 5.11, штраф до 20.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1SVoLHMHPa5ZXUMsXTuc_EIWLMCkD-iak-4Yaa9FQgRI",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 5.9 (неосторожное обращение с холодным оружием, нарушение порядка на охраняемой территории)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WLKvjXrJBZDFzMxSHFBHxakUoXIKri4lm8GzeDKbFFk",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 7,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — ст. 2.3–2.5: к ответственности привлекают LSPD/LSCSD и офис генерального прокурора (в ограниченных случаях), федеральные службы и пометки (F) не упоминаются"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1YL2rxFcROdWWy4RK9pRaJUK6Vp6YpJN-RYXnn36cr-I",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 8,
+      "skipped": "частично уже в основном тексте (ст. 10.2 — 1.500$ за кг, не более 20.000$), остальное в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции: рыболовство и охота без лицензии — раздельные ст. 10.1 и 10.3 со штрафом до 15.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1jg2LFJHSxvzzp_rkdMx9_yPu8KomtXTVn_ph-RzqMr0",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 9,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — штрафы главы 5 теперь 15.000$/20.000$, пометок (F) нет, ст. 5.11 — неуважение к госслужащим"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1kzerz7N3pWpHywLl9O4lE7orO-ricsdG4gD13gLWw3I",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 10,
+      "skipped": "перекрыта: в основном тексте АК (переизданном после поста 11) эта норма в более поздней редакции — неуважение к госслужащим теперь ст. 5.11 без пометки (F), штраф до 20.000$"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1RGl4p37OoIbcm-tkVEb6wkdZiM76UQcAGQDy6OGEurw",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 11,
+      "skipped": "уже в основном тексте: ст. 5.11 — неуважение к госслужащим (в действующей редакции без пометки (F), штраф до 20.000$)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1iqYCUk46Y0daDwUeQ4FSwJkg-OGJWEI1qSovR881Dr4",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 12,
+      "skipped": "документ удалён (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_bfAysiyW6IY1LNiZdVVUgxocTtf2sqGTB28-0L8uPU",
+      "thread": "Административный кодекс штата San Andreas",
+      "post": 13,
+      "skipped": "документ удалён (HTTP 410)"
+    }
+  ]
+}

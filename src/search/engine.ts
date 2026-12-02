@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import type { Article, Rule, Scenario, ServerDataBundle } from "../types";
+import type { Article, RoleCard, Rule, Scenario, ServerDataBundle } from "../types";
 import { getRules } from "../data/loader";
 import { expandQuery, normalizeTerm, queryVariants } from "./normalize";
 
@@ -20,13 +20,22 @@ export interface RuleHit extends Rule {
   source: string;
 }
 
+// Карточка ролевого набора с названием набора — для показа в общем поиске
+export interface RoleCardHit extends RoleCard {
+  docId: string; // `${packId}:${card.id}`
+  packTitle: string;
+}
+
 export interface SearchResults {
   scenarios: Scored<Scenario>[];
+  roleCards: Scored<RoleCardHit>[];
   rules: Scored<RuleHit>[];
   articles: Scored<Article>[];
 }
 
+const EMPTY: SearchResults = { scenarios: [], roleCards: [], rules: [], articles: [] };
 const MAX_SCENARIOS = 4;
+const MAX_ROLE_CARDS = 3;
 const MAX_RULES = 5;
 const MAX_ARTICLES = 15;
 // результат слабее WEAK_RATIO × (лучший score) считается мусорным
@@ -60,9 +69,11 @@ export class SearchEngine {
   private articleIndex: MiniSearch<Article>;
   private scenarioIndex: MiniSearch<Scenario>;
   private ruleIndex: MiniSearch<RuleHit>;
+  private roleIndex: MiniSearch<RoleCardHit>;
   private articleById = new Map<string, Article>();
   private scenarioById = new Map<string, Scenario>();
   private ruleById = new Map<string, RuleHit>();
+  private roleById = new Map<string, RoleCardHit>();
 
   constructor(bundle: ServerDataBundle) {
     this.articleIndex = new MiniSearch<Article>({
@@ -98,26 +109,44 @@ export class SearchEngine {
       },
     });
 
+    this.roleIndex = new MiniSearch<RoleCardHit>({
+      idField: "docId",
+      fields: ["question", "keywords", "answer"],
+      extractField,
+      processTerm: normalizeTerm,
+      searchOptions: {
+        boost: { question: 4, keywords: 4 },
+        fuzzy: 0.2,
+        prefix: true,
+      },
+    });
+
     const rules = flattenRules();
+    const roleCards = bundle.roles.flatMap((pack) =>
+      pack.cards.map((c) => ({ ...c, docId: `${pack.id}:${c.id}`, packTitle: pack.title })),
+    );
     this.articleIndex.addAll(bundle.articles);
     this.scenarioIndex.addAll(bundle.scenarios);
     this.ruleIndex.addAll(rules);
+    this.roleIndex.addAll(roleCards);
     for (const a of bundle.articles) this.articleById.set(a.id, a);
     for (const s of bundle.scenarios) this.scenarioById.set(s.id, s);
     for (const r of rules) this.ruleById.set(r.docId, r);
+    for (const c of roleCards) this.roleById.set(c.docId, c);
   }
 
   search(query: string): SearchResults {
-    if (!query.trim()) return { scenarios: [], rules: [], articles: [] };
+    if (!query.trim()) return EMPTY;
     // ищем по исходному запросу и по варианту, перебитому из EN-раскладки,
     // затем сливаем результаты по лучшему score
     const variants = queryVariants(query)
       .map((v) => expandQuery(v))
       .filter((v) => v.trim());
-    if (variants.length === 0) return { scenarios: [], rules: [], articles: [] };
+    if (variants.length === 0) return EMPTY;
 
     return {
       scenarios: mergeSearch(this.scenarioIndex, variants, MAX_SCENARIOS, this.scenarioById),
+      roleCards: mergeSearch(this.roleIndex, variants, MAX_ROLE_CARDS, this.roleById),
       rules: mergeSearch(this.ruleIndex, variants, MAX_RULES, this.ruleById),
       articles: mergeSearch(this.articleIndex, variants, MAX_ARTICLES, this.articleById),
     };

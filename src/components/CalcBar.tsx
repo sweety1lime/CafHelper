@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 import { CODEX_LABELS } from "../types";
-import { calcClipboardString, summarizeCalc, yearsWord } from "../lib/penalty";
+import { calcClipboardString, formatTerm, summarizeCalc } from "../lib/penalty";
 import { articleShortRef } from "../lib/clipboard";
 import { useStore } from "../store/useStore";
 import { newPinId, showPin } from "../overlay/pins";
@@ -48,9 +48,9 @@ export function CalcBar({ articles }: { articles: Article[] }) {
           Калькулятор · {selected.length} ст.
         </span>
         <span className="flex-1 text-xs text-neutral-200">
-          {sum.years > 0 && (
+          {sum.months > 0 && (
             <span className="mr-2">
-              срок: <b>до {sum.years} {yearsWord(sum.years)}</b>
+              срок: <b>{formatTerm(sum)}</b>
             </span>
           )}
           {sum.fine > 0 && (

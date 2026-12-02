@@ -4,7 +4,7 @@ import { cacheKey } from "./loader";
 // Пустая строка — обновления выключены, используются вшитые в сборку данные.
 export const DATA_BASE_URL = "https://raw.githubusercontent.com/sweety1lime/CafHelper/main";
 
-const DATA_FILES = ["criminal", "procedural", "administrative", "traffic", "laws", "scenarios"];
+const DATA_FILES = ["criminal", "procedural", "administrative", "traffic", "laws", "scenarios", "roles"];
 
 export interface UpdateResult {
   updated: boolean;
