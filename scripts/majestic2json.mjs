@@ -55,8 +55,8 @@ const NOTE_LINE_RE = /^(Примечание|Пояснение|Исключен
 const UNLABELED_SANCTION_RE =
   /^(?:[-–—]\s*\d+\s*(?:месяц|лет|год)|(?:лишение свободы|уголовный штраф|штраф)[^.]*\d+\s*(?:месяц|лет|год|\$|долл))/i;
 // после последней статьи: подпись, журнал редакций — не текст статьи
-const TAIL_RE =
-  /^(Подписано|Редакция от|Авторство принадлежит|Вступает в (юридическую )?силу|Нормативно-правовой акт (был )?подписан)(?![а-яё])/i;
+export const TAIL_RE =
+  /^(Подписано|Редакция от|Авторство принадлежит|Вступает в (юридическую )?силу|Нормативн(?:о-|ый\s+)правовой акт (был )?подписан)(?![а-яё])/i;
 // «Часть II. Исключительные права…» — заголовок раздела закона; «Часть 1. …» с арабским
 // номером — часть статьи, её не трогаем
 const PART_HEADING_RE = /^Часть\s+[IVXLC]+\s*[.:]?(\s|$)/;
@@ -89,10 +89,10 @@ const cleanFlags = (s) => s?.replace(/[()]/g, " ").trim().replace(/\s+/g, "/") |
 // text — содержимое темы с постами через «===== СЛЕДУЮЩИЙ ПОСТ =====».
 // perChapterThreshold — сколько номеров должно повториться в разных главах, чтобы
 // нумерация считалась поглавной (у законов главы короткие — порог ниже).
-// preamble — сохранить текст до первой главы/статьи статьёй «0» (у законов там
-// «Общие положения»; у кодексов — заголовок и оформление, поэтому по умолчанию нет).
+// Текст до первой главы/статьи сохраняется статьёй «0»: у законов там «Общие положения»,
+// у кодексов — цели кодекса, его принципы и определения терминов.
 // Возвращает непустые главы; у глав «Глава N» есть label (номер главы как в тексте).
-export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = false } = {}) {
+export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
   const lines = text
     .replace(/\r\n/g, "\n")
     .replace(/={5} СЛЕДУЮЩИЙ ПОСТ ={5}/g, `\n${POST_MARK}\n`)
@@ -129,23 +129,43 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
   let chapterIdx = 0;
   let prePost = 0;
   let statyaInChapter = false;
+  // Закон бывает разложен по постам главами и разделами (закон о гостерриториях Чикаго — пост
+  // на раздел; у Далласа последний пост — «Раздел 14. Заключительные положения» со своими
+  // «Статья 1–3»). Такой пост-продолжение открывается заголовком, которого раньше не было, а
+  // пост-поправка — повтором бывшего заголовка или сразу статьёй. Номер открывающего заголовка
+  // запоминаем: повтор номеров статьи в продолжении — новые статьи, а не поправки
+  const continuationPosts = new Map();
+  const seenHeadings = new Set();
+  let glavaNo = 0;
+  let postOpening = true;
+  const openHeading = (key, headingNo) => {
+    if (postOpening && prePost > 0 && !seenHeadings.has(key)) continuationPosts.set(prePost, headingNo);
+    postOpening = false;
+    seenHeadings.add(key);
+  };
   for (const [i, line] of lines.entries()) {
     if (line === POST_MARK) {
       prePost++;
+      postOpening = true;
       continue;
     }
     if (!line) continue;
+    const counted = prePost === 0 || continuationPosts.has(prePost);
     if (CHAPTER_RE.test(line)) {
+      glavaNo = chapterNumber(line.match(CHAPTER_RE)[1]);
+      openHeading(`глава ${glavaNo}`, glavaNo);
       chapterIdx++;
       statyaInChapter = false;
       continue;
     }
     if (razdelText.has(i)) {
       // вне «Статьи» раздел-норма сам статья главы, внутри — её пункт
-      if (!statyaInChapter && prePost === 0) recordNumber(line.match(/^Раздел\s+(\d+(?:\.\d+)*)/i)[1]);
+      if (!statyaInChapter && counted) recordNumber(line.match(/^Раздел\s+(\d+(?:\.\d+)*)/i)[1]);
       continue;
     }
     if (RAZDEL_RE.test(line)) {
+      const razdelNo = chapterNumber(line.match(RAZDEL_RE)[1]);
+      openHeading(`глава ${glavaNo} раздел ${razdelNo}`, razdelNo);
       chapterIdx++;
       continue;
     }
@@ -154,7 +174,8 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
       if (st[1].includes(".")) statyaDotted++;
       else statyaInt++;
       statyaInChapter = true;
-      if (prePost === 0) recordNumber(st[1]);
+      postOpening = false;
+      if (counted) recordNumber(st[1]);
       continue;
     }
     if (UK_ARTICLE_RE.test(line)) bareUkCount++;
@@ -180,10 +201,14 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
 
   const chapters = [];
   const byKey = new Map();
+  // прежние редакции статей, заменённые поправками из поздних постов (для check-coverage)
+  const replaced = [];
   const sanctionByPriority = new Map();
   let chapter = null;
   let article = null;
   let post = 0;
+  // перенумерация статей поста-продолжения при сквозной нумерации: { post, prefix }
+  let renumber = null;
   let inPunishment = false;
   const preambleLines = [];
 
@@ -222,6 +247,7 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
       existing.punishment ??= article.punishment;
     } else if (existing) {
       // поправка: обновляем содержимое, сохраняя место статьи в исходной главе
+      replaced.push([existing.title, existing.text, existing.punishment ?? ""].join("\n"));
       Object.assign(existing, article);
     } else {
       chapter.articles.push(article);
@@ -233,16 +259,20 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
   const startArticle = (number, rest, flagsRaw, bare) => {
     flush();
     if (!bare && chapter) chapter.statyaCount++;
+    const prior = byKey.get(keyOf(number));
+    // номер уже был в раннем посте, но этот пост — продолжение закона, а не поправка
+    const restartInContinuation = codex === "laws" && prior && prior.post !== post && continuationPosts.has(post);
     // «Статья 1» второй раз в той же главе того же поста: глава закона поделена на разделы
     // со своей нумерацией (гл. VI «Ордера» закона о госдокументах: типы, сроки, порядок
-    // авторизации) — номер раздела становится частью номера статьи, иначе статьи слиплись бы
+    // авторизации) — номер раздела становится частью номера статьи, иначе статьи слиплись бы.
+    // То же в посте-продолжении («Раздел 2» со «Статьи 1» в следующем посте, Чикаго)
     if (
       codex === "laws" &&
       perChapterNumbering &&
       !bare &&
       number === "1" &&
       chapter &&
-      byKey.get(keyOf(number))?.post === post
+      (prior?.post === post || restartInContinuation)
     ) {
       chapter.section++;
       // заголовок раздела «3. Срок действия ордера» иначе остался бы хвостом предыдущей статьи
@@ -251,6 +281,11 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
       if (new RegExp(`^${chapter.section}\\.\\s+\\S`).test(prevLines.at(-1) ?? ""))
         prev.text = prevLines.slice(0, -1).join("\n").trim();
     }
+    // при сквозной нумерации («Раздел 14. Заключительные положения», Даллас) статьи
+    // продолжения получают номер открывшего пост раздела: «Статья 1» -> 14.1
+    if (!perChapterNumbering && restartInContinuation && renumber?.post !== post)
+      renumber = { post, prefix: continuationPosts.get(post) };
+    if (renumber?.post === post) number = `${renumber.prefix}.${number}`;
     const { title, text: body } = splitTitle(rest, number);
     article = { number, title, text: body, tags: [], post, section: chapter?.section ?? 1 };
     if (bare) article.bare = true;
@@ -351,6 +386,27 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
         // состав со своей санкцией, поэтому только для законов
         const pointOfStatya =
           codex === "laws" && article !== null && !article.bare && !m[2] && m[1].startsWith(`${article.number}.`);
+        // «4.2.1 …» после статьи 4.1, а статьи 4.2 нет: пункты подраздела, у которого в тексте
+        // только заголовок «2. Первичный досмотр.» (ПК Vegas/Финикса, гл. IV «Обыск и досмотр»).
+        // Без этого весь подраздел ушёл бы в текст 4.1 — он становится статьёй 4.2
+        const parent = m[1].split(".").slice(0, -1).join(".");
+        if (
+          depth === 3 &&
+          !m[2] &&
+          m[1].endsWith(".1") &&
+          article?.bare &&
+          article.number.split(".").length === 2 &&
+          head === article.number.split(".")[0] &&
+          parent !== article.number &&
+          !byKey.has(keyOf(parent))
+        ) {
+          const prevLines = article.text.trimEnd().split("\n");
+          const heading = prevLines.at(-1)?.match(/^\d+\.\s+(.{2,80}?)\.?$/);
+          if (heading) article.text = prevLines.slice(0, -1).join("\n");
+          startArticle(parent, heading?.[1] ?? m[3], undefined, true);
+          appendText(line);
+          continue;
+        }
         if ((depth >= 3 && !m[2]) || isSubItem(m[1]) || underStatya || pointOfStatya) {
           appendText(line);
           continue;
@@ -407,13 +463,18 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
     }
     if (article) appendText(line);
     else if (chapter) chapter.intro.push(line);
-    else if (post === 0) preambleLines.push(line);
+    // первый пост бывает одним заголовком, и текст закона начинается со второго (NY);
+    // в теме без статей (перечень судебных толкований, Сиэтл) весь текст — преамбула
+    else if (post === 0 || continuationPosts.has(post) || byKey.size === 0) preambleLines.push(line);
   }
   flush();
 
-  // первая строка темы — её заголовок, не преамбула
-  const preambleText = preambleLines.slice(1).join("\n").trim();
-  if (preamble && preambleText.length > 80) {
+  // первая строка темы — её заголовок; следом обычно повтор названия кодекса или
+  // «Преамбула» — короткие строки без точки в конце, это тоже заголовки
+  const body = preambleLines.slice(1);
+  while (body.length && body[0].length < 70 && !/[.;:!?»"”]$/.test(body[0])) body.shift();
+  const preambleText = body.join("\n").trim();
+  if (preambleText.length > 80) {
     chapters.unshift({
       title: "Общие положения",
       preamble: true,
@@ -431,16 +492,20 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
     delete ch.section;
   }
 
-  // Глава без нумерованных статей, но с текстом (ПК Vegas, гл. III «Основания для
-  // освобождения» — сплошной прозой) иначе исчезла бы целиком: сохраняем её одной статьёй
+  // Текст между заголовком главы и первой статьёй — тоже норма: определения (закон о ЧП),
+  // вводный пункт «1. Коллегия адвокатов — …» перед 1.1 (закон об адвокатуре, Сан-Франциско)
+  // или вся глава сплошной прозой (ПК Vegas, гл. III). Сохраняем его первой статьёй главы
   // с номером главы (или «N.0», если такой номер уже занят статьёй)
   const taken = new Set(chapters.flatMap((c) => c.articles.map((a) => a.number)));
   for (const ch of chapters) {
     const intro = ch.intro.join("\n");
-    if (ch.articles.length === 0 && ch.label && intro.length > 80) {
+    if (ch.label && intro.length > 80) {
       const [first, ...rest] = ch.intro;
-      const number = taken.has(ch.label) ? `${ch.label}.0` : ch.label;
-      ch.articles.push({ number, title: first.replace(/^["«“]|["»”]$/g, ""), text: rest.join("\n"), tags: [] });
+      // при поглавной нумерации номер главы допишет build-laws: «0» станет «глава.0»
+      const number = perChapterNumbering && ch.articles.length ? "0" : taken.has(ch.label) ? `${ch.label}.0` : ch.label;
+      const lead = first.replace(new RegExp(`^${ch.label}\\.\\s+`), "").replace(/^["«“]|["»”]$/g, "");
+      const { title, text } = lead.length > 90 ? splitTitle(lead, number) : { title: lead, text: "" };
+      ch.articles.unshift({ number, title, text: [text, ...rest].filter(Boolean).join("\n"), tags: [] });
     }
     delete ch.intro;
     delete ch.statyaCount;
@@ -459,7 +524,7 @@ export function parseCodex(text, codex, { perChapterThreshold = 5, preamble = fa
     }
   }
 
-  return { chapters: chapters.filter((c) => c.articles.length > 0), mode, perChapterNumbering };
+  return { chapters: chapters.filter((c) => c.articles.length > 0), mode, perChapterNumbering, replaced };
 }
 
 if (process.argv[1]?.endsWith("majestic2json.mjs")) {
@@ -469,7 +534,10 @@ if (process.argv[1]?.endsWith("majestic2json.mjs")) {
     process.exit(1);
   }
   const { chapters, mode, perChapterNumbering } = parseCodex(readFileSync(inputPath, "utf-8"), codex);
-  for (const ch of chapters) delete ch.label;
+  for (const ch of chapters) {
+    delete ch.label;
+    delete ch.preamble;
+  }
   const result = {
     codex,
     name: codexName ?? NAMES[codex],
