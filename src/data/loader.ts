@@ -93,6 +93,7 @@ export async function loadServerBundle(serverId: string): Promise<ServerDataBund
           priority: a.priority,
           flags: a.flags,
           tags: a.tags ?? [],
+          part: a.part,
           openAmendments: a.openAmendments,
         });
       }

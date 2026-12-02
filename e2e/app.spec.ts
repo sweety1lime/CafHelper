@@ -105,6 +105,16 @@ test("вкладка «Правила»: категории и карточки"
   await page.getByRole("button", { name: "Правила", exact: true }).click();
   await page.getByRole("button", { name: "Ограбления", exact: true }).click();
   await expect(page.getByText("Минимум 2 грабителя")).toBeVisible();
+  await page.getByRole("button", { name: "Госструктуры (ПГО)", exact: true }).click();
+  await expect(page.getByText("Удостоверение — по запросу")).toBeVisible();
+});
+
+test("законы: главы закона подзаголовками", async ({ page }) => {
+  await openApp(page, "phoenix");
+  await page.getByRole("button", { name: "Кодексы", exact: true }).click();
+  await page.getByRole("button", { name: /Законы/ }).click();
+  await page.getByRole("button", { name: /О государственных документах/ }).click();
+  await expect(page.getByText("Глава VI. Ордера", { exact: true })).toBeVisible();
 });
 
 test.describe("набор «Адвокату»", () => {

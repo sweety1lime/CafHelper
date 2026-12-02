@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { CodexId, ServerDataBundle } from "../types";
 import { CODEX_IDS, CODEX_LABELS } from "../types";
 import { ArticleCard } from "./ArticleCard";
@@ -69,8 +69,16 @@ export function CodexView({ bundle }: { bundle: ServerDataBundle }) {
               </button>
               {open && (
                 <div className="mt-1.5 space-y-1.5">
-                  {articles.map((a) => (
-                    <ArticleCard key={a.id} article={a} />
+                  {articles.map((a, i) => (
+                    <Fragment key={a.id}>
+                      {/* главы внутри закона — подзаголовками между статьями */}
+                      {a.part && a.part !== articles[i - 1]?.part && (
+                        <div className="px-1 pt-1 text-[10px] font-semibold tracking-wide text-neutral-500">
+                          {a.part}
+                        </div>
+                      )}
+                      <ArticleCard article={a} />
+                    </Fragment>
                   ))}
                 </div>
               )}

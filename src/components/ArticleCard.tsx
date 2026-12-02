@@ -85,6 +85,7 @@ export function ArticleCard({
           {article.codex === "laws" && (
             <span className="mt-0.5 block text-xs font-normal text-neutral-500">
               {article.chapter}
+              {article.part && <span className="text-neutral-600"> · {article.part}</span>}
             </span>
           )}
         </span>

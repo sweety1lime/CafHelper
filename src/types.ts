@@ -31,6 +31,7 @@ export interface Article {
   priority?: string; // приоритет розыска (УК)
   flags?: string; // F/R/CR — федеральная/розыск/через суд
   tags: string[];
+  part?: string; // глава внутри закона («Глава VI. Ордера»); chapter у законов — сам закон
   openAmendments?: OpenAmendment[];
 }
 
@@ -51,6 +52,7 @@ export interface CodexFile {
       priority?: string;
       flags?: string;
       tags?: string[];
+      part?: string;
       openAmendments?: OpenAmendment[];
     }[];
   }[];
