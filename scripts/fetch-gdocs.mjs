@@ -18,8 +18,9 @@ import { classifyRawFile } from "./lib/classify.mjs";
 
 const RAW_ROOT = "data/raw";
 const POST_SEP = "\n<!-- POST -->\n";
+// ссылка из приложения на телефоне — с номером аккаунта: /document/u/0/d/<id>/mobilebasic
 const GOOGLE_RE =
-  /https?:\/\/(?:docs|drive)\.google\.com\/(document|spreadsheets|presentation|file)\/d\/([\w-]{20,})/g;
+  /https?:\/\/(?:docs|drive)\.google\.com\/(document|spreadsheets|presentation|file)\/(?:u\/\d+\/)?d\/([\w-]{20,})/g;
 const IMG_RE = /<img\b[^>]*\bclass="bbImage"[^>]*>/g;
 
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
