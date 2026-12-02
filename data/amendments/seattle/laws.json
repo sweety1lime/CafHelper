@@ -1,0 +1,680 @@
+{
+  "server": "seattle",
+  "patches": [
+    {
+      "source": "https://docs.google.com/document/d/1GpBYfCcnwuj1jAdwbEPIHBrUZt3NgjGOQT_oVhKgs_k",
+      "thread": "Этический Кодекс Штата Сан-Андреас",
+      "post": 2,
+      "skipped": "уже в основном тексте: ст. 29 в основном посте только с ч. 1 — поправка (левая колонка «Было» с ч. 2, правая без неё) исключает ч. 2 о штрафе на организацию"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1pGOCN-h9Ud3pUlgXK1i2LUvsq0KRaCsTjkT07E5Z4r8",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 1,
+      "skipped": "уже в основном тексте: ч. 3–5 ст. 21.1 об общем перечне нежелательных лиц стоят в колонке «Было», колонка «Стало» пуста; в основном посте ст. 21.1 только из ч. 1–2"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1aknQ1tdFrJP4MrWMk7NhhkOSUmaUK02Dkt_0NEMZJZ4",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 2,
+      "skipped": "уже в основном тексте: примечание к ч. 4 ст. 20 об обжаловании отказа есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15JX72c8TZT_vx2i8R-5GSN2wg6mjFwSzHP43KY3_pCo",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 3,
+      "skipped": "уже в основном тексте: ч. 5 ст. 20 (чёрный список) в основном посте отсутствует — утратила силу"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1I9H8zZLysauoRXopamirISYj8FDbcycbbcwoV0Bo1kY",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 4,
+      "skipped": "уже в основном тексте: п. «ж» ч. 1 ст. 20 о межфракционных конфликтах есть; основной пост новее — п. «л» снова действует («Отсутствие в штате сроком более 7 дней»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wCgCrsl4OiiKl3sPQ2cF9XWkZps2soHIZvqpFGx5rok",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 5,
+      "skipped": "уже в основном тексте: ч. 3 ст. 35 о полномочиях кадета есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1K7Ub1NuBX1sZs-Z6GIqoOJT87mQPZ573Trkaj5Ya9jo",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 6,
+      "skipped": "уже в основном тексте: пп. «г», «д» ч. 2 ст. 21.1 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lUn74kgYEzY5pR1A4QWM2YOkCW640GbT513gBGScKh8",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 7,
+      "skipped": "основной пост новее: законопроект №579 — ранняя редакция №595 (пост 8); ч. 3 и 4 ст. 34 в основном посте уже в редакции №595"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1NURDGgM0MblHOpz-lexlSRfqcYgOFy4eADQ7pzDKpy0",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 8,
+      "summary": "ст. 36 ч. 3 п. «а»: предельный срок стажировки — по ч. 3 ст. 33 (законопроект №595)",
+      "ops": [
+        {
+          "codex": "laws",
+          "op": "set",
+          "chapter": "Трудовой Кодекс Штата Сан-Андреас",
+          "number": "36",
+          "text": "ч. 1 Работодатель обязан обеспечить стажеру условия для изучения:\nа) продлить срок стажировки в порядке, предусмотренном частью 4 статьи 34 настоящего Кодекса, без превышения предельного срока, установленного частью 3 статьи 33 настоящего Кодекса, при наличии обоснованных сомнений в готовности стажера к самостоятельному исполнению обязанностей;\nб) должностных инструкций и практических процедур;\nв) требований охраны труда и безопасности.\nч. 2 В период стажировки работодатель обязан назначить стажеру наставника либо ответственное должностное лицо, осуществляющее непосредственное сопровождение и контроль.\nч. 3 Работодатель вправе:\nа) продлить срок стажировки в порядке, предусмотренном частью 4 статьи 34 настоящего Кодекса, без превышения предельного срока, установленного частью 3 статьи 33 настоящего Кодекса, при наличии обоснованных сомнений в готовности стажера к самостоятельному исполнению обязанностей;\nб) вернуть стажёра на этап начальной подготовки (обучения) при наличии многочисленных либо грубых нарушений внутренних регламентов, отсутствия должного прогресса, ненадлежащего освоения функциональных обязанностей;\nв) отказать в дальнейшем прохождении службы в организации при неудовлетворительных результатах стажировки, с прекращением трудового договора в порядке, предусмотренном настоящим Кодексом;\nг) направить стажёра на внеочередную аттестацию (переаттестацию), а в случае её непрохождения в установленный внутренним уставом срок – принять решение о прекращении трудового договора.\nч. 4 Решения работодателя по результатам стажировки являются приоритетными в пределах его компетенции и обязательны для исполнения работником, если они не противоречат трудовому законодательству Штата Сан-Андреас и внутреннему уставу. Такие решения не лишают работника права на защиту своих трудовых прав и свобод, включая судебную защиту, в соответствии со статьей 2 настоящего Кодекса."
+        }
+      ]
+    },
+    {
+      "source": "https://docs.google.com/document/d/1EZfLZIO9ExqqLD9G8tM4YG8X_3VwIyf2sUHhtLmGrQE",
+      "thread": "Трудовой Кодекс Штата Сан-Андреас",
+      "post": 8,
+      "skipped": "уже в основном тексте: законопроект №596 — ч. 3 ст. 17 о приостановлении договора без увольнения есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1yJXVi5dxcbRyv7ymF4cjZNsyzBkuriamaXosqHeNepk",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 1,
+      "skipped": "основной пост новее: п. 2.7.4 о видах решений апелляции есть в развёрнутой редакции «Приложения #3» (пост 11)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1wSSRPmJwVvSJ3u5Vb384RkRw0a8Ks7-xuGhmnOJ3-Yo",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 2,
+      "skipped": "основной пост новее: п. 12.10 — предел компенсации в основном посте 500.000$ (поправка поднимала до 250.000$)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ITwSUYSDOcyST_OJyGcl2aIKFZzI-utP8ha8OCds0DY",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 3,
+      "skipped": "уже в основном тексте: пп. 4.1.1 (48 часов), 2.6.13–2.6.20, 13.4–13.5 (48 часов / 5 дней), 12.14, 3.8.8 есть; в 3.8.8 ссылка на ст. 16.10 УК вместо 16.12 — более поздняя правка"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qR97omqMVGnB_YGbFEKoYWjwtJrGTbwc1gJ8UB-tkso",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 6,
+      "skipped": "основной пост новее: ACT. 194 (п. 4.1.4 о бремени доказывания) заменён развёрнутой редакцией п. 4.1.4 (пост 9)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19Ae2_gHjy4i_ZQvDhuanir7oExJR5obckt75I_gO2I0",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 7,
+      "skipped": "уже в основном тексте: примечание к п. 13.6 об удалении из зала есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_aIwZQPr8kw3XOrmb_t99EU-HzI2nJjNHhC-cvnIIl0",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 8,
+      "skipped": "уже в основном тексте: п. 1.7.4 (только USSS) и пп. 1.7.4.1–1.7.4.5 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1nS1_iQH4DqQBaP6FBpmofbkHL5qktFhci2sS8GpSkn0",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 9,
+      "skipped": "уже в основном тексте: п. 4.1.4 «Бремя доказывания…» с подпунктами а–в есть (части переименованы в пункты)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1RZ58vEjO8O-2Tt0PKRCNxx4yrNesbhKmjYV6021f72Y",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 11,
+      "skipped": "уже в основном тексте: «Приложение #3» — развёрнутый п. 2.7.4 и п. 2.6.7.2 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Q7dBDrLpu8cljOzueTS6TdMS6kbv8r3MRizL0HG9wC8",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 12,
+      "skipped": "уже в основном тексте: «Приложение #6» — п. 1.7.32 о сроке действия решения (120 часов) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15vYlQ1muyOsfSVlCp53UMNJ8dnsREQoItr9_V3f24xg",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 13,
+      "skipped": "уже в основном тексте: «Приложение #7» — пп. 3.3.1, 3.4.1–3.4.5, 3.7.1 без пожизненного срока есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1AzbOz9zvTvWP3l4lwjyGfNm135l1pqKm_7YC3zp2Xyc",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 14,
+      "skipped": "уже в основном тексте: пп. 17.2, 17.7–17.10 о пошлинах есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1_b0bpCsn0Jdi1rFDRwy1mYoP3t2krhPBs9qtii9O5u8",
+      "thread": "Судебный кодекс штата San-Andreas",
+      "post": 15,
+      "skipped": "уже в основном тексте: последний пункт перечня санкций п. 12.9.1 (компенсация из казны и Реестр должников) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14t89ttxWcawDMfwrCdjVVt7-DYMtpk2ibioco8TDxLY",
+      "thread": "Закон \"О детективной деятельности штата San Andreas\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: дополнение п. 2.10 (действия без связи с руководителем) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14QOkQ0HhNQ9zDyuht2yaNrw6ld-STJ5p4BwofXWfHvs",
+      "thread": "Закон \"О детективной деятельности штата San Andreas\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: примечание к п. 2.8 есть; п. 2.7 в основном посте сохранён"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1olSwqUpQHbBctn87-dtHilx_bUKGSkOV_QHCntv0Qyk",
+      "thread": "Закон «О Реестре должников штата Сан-Андреас»",
+      "post": 1,
+      "skipped": "основной пост новее: ACT. 552 — ст. 6.1, ч. 2 ст. 7, ч. 1.1 ст. 8 есть; глава об обязанностях USSS (ст. 11–12) исключена поправкой из поста 2, уголовная ответственность перенесена в ст. 10"
+    },
+    {
+      "source": "https://docs.google.com/document/d/16NvgI0lQlfBJ2lD1maxVonWWsLu7Ze7Yv1XiXCvVBNQ",
+      "thread": "Закон «О Реестре должников штата Сан-Андреас»",
+      "post": 2,
+      "skipped": "уже в основном тексте: исключение главы USSS и новая нумерация (ст. 10 «Уголовная ответственность», ст. 11 «Ответственность должностных лиц») совпадают с основным постом"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1uVEWSulfx8flkjWJSGH2gnOOv8e7WdiPT3laLwjQQDA",
+      "thread": "Закон \"Об охоте и рыбалке на территории штата Сан-Андреас\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: п. 20 «Замороженная лицензия» есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WqGV76GVmKUA_wy6JgO0am_zs9Jiwy4cAP0AdyFoKOI",
+      "thread": "Закон “О предпринимательской деятельности в штате Сан-Андреас”",
+      "post": 1,
+      "skipped": "уже в основном тексте: лицензия крупного предприятия 100 000$ / налог 50 000$ и ст. 6 гл. 8 о запрете любых услуг есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1GJY0szhILpPXLwSFh6KSc07jMNaCuQ1UIoqwuK6IPAo",
+      "thread": "Закон “О Сенате штата Сан-Андреас”",
+      "post": 1,
+      "skipped": "основной пост новее: правка ст. 9 старой редакции; закон заменён целиком законопроектом №557 (пост 4), в нём ст. 9 о формате заседаний"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1M3Ll4ZQgJZJ52nZZxeTkg8V4gKym-pp0If74XD6mxJU",
+      "thread": "Закон “О Сенате штата Сан-Андреас”",
+      "post": 3,
+      "skipped": "основной пост новее: поправка №526 к ст. 5 старой редакции; закон заменён законопроектом №557 (пост 4), заместитель Спикера — в ст. 2.1"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1F6zkD6MyHlBq9dEiC-T82nYM9MHjaxoJ",
+      "thread": "Закон “О Сенате штата Сан-Андреас”",
+      "post": 4,
+      "skipped": "уже в основном тексте: законопроект №557 — новая редакция закона совпадает с основным постом"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ItmgjAw0V9uk6Q3n1CRQkCAEdUaOeDXVuNNo3BJpjRY",
+      "thread": "Закон \"О средствах массовой информации\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 6 и 7 утратили силу — в основном посте глава II начинается со ст. 8"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1oQN9jhPuT_NgSrzK_csIbLlVGnIcqUMZH0wB58Awlmc",
+      "thread": "Закон \"О средствах массовой информации\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: законопроект №575 — пп. 3, 7, 8 и примечание ст. 14 о государственной волне есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/19L5VqL5-CJse9SBMflBofQ0xRWYwepoDUIGXSkThkgE",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ст. 21 — FA координирует «действия силовых структур на этих операциях» (в основном посте со словом «может»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12HRh_cWJN0YtIWSDs7TLp9_Suemd5q__4A_qERxQYdc",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 2,
+      "skipped": "основной пост новее: п. 3 ч. 1 и ч. 7 ст. 20 позже возвращены к прежней редакции поправками из постов 6 и 7"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1g3mXR63fOffQ_7hqwhRCRlMRpPs9G6OTcQ6-jgHlou4",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 3,
+      "skipped": "документ недоступен (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/136UVLSqb_smMyZpRYa9CDRsIg2Is7lR_andrhPYxnXM",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: из ч. 1 ст. 20 исключён пункт о наружном наблюдении (13 пунктов); п. 3 позже изменён поправкой из поста 6"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1h5GOSqVEouxz-5CwgGXg_giyt-vWo6VQTrFa7NARMWk",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: ст. 17 — Hostage Rescue Team [HRT]"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14u4pRco-NrZHf7i48LMHyO2Romf4AqkkQzIzPYTxpVI",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: п. 3 ч. 1 ст. 20 без условия о приказе Генерального прокурора"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1NujeESlgTsP-HSzm3kgFq_dLptxXS33uXCoOqxgIQiQ",
+      "thread": "Закон \"О Федеральном Расследовательском Бюро\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: ч. 7 ст. 20 в редакции «Стало» есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PEhyJ7UPC6da1XhaPoeYOC7EBhBj6cMeRobZ8DQo5fk",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 1,
+      "skipped": "основной пост новее: ст. 6, 11, 16–18 и 35 есть в более поздней редакции (ст. 16.1 позже упразднена, ст. 11 и примечание ст. 6 переписаны)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1pYniPQNDOwBVubQpk_UnnAq-CPNgTFo29kc5JMKtk1s",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 2,
+      "skipped": "основной пост новее: исключение для коллекционеров из ст. 25 убрано; ношение кастета позже изменено поправкой из поста 7 («на поясе»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1gX2Qlcdbv8uOuD52ZrzuY5sneoTlAUsVTU3RdRwxkRA",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: примечание ст. 6 (отличительные знаки) и примечание ст. 17.1 («у гражданских лиц») есть; ст. 16.1 позже упразднена"
+    },
+    {
+      "source": "https://docs.google.com/document/d/17plZIDnuUHql5FqEGqvDtPpVNHRzqlICxlese5pmSKE",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: примечание №3 к ст. 3 есть (позже уточнено поправкой из поста 10)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ee41W9DH7Mr2LGPJr4XD26Z-IWwOmpAezAeEp6VInMk",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: ст. 18 о гранатах «служащим силовых структур» есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/14DfNtxBAfN3Bl_FZw2404RYJPhtMwrsPYGGn9OEbcZM",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: исключение ст. 25 о ношении кастета на поясе есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/138pSRxIk-FkjPgdAp5YVeHq2u3RgOPkO4CK_W4zff_s",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте: ст. 8, 11, 19, 19.1 в новой редакции, ст. 12, 20, 20.1 в основном посте отсутствуют"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1O12QUq9amWhsHyy9-P81Wu2sGFWnOuEZP2IgPp_xk4Y",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: электрическая дубинка в ст. 6 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1hAEjKo5DoKUqEXLa-2xR1WkoY3n0_yuv6Stv5lt8PCM",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 10,
+      "skipped": "уже в основном тексте: примечание №3 к ст. 3 («на видном месте») есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12F5eU6-foUwSmRIw0KagT87H_WQmhRLElPY74XAfOHQ",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 11,
+      "skipped": "основной пост новее: отменена поправками из поста 12 — в ст. 13 снова «силовых», в ст. 16 оба примечания"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ee3oUQEmma3JKPbYcDKIn3EaMFsgW-sHmG9JCFb5nCY",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 12,
+      "skipped": "уже в основном тексте: ст. 13 с примечанием о скрытом ношении для не силовых структур есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Xu5JSGzBzWS16ffRGAQFmn8q92vWuiMEVHct3FkOGCk",
+      "thread": "Закон \"О регулировании оборота оружия, боеприпасов и спецсредств в штате San Andreas\"",
+      "post": 12,
+      "skipped": "уже в основном тексте: ст. 16 с примечаниями 1–2 и исключением 2 (наручники Weazel News) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1yBxU4oszT6cWC58aHbqUkeSRr5SpNjWajzE9AfTLh7k",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 1,
+      "skipped": "основной пост новее: гл. V (ст. 23–26) переписана последующими поправками — отдел пожарной безопасности называется DI, ст. 24.1 о порядке проверок"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1vNNkhHLdMROVSROU_SZcGgen8f4Tcq82FeSixwGXNtY",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 2,
+      "skipped": "основной пост новее: лицензия KNN из ст. 13 исключена; переименование LSFD → BCES позже заменено на DI"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1xDnzKSVipFczN0R7KmEX3gbzzwR76HRxIhTOX7NfiCQ",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 3,
+      "skipped": "основной пост новее: ст. 16, 22, 24.1, 25 есть, ст. 27 отсутствует; BCES позже переименован в DI"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1N-0zaOp2TWj8AQWH48keXT6JS1NmSfkvIANUmfwzv50",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: прежняя ст. 19 («Соблюдение прав граждан…» с рецептами) в основном посте отсутствует"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1gXq2GNYrPGBl_iMDR1Tqv4bRrL797tB0Ky44gghFzKE",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: отдел пожарной безопасности DI в ст. 23–25"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1fQ_WgziQtCEI-WLc3_VBwRAXH6D09PfFAdF2JKeDZbw",
+      "thread": "Закон \"О деятельности Экстренной Медицинской Службы штата Сан-Андреас\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: ч. 4 ст. 25 — «от одного человека»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1EWdZpkf_klCG382aUDdho5KAkIejg8sO7iEqFl2Kdgs",
+      "thread": "Закон \"О Правительстве штата Сан-Андреас\"",
+      "post": 1,
+      "skipped": "основной пост новее: правка ст. 28 старой редакции; закон заменён законопроектом №549 (пост 3)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1P0XmK6zyLX1J90_k4L4x3_gyvED7fB1inLXKZSE-Rhs",
+      "thread": "Закон \"О Правительстве штата Сан-Андреас\"",
+      "post": 2,
+      "skipped": "основной пост новее: правка гл. VII старой редакции; закон заменён законопроектом №549, глава о Министерстве культуры переписана законопроектом №576 (пост 4)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Nln-T_UatdGxaZnL5vIRT2aKXKV7FIOV",
+      "thread": "Закон \"О Правительстве штата Сан-Андреас\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: законопроект №549 — новая редакция закона совпадает с основным постом (гл. 5 позже заменена №576)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1lUWq4cpZnfXChqQ_nbq5dgAhst-nAizGkMK3ld9Loxg",
+      "thread": "Закон \"О Правительстве штата Сан-Андреас\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: законопроект №576 — гл. 5 о Министерстве культуры (ст. 19–22) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Wi4AGrDWB2MvOPRMtUgjseXZNqPh2ntiUhsZEl_Sb8A",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ч. 1–2 ст. 7 (выдача и аннулирование сертификата) и п. «б» ч. 1 ст. 8 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WqD2e_57AKb-lRajBIT4w9Sz3ZRcCD7-giOzQWxUVIk",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: п. 6 ч. 1 ст. 7 (Генеральный прокурор) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MzdafcKnj6ZFsZ_s37Iq43vjhhXSLwhSkjkuWc5EcX8",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: п. 6 ч. 4 ст. 4 о направлении материалов об аннулировании лицензии есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/17WJ634SKA60u3uU_WHRe497U8awxEVF1ZgDxVMwx_Vk",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: примечание о помещении для конфиденциальной встречи (п. «д» ч. 2 ст. 4) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1EI_FvA23UVxulDZJDJIjiA-7-_IaNNBT87oRVVyllXg",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: ограничение адвокатского запроса делами подзащитного в ч. 1 ст. 5 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1yXZqSdn8F2rFlzdcJx7u79iVZT8NoWJ3Ttpsv_go4Pk",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: ч. 1 ст. 2 — неприкосновенность любого адвоката при адвокатской деятельности"
+    },
+    {
+      "source": "https://docs.google.com/document/d/132rJJH4Mbyf5eoc-3uZFMLUDndFyTC_j8dZcUknKoec",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: ст. 1.5 с расширенным перечнем руководства есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1m3139wnpu8GT2ZFxMmw9vh0jZN4GfmFBKNzfbSVbQok",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 8,
+      "skipped": "основной пост новее: ч. 5 ст. 6 переписана поправкой из поста 9 (запрет для силовых структур, Правительства и судей)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1cuiM1JKU8-Pcm1BiL9OP3ht-B0xsFgNggnnAbvOfyG8",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: законопроект №572 — ст. 4 (ч. 1, ч. 4–5, ч. 7 о допуске к задержанному) и ст. 9 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1dXItKp9zL6LEXbJ8bSUb6A11gbR675jL9NvsF1Vvonk",
+      "thread": "Закон \"Об адвокатской деятельности и адвокатуре в Штате Сан-Андреас\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: ч. 5–6 ст. 6 о лицензии частного адвоката есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1IJYDQ2h2l3AbWnOH3wFtY70m0zWW7D3cxBnttrgnPnk",
+      "thread": "Закон \"Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас\"",
+      "post": 1,
+      "skipped": "основной пост новее: советники Губернатора добавлены в перечень первых лиц (ч. 4 ст. 5), но исключены обратно поправкой из поста 9"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ffR33O-rVOsDragSxivfgV8YwMVHHSUrGaYlxia4Sso",
+      "thread": "Закон \"Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас\"",
+      "post": 2,
+      "skipped": "уже в основном тексте: исключение 2 к ч. 1 ст. 4 о штрафе и эвакуации транспорта есть; ч. 3 ст. 4 позже дополнена уголовным штрафом"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12jzzieZmpQ8muvhE6gUpm6KMteYFCldIjE30fPrTGsM",
+      "thread": "Закон \"Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас\"",
+      "post": 3,
+      "skipped": "основной пост новее: перечень ч. 1 ст. 2 переписан — пп. «в», «г», «к», «л» упразднены, Директор USSS в перечне отсутствует"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1DyXxy6zlFozUxyfJ6zbAhoNs8pOZiacwPZNC1Fz4RjY",
+      "thread": "Закон \"Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас\"",
+      "post": 4,
+      "skipped": "уже в основном тексте: примечание к п. «в» ч. 1 ст. 6 (ордер RI или IA), ордер RI в ст. 7, уголовный штраф в ч. 3 ст. 4 есть; ст. 10 гл. VI закона о госдокументах — в его теме"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1FUYqqZl6SREiKYeV3n12j508YxG5OOKt8g867uKi59g",
+      "thread": "Закон \"Об обеспечении неприкосновенности государственных служащих штата Сан-Андреас\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: ч. 4 ст. 5 — перечень первых лиц без советника Губернатора"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1c3NEpFOM-QmMst481APzhW80wHK4uQTHQAiAhRff9CA",
+      "thread": "Закон \"О Национальной Гвардии штата Сан-Андреас\"",
+      "post": 1,
+      "skipped": "уже в основном тексте: ч. 3 ст. 2 — доступ к видеозаписям у Генерала SANG и его заместителей"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1Ro9K-i_4AJPN6d61CeI7jOGZ4Bbpv5f-sShgfD4FMwA",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 6,
+      "skipped": "основной пост новее: пп. 2.5, 2.6, 2.10 прежней нумерации; министры здравоохранения и культуры — в пп. 2.5.2–2.5.3, адвокаты — в п. 2.7 в редакции законопроекта №574 (пост 23)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1f-Kg5ZJVrBY9bNJ81NIQ8-_rejQGRdtjvbz_7QT4ZrI",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 7,
+      "skipped": "документ недоступен (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1kLgb0T9IjtzSxrinpUM10-PeUfBdg7aLCZzPSMYX-S0",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте: п. 1.7 с примечанием о сотрудниках LSCSD, FIB, LSPD есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1I0dbesQNC9H46Eb_sDSL6Ufat6w-Lea6vUPaVXJ_jXg",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 10,
+      "skipped": "уже в основном тексте: п. 7 общего положения о визуализации территорий есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1MPaCP8_rkPoKL2BM_Mtzl4m3riu8H-N-ec8pep_dsBA",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 11,
+      "skipped": "основной пост новее: предложенная перенумерация главы II не принята в этом виде; глава II в основном посте в другой, более поздней редакции (пп. 2.1–2.17)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1d0oLWbRf7NnLQj0N3KBPxD41sUL2s-6slyVbm66aMhU",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 12,
+      "skipped": "уже в основном тексте: новый текст о сотрудниках-владельцах территории внесён как п. 1.4.1; пп. 1.4 и 1.5 оставлены в прежней редакции, п. 2.16 позже разделён на 2.16 и 2.17 (пост 21)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1InnylhRUBNxK-5m4iV-F_Wh-O4Npyc49n-jBD8Fb9qc",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 13,
+      "skipped": "основной пост новее: глава III в основном посте в редакции, производной от этой поправки (пп. 3.2–3.11), с более поздними изменениями ACT. 553 и законопроекта №574"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1xERUuNg6fTd2NzEGet_P2TU04pYHBMEzv1t76BXD1Fo",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 14,
+      "skipped": "документ недоступен (HTTP 410)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qqeFFCI47KCBLwYI2Tamc_hslRGk5PTf4B6T79HckZ4",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 15,
+      "skipped": "уже в основном тексте: п. 3.9 — министр Национальной безопасности"
+    },
+    {
+      "source": "https://docs.google.com/document/d/15GVIzpT5C_W0XcxtpUFA7PlMztXWA4vy16NOvNk8UpU",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 16,
+      "skipped": "уже в основном тексте: п. 2.3 со ссылкой на ст. 12.7 УК без части есть (в теме на этот пост ответ «вето», но в основной текст правка внесена)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XjTskj9NCXawRp-4Bls5ddkdz06JhMnsUfq5a0J2CKk",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 18,
+      "skipped": "основной пост новее: пропуск от руководителя «или его заместителем» — п. 2.15, примечание о сроке 30 дней в основном посте отсутствует"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XqjApeXV3wl9uwRGC1v3YgdX1XqmVI3Z_gj-KpLGAs0",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 19,
+      "skipped": "основной пост новее: перечни холлов, п. 2.4, пп. 2.5.2–2.5.4, 2.12, 3.7, 3.11 есть; п. 2.16 позже разделён на 2.16 и 2.17 (пост 21)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1XRETY-oKWjL5qOIcXkDt_OzrjMPsQGmHCDz004LRzJg",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 20,
+      "skipped": "уже в основном тексте: ACT. 553 — пп. 3.2 и 3.2.1 о допуске на режимные объекты есть дословно"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1ZyIBhwR4tkWm-euzq_D3TIJ8snKJWKHqpU5kn6VubsY",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 21,
+      "skipped": "уже в основном тексте: пп. 2.16 (прокуратура) и 2.17 (IB) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1WnZIS4zUPcnlbYkfsub14cNlU_Gxno93PMgrVOJNGiI",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 22,
+      "skipped": "уже в основном тексте: примечание к п. 2.1 есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/18NP5HOt84Gdw7aRe5IilveWcpUVaE4Bd2ndHoH2YcX4",
+      "thread": "Закон \"О статусе территорий и особых объектах штата San-Andreas\"",
+      "post": 23,
+      "skipped": "уже в основном тексте: законопроект №574 — пп. 2.7 и 3.8 о допуске адвокатов есть"
+    },
+    {
+      "source": "https://docs.google.com/spreadsheets/d/1GBw5wTcB_qCqO83IU7lVrEHSMYc_psY0276j4rgLlvI",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 0,
+      "skipped": "не поправка: таблица сенаторов (Единый реестр штата), на которую ссылается основной пост"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PIXDZlTHKjq-LbJkYLwo6kIBkDW5ZYGngE0DqO3UCl8",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 1,
+      "skipped": "основной пост новее: гл. V (государственная тайна, ст. 6–6.1.2) есть; перечень засекреченных документов ст. 5 позже изменён поправкой из поста 8"
+    },
+    {
+      "source": "https://docs.google.com/document/d/12_10jFNAPMw4R4o8ArwlCE4Ci4Obi9KLlTIlFz1gyZs",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 2,
+      "skipped": "внесено частично, не применяю: исключение лицензий коллекционера и KNN в основном посте есть, лицензия парамедика исключена позже (посты 6, 11); но п. «а» ордера CF («Судьями, Генеральным прокурором и его заместителями»), исключение ст. 6.5 УК из п. 9.2 (сейчас 8.2) и замена USMS на USSS в общем положении об ордерах не внесены, хотя основной пост после этого переиздавался — неясно, приняты ли эти части"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1rGanpFVkRLibkm6Z4BN2qY-DkJQefM_As17bnZvO4so",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 3,
+      "skipped": "уже в основном тексте: п. 1.3 о лицензии HUNTER есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/11uTxYUM-NrCdgXVmPkQ9uloRDWOIhy7XIKsq4CYQ90I",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 4,
+      "skipped": "основной пост новее: советник Губернатора в ст. 1 и ордер AS есть; «прокурорами-референтами» позже заменено на «федеральными прокурорами» (пост 7)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1PzugifUSlDYOmforLFZo7Lkk1mjHoIus1JLVhU0QgOc",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 5,
+      "skipped": "уже в основном тексте: ст. 3 гл. IV («Государственный герб или герб организации», без печати) есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1T09F7itkGyuknXZryLvTCNjzyVygEiWxMqG_Yxtm0Ls",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 6,
+      "skipped": "уже в основном тексте: лицензия парамедика из гл. III исключена"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1CRWT15lLfZYvwHsSzyq7GAn7n2EF7v_0lPph8Z6JgXc",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 7,
+      "skipped": "уже в основном тексте: ордер AS выдают «федеральные прокуроры»"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1gTWXDYgs_umny_DUfoweeWNzKIjUgeOqwnAgDgfw5fk",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 8,
+      "skipped": "уже в основном тексте: несмотря на заголовок про закон о статусе территорий, правка касается ст. 5 гл. V этого закона — п. 2 «Делопроизводство против основ конституционного строя и безопасности государства» есть"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1DyXxy6zlFozUxyfJ6zbAhoNs8pOZiacwPZNC1Fz4RjY",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 9,
+      "skipped": "уже в основном тексте: ст. 10 гл. VI «Ордер Removal of Immunity» с пп. «в», «г» про RI есть; правки закона о неприкосновенности — в его теме"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1qXmiazc7NIZ1Mp83c0Ek8tsLLrSs9l2Zy06THCe7zFw",
+      "thread": "Закон \"О государственных документах штата San Andreas\"",
+      "post": 11,
+      "skipped": "уже в основном тексте: лицензия парамедика из гл. III исключена"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1nSZLsxvN8s7QeTvtahaIrrTQESfc7Bn4fP9MnRmWGB4",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 1,
+      "skipped": "основной пост новее: ACT. 325 — прежняя редакция закона с двумя разделами; закон изложен заново ACT. 524 (пост 4)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VU19PMAM_MTnEALcHeivuTtjW-y7ReS99TTexQkoc94",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 3,
+      "skipped": "основной пост новее: замена «специальной» прокуратуры на «федеральную» в прежней ст. 12; ACT. 524 исключил ст. 12 целиком"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1UqXGu1w9RbAf-4KnsQlxb7zNV_VSfovJB-Hdfo_tycc",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 4,
+      "skipped": "уже в основном тексте: ACT. 524 — новая структура закона (ст. 1–33 со сквозной нумерацией, пп. 5.5, 19.1, 23.14, 28.4.1, 28.21, 30.3.1, 33.2) совпадает с основным постом"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1VuTToBMrO_UVJsinvPSLUSceJiRYPFowAlvk-mGsKqQ",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 5,
+      "skipped": "не применяю, нужна проверка: ACT. №530 исключает из п. 23.6 кураторов отделов, мэров и их заместителей; в основном посте п. 23.6 в прежней редакции, хотя пост переиздавался позже (законопроект №597 внесён). Тот же документ опубликован повторно в посте 6 и в теме ПК"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1-5IDHty8bFj322NtRl7zWUt9Y5qBlkZAKNRfjoEiJeI",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 7,
+      "skipped": "уже в основном тексте: пп. 19.1–19.2 без условия о приказе Генерального прокурора есть (в п. 19.2 основного поста опечатка «пункта 19.2» вместо «19.1»)"
+    },
+    {
+      "source": "https://docs.google.com/document/d/1AM-qMITTdaRueNnrdVLjPXK0P0_eIvDMnLOsn9P7Nnk",
+      "thread": "Закон “О Министерстве Юстиции и Прокуратуре штата Сан-Андреас”",
+      "post": 8,
+      "skipped": "уже в основном тексте: законопроект №597 — пп. 23.4, 25.1.1, 28.5, 28.7, 28.18, 29.5 есть"
+    }
+  ]
+}
