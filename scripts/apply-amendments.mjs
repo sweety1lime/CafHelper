@@ -35,11 +35,16 @@
 // и тогда title обязателен.
 //
 // Использование:
-//   node scripts/apply-amendments.mjs <serverId> [--check]
-//   --check — применить в памяти и показать отчёт, ничего не записывая.
+//   node scripts/apply-amendments.mjs <serverId>
+// Проверяет слой на свежем разборе выкачки (data/raw/<server>) в памяти и печатает
+// отчёт, ничего не записывая. В базу слой пишет convert-all.mjs — сразу после разбора:
+// на уже собранную базу remove и добавление статей второй раз не наложить.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { buildLaws } from "./build-laws.mjs";
+import { classifyDir } from "./lib/classify.mjs";
+import { buildCodex } from "./majestic2json.mjs";
 
 const CODEXES = ["criminal", "procedural", "administrative", "traffic", "laws"];
 const FIELDS = ["title", "text", "punishment", "priority", "flags"];
@@ -133,13 +138,17 @@ function markOpen(codexes, item, source) {
   return null;
 }
 
-export function applyAmendments(serverId, { write = true, log = console.log } = {}) {
+// codexes — кодексы сервера в памяти; без них читаются data/servers/<server>/*.json,
+// только что собранные convert-all
+export function applyAmendments(serverId, { write = true, log = console.log, codexes } = {}) {
   const dir = join("data/amendments", serverId);
   if (!existsSync(dir)) return { patches: 0, ops: 0, problems: [] };
-  const codexes = {};
-  for (const c of CODEXES) {
-    const path = join("data/servers", serverId, `${c}.json`);
-    if (existsSync(path)) codexes[c] = JSON.parse(readFileSync(path, "utf-8"));
+  if (!codexes) {
+    codexes = {};
+    for (const c of CODEXES) {
+      const path = join("data/servers", serverId, `${c}.json`);
+      if (existsSync(path)) codexes[c] = JSON.parse(readFileSync(path, "utf-8"));
+    }
   }
 
   const problems = [];
@@ -185,9 +194,13 @@ export function applyAmendments(serverId, { write = true, log = console.log } = 
 if (process.argv[1]?.endsWith("apply-amendments.mjs")) {
   const serverId = process.argv[2];
   if (!serverId) {
-    console.error("Использование: node scripts/apply-amendments.mjs <serverId> [--check]");
+    console.error("Использование: node scripts/apply-amendments.mjs <serverId>");
     process.exit(1);
   }
-  const { problems } = applyAmendments(serverId, { write: !process.argv.includes("--check") });
+  const rawDir = join("data/raw", serverId);
+  const { codexFiles } = classifyDir(rawDir);
+  const codexes = { laws: buildLaws(rawDir) };
+  for (const [codex, f] of Object.entries(codexFiles)) codexes[codex] = buildCodex(readFileSync(f.path, "utf-8"), codex).result;
+  const { problems } = applyAmendments(serverId, { write: false, codexes });
   if (problems.length) process.exit(1);
 }

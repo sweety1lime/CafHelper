@@ -239,7 +239,26 @@ export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
     if (!chapter) ensureChapter("Общие положения");
     const key = keyOf(article.number);
     const existing = byKey.get(key);
-    if (existing && existing.post === article.post) {
+    const head = (a) => Number(a.number.split(".")[0]);
+    // «6.1 …» в главе V и снова «6.1 …» в главе VI того же поста (закон о госдокументах
+    // Финикса и Vegas): номер совпадает с главой только у второй — первая пронумерована в
+    // источнике с ошибкой. Это разные нормы, склеивать нельзя: первая получает пометку главы
+    if (
+      existing &&
+      existing.post === article.post &&
+      article.number.includes(".") &&
+      article.chapterNo &&
+      existing.chapterNo &&
+      existing.chapterNo !== article.chapterNo &&
+      head(article) === article.chapterNo &&
+      head(existing) !== existing.chapterNo
+    ) {
+      byKey.delete(key);
+      existing.number = `${existing.number} (гл. ${existing.chapterLabel})`;
+      byKey.set(keyOf(existing.number), existing);
+      chapter.articles.push(article);
+      byKey.set(key, article);
+    } else if (existing && existing.post === article.post) {
       // тот же номер дважды в одном посте — опечатка источника («Статья 2» дважды в главе),
       // а не поправка: вторую дописываем к первой, чтобы не потерять текст
       const heading = article.text.startsWith(article.title) ? "" : `${article.title}\n`;
@@ -288,6 +307,10 @@ export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
     if (renumber?.post === post) number = `${renumber.prefix}.${number}`;
     const { title, text: body } = splitTitle(rest, number);
     article = { number, title, text: body, tags: [], post, section: chapter?.section ?? 1 };
+    if (chapter?.label) {
+      article.chapterNo = chapterNumber(chapter.label);
+      article.chapterLabel = chapter.label;
+    }
     if (bare) article.bare = true;
     const flags = cleanFlags(flagsRaw);
     if (flags) article.flags = flags;
@@ -400,10 +423,26 @@ export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
           parent !== article.number &&
           !byKey.has(keyOf(parent))
         ) {
+          // подзаголовок стоит прямо перед пунктом — его и берём, даже если номер не совпадает
+          // (в ПК Финикса «5. Ректальное освидетельствование» над пунктами 4.4.x); если перед
+          // пунктом вводная строка («2. Типы ордеров.», «Существуют следующие типы…», 6.2.1),
+          // подзаголовок ищем выше по номеру подраздела
           const prevLines = article.text.trimEnd().split("\n");
-          const heading = prevLines.at(-1)?.match(/^\d+\.\s+(.{2,80}?)\.?$/);
-          if (heading) article.text = prevLines.slice(0, -1).join("\n");
-          startArticle(parent, heading?.[1] ?? m[3], undefined, true);
+          const HEADING_RE = /^(\d+)\.\s+(.{2,80}?)\.?$/;
+          const section = parent.split(".").at(-1);
+          let at = prevLines.length - 1;
+          if (!HEADING_RE.test(prevLines[at] ?? "")) {
+            for (let k = at - 1; k >= Math.max(0, prevLines.length - 4); k--) {
+              if (prevLines[k].match(HEADING_RE)?.[1] === section) {
+                at = k;
+                break;
+              }
+            }
+          }
+          const heading = prevLines[at]?.match(HEADING_RE);
+          if (heading) article.text = prevLines.slice(0, at).join("\n");
+          startArticle(parent, heading?.[2] ?? m[3], undefined, true);
+          for (const l of heading ? prevLines.slice(at + 1).filter(Boolean) : []) appendText(l);
           appendText(line);
           continue;
         }
@@ -513,6 +552,8 @@ export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
     for (const a of ch.articles) {
       delete a.post;
       delete a.bare;
+      delete a.chapterNo;
+      delete a.chapterLabel;
       // приоритет звёздами в заголовке «★★★★ (ФЕДЕРАЛЬНЫЙ) …» (Сиэтл) — когда в кодексе есть
       // таблица санкций по приоритету; «от ★ до ★★★★★» начинается не со звезды и не считается
       const stars = !a.priority && sanctionByPriority.size > 0 ? a.title.match(/^(★{1,6})(?!\s*до)/) : null;
@@ -527,13 +568,9 @@ export function parseCodex(text, codex, { perChapterThreshold = 5 } = {}) {
   return { chapters: chapters.filter((c) => c.articles.length > 0), mode, perChapterNumbering, replaced };
 }
 
-if (process.argv[1]?.endsWith("majestic2json.mjs")) {
-  const [inputPath, codex, outputPath, codexName] = process.argv.slice(2);
-  if (!inputPath || !NAMES[codex] || !outputPath) {
-    console.error("Использование: node scripts/majestic2json.mjs <input.txt> <codex> <output.json>");
-    process.exit(1);
-  }
-  const { chapters, mode, perChapterNumbering } = parseCodex(readFileSync(inputPath, "utf-8"), codex);
+// Тема кодекса -> содержимое data/servers/<id>/<codex>.json
+export function buildCodex(text, codex, codexName) {
+  const { chapters, mode, perChapterNumbering } = parseCodex(text, codex);
   for (const ch of chapters) {
     delete ch.label;
     delete ch.preamble;
@@ -544,6 +581,17 @@ if (process.argv[1]?.endsWith("majestic2json.mjs")) {
     updated: new Date().toISOString().slice(0, 10),
     chapters,
   };
+  return { result, mode, perChapterNumbering };
+}
+
+if (process.argv[1]?.endsWith("majestic2json.mjs")) {
+  const [inputPath, codex, outputPath, codexName] = process.argv.slice(2);
+  if (!inputPath || !NAMES[codex] || !outputPath) {
+    console.error("Использование: node scripts/majestic2json.mjs <input.txt> <codex> <output.json>");
+    process.exit(1);
+  }
+  const { result, mode, perChapterNumbering } = buildCodex(readFileSync(inputPath, "utf-8"), codex, codexName);
+  const { chapters } = result;
   writeFileSync(outputPath, JSON.stringify(result, null, 2) + "\n", "utf-8");
   const total = chapters.reduce((n, c) => n + c.articles.length, 0);
   const withPunishment = chapters.reduce((n, c) => n + c.articles.filter((a) => a.punishment).length, 0);

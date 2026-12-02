@@ -11,9 +11,9 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { parseLawTopic } from "./build-laws.mjs";
+import { loadLinked, parseLawTopic } from "./build-laws.mjs";
 import { classifyDir } from "./lib/classify.mjs";
-import { CHAPTER_RE, TAIL_RE, parseCodex } from "./majestic2json.mjs";
+import { TAIL_RE, parseCodex } from "./majestic2json.mjs";
 
 const RAW_ROOT = "data/raw";
 const POST_SEPARATOR = "===== СЛЕДУЮЩИЙ ПОСТ =====";
@@ -40,7 +40,7 @@ function topicCoverage(text, chapters, replacedTexts) {
   const corpus = corpusOf(
     chapters.flatMap((ch) => [
       ch.title,
-      ...ch.articles.flatMap((a) => [a.title, a.text, a.punishment ?? "", a.priority ?? "", a.flags ?? ""]),
+      ...ch.articles.flatMap((a) => [a.title, a.text, a.punishment ?? "", a.priority ?? "", a.flags ?? "", a.part ?? ""]),
     ]),
   );
   const replacedCorpus = corpusOf(replacedTexts);
@@ -55,9 +55,8 @@ function topicCoverage(text, chapters, replacedTexts) {
       post++;
       return;
     }
-    // первая строка — заголовок темы; подпись и журнал редакций парсер выбрасывает намеренно;
-    // главы закона в laws.json не хранятся (закон — одна глава), их заголовки — не нормы
-    if (i === 0 || /^https?:\/\//.test(line) || TAIL_RE.test(line) || CHAPTER_RE.test(line)) return;
+    // первая строка — заголовок темы; подпись и журнал редакций парсер выбрасывает намеренно
+    if (i === 0 || /^https?:\/\//.test(line) || TAIL_RE.test(line)) return;
     const n = norm(line.replace(LEAD_RE, ""));
     if (n.length < MIN_LINE) return;
     total += n.length;
@@ -78,9 +77,10 @@ export function coverageReport(serverId) {
     ...Object.entries(codexFiles).map(([codex, f]) => ({ codex, file: f.file })),
     ...lawFiles.map((f) => ({ codex: "laws", file: f.file })),
   ];
+  const linked = loadLinked(dir);
   return topics.map(({ codex, file }) => {
     const text = readFileSync(join(dir, file), "utf-8");
-    const parsed = codex === "laws" ? parseLawTopic(text, file) : [parseCodex(text, codex)];
+    const parsed = codex === "laws" ? parseLawTopic(text, file, linked[file]) : [parseCodex(text, codex)];
     const chapters = codex === "laws" ? parsed : parsed[0].chapters;
     const res = topicCoverage(text, chapters, parsed.flatMap((p) => p.replaced));
     const flagged =
