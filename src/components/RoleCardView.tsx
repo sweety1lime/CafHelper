@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Article, RoleCard, RoleCitation, RolePoint } from "../types";
 import { citeLabel, citeQuote, findCitedArticle } from "../lib/cite";
 import { CopyButton } from "./CopyButton";
-import { SectionToggle } from "./ScenarioCard";
+import { DetailView, OpenRow, PhraseList } from "./Detail";
 
 // Ссылка на норму: подпись + цитата из текущего текста статьи сервера.
 function CitationChip({ cite, articles }: { cite: RoleCitation; articles: Article[] }) {
@@ -60,101 +60,80 @@ function Points({ points, articles, tone }: { points: RolePoint[]; articles: Art
   );
 }
 
-type Section = "requests" | "ifRefused" | "pitfalls" | "phrases";
+export function RoleCardRow({
+  card,
+  packTitle,
+  showBadge = true,
+  onOpen,
+}: {
+  card: RoleCard;
+  packTitle: string;
+  showBadge?: boolean; // в общей выдаче значок отличает ответ от сценария; в списке набора не нужен
+  onOpen: () => void;
+}) {
+  return (
+    <OpenRow badge={showBadge ? packTitle : undefined} tone="role" title={card.question} onOpen={onOpen} />
+  );
+}
 
-export function RoleCardView({
+export function RoleCardDetail({
   card,
   packTitle,
   articles,
-  defaultOpen = false,
-  showBadge = true,
+  onBack,
 }: {
   card: RoleCard;
   packTitle: string;
   articles: Article[];
-  defaultOpen?: boolean;
-  showBadge?: boolean; // в общем поиске значок отличает карточку от сценария; внутри набора не нужен
+  onBack: () => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const [sections, setSections] = useState<Set<Section>>(() => new Set<Section>(["requests"]));
-  const toggle = (s: Section) =>
-    setSections((prev) => {
-      const next = new Set(prev);
-      if (next.has(s)) next.delete(s);
-      else next.add(s);
-      return next;
-    });
-
   return (
-    <div className="rounded-lg border border-indigo-500/25 bg-indigo-500/5">
-      <button className="flex w-full items-center gap-2 px-3 py-2 text-left" onClick={() => setOpen((v) => !v)}>
-        {showBadge && (
-          <span className="shrink-0 rounded bg-indigo-500/20 px-1.5 py-0.5 text-xs font-semibold text-indigo-300">
-            {packTitle}
-          </span>
-        )}
-        <span className="flex-1 text-sm font-medium text-neutral-100">{card.question}</span>
-        <span className="text-xs text-neutral-500">{open ? "▲" : "▼"}</span>
-      </button>
-
-      {open && (
-        <div className="space-y-3 px-3 pb-3">
-          <p className="text-sm leading-relaxed text-neutral-100 select-text">{card.answer}</p>
-
-          <div>
-            <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-              На чём основано
-            </div>
-            <Points points={card.basis} articles={articles} />
-          </div>
-
-          <SectionToggle
-            label="Что требовать"
-            count={card.requests?.length ?? 0}
-            open={sections.has("requests")}
-            onToggle={() => toggle("requests")}
-          >
-            <Points points={card.requests ?? []} articles={articles} />
-          </SectionToggle>
-
-          <SectionToggle
-            label="Готовые фразы"
-            count={card.phrases?.length ?? 0}
-            open={sections.has("phrases")}
-            onToggle={() => toggle("phrases")}
-          >
-            <div className="space-y-1">
-              {(card.phrases ?? []).map((phrase, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-1.5 rounded bg-white/5 px-2 py-1.5 text-xs leading-relaxed text-neutral-200"
-                >
-                  <span className="flex-1 select-text">{phrase}</span>
-                  <CopyButton text={phrase} title="Скопировать фразу" />
+    <DetailView
+      badge={packTitle}
+      tone="role"
+      title={card.question}
+      onBack={onBack}
+      sections={[
+        {
+          id: "answer",
+          label: "Ответ",
+          content: (
+            <div className="space-y-3">
+              <p className="text-sm leading-relaxed text-neutral-100 select-text">{card.answer}</p>
+              <div>
+                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                  На чём основано
                 </div>
-              ))}
+                <Points points={card.basis} articles={articles} />
+              </div>
             </div>
-          </SectionToggle>
-
-          <SectionToggle
-            label="Если отказали"
-            count={card.ifRefused?.length ?? 0}
-            open={sections.has("ifRefused")}
-            onToggle={() => toggle("ifRefused")}
-          >
-            <Points points={card.ifRefused ?? []} articles={articles} />
-          </SectionToggle>
-
-          <SectionToggle
-            label="На чём ловят"
-            count={card.pitfalls?.length ?? 0}
-            open={sections.has("pitfalls")}
-            onToggle={() => toggle("pitfalls")}
-          >
-            <Points points={card.pitfalls ?? []} articles={articles} tone="warn" />
-          </SectionToggle>
-        </div>
-      )}
-    </div>
+          ),
+        },
+        {
+          id: "requests",
+          label: "Требовать",
+          count: card.requests?.length ?? 0,
+          content: <Points points={card.requests ?? []} articles={articles} />,
+        },
+        {
+          id: "phrases",
+          label: "Фразы",
+          count: card.phrases?.length ?? 0,
+          content: <PhraseList phrases={card.phrases ?? []} />,
+        },
+        {
+          id: "ifRefused",
+          label: "Если отказали",
+          count: card.ifRefused?.length ?? 0,
+          content: <Points points={card.ifRefused ?? []} articles={articles} />,
+        },
+        {
+          id: "pitfalls",
+          label: "На чём ловят",
+          count: card.pitfalls?.length ?? 0,
+          content: <Points points={card.pitfalls ?? []} articles={articles} tone="warn" />,
+        },
+      ]}
+    />
   );
 }

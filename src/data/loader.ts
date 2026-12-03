@@ -11,6 +11,7 @@ import type {
   WizardFile,
 } from "../types";
 import { CODEX_IDS } from "../types";
+import { splitTitle } from "../lib/flags";
 import serversJson from "../../data/servers.json";
 import synonymsJson from "../../data/common/synonyms.json";
 import wizardJson from "../../data/common/wizard.json";
@@ -82,16 +83,18 @@ export async function loadServerBundle(serverId: string): Promise<ServerDataBund
         let id = `${codex}-${a.number}`;
         for (let n = 2; seenIds.has(id); n++) id = `${codex}-${a.number}@${n}`;
         seenIds.add(id);
+        const { title, stars, flags } = splitTitle(a.title);
         articles.push({
           id,
           codex,
           chapter: chapter.title,
           number: a.number,
-          title: a.title,
-          text: a.text,
+          title,
+          // текст начинается с того же названия вместе со звёздами и юрисдикцией
+          text: splitTitle(a.text).title,
           punishment: a.punishment,
-          priority: a.priority,
-          flags: a.flags,
+          priority: a.priority ?? (stars ? String(stars) : undefined),
+          flags: a.flags ?? flags,
           tags: a.tags ?? [],
           part: a.part,
           openAmendments: a.openAmendments,

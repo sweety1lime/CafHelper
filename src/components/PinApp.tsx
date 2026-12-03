@@ -107,7 +107,7 @@ function ArticlesBody({ items }: { items: { articleId: string; ref: string; text
           <div className="min-w-0 flex-1">
             <div className="text-xs font-medium text-neutral-100">{item.ref}</div>
             {item.punishment && (
-              <div className="mt-0.5 text-[11px] text-amber-300/90">⚖ {item.punishment}</div>
+              <div className="mt-0.5 text-[11px] text-neutral-300">⚖ {item.punishment}</div>
             )}
           </div>
           <CopyButton text={item.ref} title="Скопировать ссылку" />
