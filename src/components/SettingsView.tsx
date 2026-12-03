@@ -4,7 +4,8 @@ import { getServers } from "../data/loader";
 import { checkAndUpdate, DATA_BASE_URL, getLocalDataVersion } from "../data/updater";
 import { useStore } from "../store/useStore";
 import { destroyPinWindow, showPin } from "../overlay/pins";
-import type { Pin, ServerDataBundle } from "../types";
+import { DRAFT_WARNING, type Pin, type ServerDataBundle } from "../types";
+import { ROLES, type UserRole } from "../lib/roles";
 
 const FEEDBACK_URL = "https://github.com/sweety1lime/CafHelper/issues";
 
@@ -26,7 +27,8 @@ interface Props {
 }
 
 export function SettingsView({ bundle, hotkeyErrors, onDataUpdated }: Props) {
-  const { serverId, setServer, hotkey, setHotkey, autoHide, setAutoHide, pins } = useStore();
+  const { serverId, setServer, role, setRole, hotkey, setHotkey, autoHide, setAutoHide, pins } =
+    useStore();
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const servers = getServers();
@@ -49,6 +51,68 @@ export function SettingsView({ bundle, hotkeyErrors, onDataUpdated }: Props) {
             </option>
           ))}
         </select>
+      </section>
+
+      <section>
+        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+          Роль
+        </div>
+        <select
+          value={role ?? ""}
+          onChange={(e) => setRole(e.target.value as UserRole)}
+          className="w-full rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm text-neutral-100 outline-none focus:border-sky-400/60"
+        >
+          {ROLES.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.title}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1 text-xs text-neutral-500">
+          {ROLES.find((r) => r.id === role)?.hint}. От роли зависит, что показывается первым.
+        </p>
+      </section>
+
+      <section>
+        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+          База законов
+        </div>
+        <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300">
+          <div>
+            Данные от: <span className="font-semibold">{bundle.updated || "—"}</span>
+          </div>
+          <div>
+            Версия обновления:{" "}
+            <span className="font-semibold">
+              {(serverId && getLocalDataVersion(serverId)) || "вшитая в приложение"}
+            </span>
+          </div>
+          {bundle.draft && <div className="mt-1 text-amber-200/90">⚠ {DRAFT_WARNING}</div>}
+        </div>
+        <button
+          disabled={checking}
+          onClick={async () => {
+            if (!serverId) return;
+            setChecking(true);
+            setUpdateStatus(null);
+            const result = await checkAndUpdate(serverId);
+            setChecking(false);
+            if (result.error) setUpdateStatus(result.error);
+            else if (result.updated) {
+              setUpdateStatus(`База обновлена до версии ${result.version}`);
+              onDataUpdated();
+            } else setUpdateStatus("У тебя уже актуальная версия");
+          }}
+          className="mt-2 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-neutral-200 transition hover:bg-white/10 disabled:opacity-50"
+        >
+          {checking ? "Проверяю…" : "Проверить обновления базы"}
+        </button>
+        {updateStatus && <p className="mt-1 text-xs text-neutral-400">{updateStatus}</p>}
+        {!DATA_BASE_URL && (
+          <p className="mt-1 text-xs text-neutral-600">
+            Источник обновлений появится после публикации репозитория cafhelper-data.
+          </p>
+        )}
       </section>
 
       <section>
@@ -129,47 +193,6 @@ export function SettingsView({ bundle, hotkeyErrors, onDataUpdated }: Props) {
 
       <section>
         <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-          База законов
-        </div>
-        <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300">
-          <div>
-            Данные от: <span className="font-semibold">{bundle.updated || "—"}</span>
-          </div>
-          <div>
-            Версия обновления:{" "}
-            <span className="font-semibold">
-              {(serverId && getLocalDataVersion(serverId)) || "вшитая в приложение"}
-            </span>
-          </div>
-        </div>
-        <button
-          disabled={checking}
-          onClick={async () => {
-            if (!serverId) return;
-            setChecking(true);
-            setUpdateStatus(null);
-            const result = await checkAndUpdate(serverId);
-            setChecking(false);
-            if (result.error) setUpdateStatus(result.error);
-            else if (result.updated) {
-              setUpdateStatus(`База обновлена до версии ${result.version}`);
-              onDataUpdated();
-            } else setUpdateStatus("У тебя уже актуальная версия");
-          }}
-          className="mt-2 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-neutral-200 transition hover:bg-white/10 disabled:opacity-50"
-        >
-          {checking ? "Проверяю…" : "Проверить обновления базы"}
-        </button>
-        {updateStatus && <p className="mt-1 text-xs text-neutral-400">{updateStatus}</p>}
-        {!DATA_BASE_URL && (
-          <p className="mt-1 text-xs text-neutral-600">
-            Источник обновлений появится после публикации репозитория cafhelper-data.
-          </p>
-        )}
-      </section>
-
-      <section>
-        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">
           Обратная связь
         </div>
         <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300">
@@ -189,7 +212,7 @@ export function SettingsView({ bundle, hotkeyErrors, onDataUpdated }: Props) {
       </section>
 
       <section className="pb-2 text-center text-xs text-neutral-600">
-        CafHelper — помощник госструктур Majestic RP.
+        CafHelper — помощник по законам и правилам Majestic RP.
         <br />
         Esc — скрыть оверлей. Окно можно таскать за шапку.
       </section>

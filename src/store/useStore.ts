@@ -1,9 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Pin } from "../types";
+import type { UserRole } from "../lib/roles";
 
 interface AppState {
   serverId: string | null;
+  // null — роль ещё не выбрана: после выбора сервера покажется экран выбора роли
+  role: UserRole | null;
   hotkey: string;
   // скрывать оверлей, когда фокус ушёл в игру (как у Laws MEMO; для второго монитора — выключить)
   autoHide: boolean;
@@ -17,9 +20,8 @@ interface AppState {
   onboardingDone: boolean;
   // кнопка «+» уже нажималась — сворачиваем подсказку «＋ срок» до компактной
   calcHintSeen: boolean;
-  // вкладка «Сценарии»: сценарии сотрудника или ролевой набор (id набора, напр. "lawyer")
-  scenarioView: string;
   setServer: (id: string | null) => void;
+  setRole: (role: UserRole) => void;
   setHotkey: (hotkey: string) => void;
   setAutoHide: (v: boolean) => void;
   toggleFavorite: (id: string) => void;
@@ -29,7 +31,6 @@ interface AppState {
   updatePin: (id: string, patch: Partial<Pin>) => void;
   removePin: (id: string) => void;
   setOnboardingDone: () => void;
-  setScenarioView: (view: string) => void;
 }
 
 const toggle = (list: string[], id: string) =>
@@ -39,6 +40,7 @@ export const useStore = create<AppState>()(
   persist(
     (set) => ({
       serverId: null,
+      role: null,
       hotkey: "F9",
       autoHide: false,
       favorites: [],
@@ -46,8 +48,8 @@ export const useStore = create<AppState>()(
       pins: [],
       onboardingDone: false,
       calcHintSeen: false,
-      scenarioView: "officer",
       setServer: (serverId) => set({ serverId }),
+      setRole: (role) => set({ role }),
       setHotkey: (hotkey) => set({ hotkey }),
       setAutoHide: (autoHide) => set({ autoHide }),
       toggleFavorite: (id) => set((s) => ({ favorites: toggle(s.favorites, id) })),
@@ -60,7 +62,6 @@ export const useStore = create<AppState>()(
         })),
       removePin: (id) => set((s) => ({ pins: s.pins.filter((p) => p.id !== id) })),
       setOnboardingDone: () => set({ onboardingDone: true }),
-      setScenarioView: (scenarioView) => set({ scenarioView }),
     }),
     { name: "cafhelper-settings" },
   ),

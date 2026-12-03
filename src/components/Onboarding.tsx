@@ -1,39 +1,54 @@
 import { useEffect, useState } from "react";
 import { useStore } from "../store/useStore";
+import type { UserRole } from "../lib/roles";
 
 // Одноразовый тур при первом запуске: 4 подсказки с подсветкой элемента.
 // Цели помечены атрибутом data-onboarding="…"; рамка рисуется по
 // getBoundingClientRect — без порталов и сторонних библиотек.
-const STEPS: { target: string; text: (hotkey: string) => string }[] = [
-  {
-    target: "search",
-    text: () => "Опиши ситуацию своими словами — например «ствол за спиной». Поиск понимает жаргон и опечатки.",
+const ROLE_STEPS: Record<UserRole, { search: string; start: string; tabs: string }> = {
+  officer: {
+    search: "Опиши ситуацию своими словами — например «ствол за спиной». Поиск понимает жаргон и опечатки.",
+    start: "Не знаешь, с чего начать? Выбери ситуацию — соберу порядок действий, статьи и готовые фразы. Ниже — все сценарии списком.",
+    tabs: "«Кодексы» — полные тексты законов. «Правила» — правила проекта, в том числе госструктур.",
   },
-  {
-    target: "wizard",
-    text: () => "Не знаешь, с чего начать? Выбери ситуацию — соберу порядок действий, статьи и готовые фразы.",
+  lawyer: {
+    search: "Опиши ситуацию — например «не пускают в кпз» — или введи номер статьи: «12.8».",
+    start: "Правила госструктур — что сотрудник обязан тебе дать. Ниже — частые вопросы адвоката с нормами.",
+    tabs: "«Кодексы» — полные тексты законов. «Правила» — правила проекта, в том числе госструктур.",
   },
-  {
-    target: "tabs",
-    text: () => "«Кодексы» — полные тексты законов. «Сценарии» — пошаговые инструкции с фразами для чата.",
+  crime: {
+    search: "Введи номер статьи («12.8») или слова («ограбление») — найдутся статьи с наказанием и правила.",
+    start: "Правила ограблений, похищений, зон и крим. организаций — по разделам.",
+    tabs: "«Правила» — весь свод правил проекта с поиском. «Кодексы» — полные тексты законов.",
   },
-  {
-    target: "header",
-    text: (hotkey) => `Esc скрывает окно, ${hotkey} открывает снова. Окно можно перетаскивать за шапку.`,
-  },
-];
+};
 
-export function Onboarding() {
+function steps(role: UserRole): { target: string; text: (hotkey: string) => string }[] {
+  const t = ROLE_STEPS[role];
+  return [
+    { target: "search", text: () => t.search },
+    { target: "start", text: () => t.start },
+    { target: "tabs", text: () => t.tabs },
+    {
+      target: "header",
+      text: (hotkey) =>
+        `Esc скрывает окно, ${hotkey} открывает снова. ⚙ — настройки: сервер, роль, горячая клавиша, обновление базы. Окно можно перетаскивать за шапку.`,
+    },
+  ];
+}
+
+export function Onboarding({ role }: { role: UserRole }) {
   const { hotkey, setOnboardingDone } = useStore();
   const [step, setStep] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const tour = steps(role);
 
   useEffect(() => {
-    const el = document.querySelector(`[data-onboarding="${STEPS[step].target}"]`);
+    const el = document.querySelector(`[data-onboarding="${tour[step].target}"]`);
     setRect(el ? el.getBoundingClientRect() : null);
   }, [step]);
 
-  const last = step === STEPS.length - 1;
+  const last = step === tour.length - 1;
 
   return (
     <div className="fixed inset-0 z-50">
@@ -45,10 +60,10 @@ export function Onboarding() {
         />
       )}
       <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-neutral-900 p-3 shadow-2xl">
-        <p className="text-xs leading-relaxed text-neutral-200">{STEPS[step].text(hotkey)}</p>
+        <p className="text-xs leading-relaxed text-neutral-200">{tour[step].text(hotkey)}</p>
         <div className="mt-2.5 flex items-center gap-2">
           <div className="flex flex-1 gap-1">
-            {STEPS.map((_, i) => (
+            {tour.map((_, i) => (
               <span
                 key={i}
                 className={`h-1 w-4 rounded-full ${i <= step ? "bg-sky-400" : "bg-white/15"}`}

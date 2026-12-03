@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Article } from "../types";
 import { CODEX_LABELS } from "../types";
 import { calcClipboardString, formatTerm, summarizeCalc } from "../lib/penalty";
@@ -13,9 +14,12 @@ function pinTitle(list: Article[]): string {
   return joined.length <= 32 ? joined : `${labels.length} статей`;
 }
 
-// Панель калькулятора наказаний: суммирует сроки и штрафы отмеченных статей
+// Панель калькулятора наказаний: суммирует сроки и штрафы отмеченных статей.
+// Свёрнута в одну строку — она висит под любой вкладкой, а список статей
+// нужен только чтобы убрать лишнюю.
 export function CalcBar({ articles }: { articles: Article[] }) {
   const { calc, toggleCalc, clearCalc, serverId, addPin } = useStore();
+  const [expanded, setExpanded] = useState(false);
   const selected = calc
     .map((id) => articles.find((a) => a.id === id))
     .filter((a): a is Article => Boolean(a));
@@ -44,17 +48,23 @@ export function CalcBar({ articles }: { articles: Article[] }) {
   return (
     <div className="shrink-0 border-t border-emerald-500/25 bg-emerald-500/10 px-3 py-2">
       <div className="flex items-center gap-2">
-        <span className="text-xs font-semibold text-emerald-300">
-          Калькулятор · {selected.length} ст.
-        </span>
-        <span className="flex-1 text-xs text-neutral-200">
+        <button
+          title={expanded ? "Свернуть список статей" : "Показать статьи — убрать лишнюю"}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+          className="shrink-0 rounded-md text-xs font-semibold whitespace-nowrap text-emerald-300 transition hover:text-emerald-200"
+        >
+          Калькулятор · {selected.length} ст.{" "}
+          <span className="text-[9px] text-emerald-300/70">{expanded ? "▼" : "▲"}</span>
+        </button>
+        <span className="flex min-w-0 flex-1 flex-wrap gap-x-2 text-xs text-neutral-200">
           {sum.months > 0 && (
-            <span className="mr-2">
+            <span className="whitespace-nowrap">
               срок: <b>{formatTerm(sum)}</b>
             </span>
           )}
           {sum.fine > 0 && (
-            <span>
+            <span className="whitespace-nowrap">
               штраф: <b>до ${sum.fine.toLocaleString("en-US")}</b>
             </span>
           )}
@@ -78,18 +88,20 @@ export function CalcBar({ articles }: { articles: Article[] }) {
           ✕
         </button>
       </div>
-      <div className="mt-1 flex flex-wrap gap-1">
-        {selected.map((a) => (
-          <button
-            key={a.id}
-            title={`${a.title} — убрать`}
-            onClick={() => toggleCalc(a.id)}
-            className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-neutral-300 transition hover:bg-red-500/20 hover:text-red-300"
-          >
-            {CODEX_LABELS[a.codex].short} {a.number} ✕
-          </button>
-        ))}
-      </div>
+      {expanded && (
+        <div className="mt-1 flex flex-wrap gap-1">
+          {selected.map((a) => (
+            <button
+              key={a.id}
+              title={`${a.title} — убрать`}
+              onClick={() => toggleCalc(a.id)}
+              className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-neutral-300 transition hover:bg-red-500/20 hover:text-red-300"
+            >
+              {CODEX_LABELS[a.codex].short} {a.number} ✕
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

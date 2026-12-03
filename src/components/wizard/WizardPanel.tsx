@@ -1,11 +1,17 @@
 import { useMemo, useState } from "react";
-import type { ServerDataBundle, WizardNode, WizardOption } from "../../types";
+import type { Scenario, ServerDataBundle, WizardNode, WizardOption } from "../../types";
 import { getWizardTree } from "../../data/loader";
 import { WizardAnswer } from "./WizardAnswer";
 
 // Мастер ситуаций: «Что происходит?» -> чипы -> собранный ответ.
 // Живёт в пустом состоянии вкладки «Поиск»; ввод текста в поиск его скрывает.
-export function WizardPanel({ bundle }: { bundle: ServerDataBundle }) {
+export function WizardPanel({
+  bundle,
+  onOpenScenario,
+}: {
+  bundle: ServerDataBundle;
+  onOpenScenario: (scenario: Scenario) => void;
+}) {
   const tree = useMemo(getWizardTree, []);
   const nodeById = useMemo(
     () => new Map<string, WizardNode>(tree.nodes.map((n) => [n.id, n])),
@@ -48,7 +54,7 @@ export function WizardPanel({ bundle }: { bundle: ServerDataBundle }) {
       )}
 
       {answer ? (
-        <WizardAnswer answer={answer} bundle={bundle} />
+        <WizardAnswer answer={answer} bundle={bundle} onOpenScenario={onOpenScenario} />
       ) : node ? (
         <div>
           <div className="mb-1.5 text-xs text-neutral-400">{node.question}</div>

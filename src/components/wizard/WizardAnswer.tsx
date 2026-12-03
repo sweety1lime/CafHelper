@@ -1,5 +1,5 @@
-import type { ServerDataBundle, WizardAnswerData } from "../../types";
-import { ScenarioCard } from "../ScenarioCard";
+import type { Scenario, ServerDataBundle, WizardAnswerData } from "../../types";
+import { ScenarioRow } from "../ScenarioCard";
 import { QuickPhraseChip } from "../QuickPhraseChip";
 
 // Собранный ответ мастера: подсказки + быстрые фразы + карточки сценариев.
@@ -8,9 +8,11 @@ import { QuickPhraseChip } from "../QuickPhraseChip";
 export function WizardAnswer({
   answer,
   bundle,
+  onOpenScenario,
 }: {
   answer: WizardAnswerData;
   bundle: ServerDataBundle;
+  onOpenScenario: (scenario: Scenario) => void;
 }) {
   const scenarios = answer.scenarioIds
     .map((id) => bundle.scenarios.find((s) => s.id === id))
@@ -40,12 +42,7 @@ export function WizardAnswer({
       )}
 
       {scenarios.map((s) => (
-        <ScenarioCard
-          key={s.id}
-          scenario={s}
-          articles={bundle.articles}
-          defaultOpen={scenarios.length === 1}
-        />
+        <ScenarioRow key={s.id} scenario={s} onOpen={() => onOpenScenario(s)} />
       ))}
     </div>
   );
